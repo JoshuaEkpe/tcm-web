@@ -1,0 +1,58 @@
+/* The Contour Marketing — design tokens (from the design canvas) */
+@font-face{font-family:'Manrope';font-weight:400;font-display:swap;src:url(/fonts/manrope-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(/fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:600;font-display:swap;src:url(/fonts/manrope-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:700;font-display:swap;src:url(/fonts/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:800;font-display:swap;src:url(/fonts/manrope-latin-800-normal.woff2) format('woff2')}
+
+:root{
+  /* Brand */
+  --tcm-blue:#1750EB;          /* primary: header, links, eyebrow labels, primary KPI card */
+  --tcm-blue-dark:#0E3BB8;     /* hover / pressed, text on light-blue tint */
+  --tcm-blue-tint:#E8EEFE;     /* chips, badges, selected rows */
+  --tcm-blue-tint-2:#DCE5FF;
+  --tcm-orange:#FD8F14;        /* main call to action — ALWAYS dark text (#0A0A0A) on it */
+  --tcm-orange-auth:#EE5F00;   /* only on auth pages where white text sits on orange (3.35:1 → large/bold text only) */
+  --tcm-orange-tint:#FFF1DE;
+  --tcm-orange-text:#8A4A00;   /* text on orange tint */
+
+  /* Neutrals */
+  --tcm-black:#0A0A0A;         /* body text, dark cards, sidebars (#050505 for the darkest surfaces) */
+  --tcm-ink-2:#3A3A3A;
+  --tcm-muted:#5B5B5B;         /* secondary text (7:1 on white) */
+  --tcm-muted-2:#6B6B6B;
+  --tcm-border:#E8E8E6;
+  --tcm-border-strong:#DADAD8;
+  --tcm-surface:#FFFFFF;
+  --tcm-page:#F5F5F3;          /* page background */
+  --tcm-subtle:#EFEFED;        /* inputs on white, inactive pills */
+
+  /* Status */
+  --tcm-success:#1E6B35;  --tcm-success-tint:#E3F5E8;
+  --tcm-danger:#A12828;   --tcm-danger-tint:#FDE7E7;
+  --tcm-warning:#8A4A00;  --tcm-warning-tint:#FFF1DE;
+
+  /* Type — Manrope; headings weight 800, letter-spacing -0.04em */
+  --tcm-font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --tcm-fs-eyebrow:11px;  /* uppercase, weight 800, letter-spacing .18em, blue */
+  --tcm-fs-xs:12px; --tcm-fs-sm:13px; --tcm-fs-base:14px; --tcm-fs-md:15px; --tcm-fs-lg:16px;
+  --tcm-fs-h5:18px; --tcm-fs-h4:22px; --tcm-fs-h3:26px; --tcm-fs-h2:34px; --tcm-fs-h1:44px; --tcm-fs-display:56px;
+  --tcm-heading-tracking:-0.04em;
+  --tcm-line-body:1.6;
+
+  /* Radius */
+  --tcm-r-pill:999px;   /* buttons, chips, search bar, tags */
+  --tcm-r-sm:12px; --tcm-r-md:14px; --tcm-r-lg:16px; --tcm-r-xl:20px; --tcm-r-card:22px; --tcm-r-2xl:24px; --tcm-r-panel:28px; --tcm-r-3xl:32px; /* listing cards 20, dashboard cards 22, panels 24, sidebars 28, heroes/modals 32 */
+
+  /* Spacing (4-pt) */
+  --tcm-s-1:4px; --tcm-s-2:8px; --tcm-s-3:12px; --tcm-s-4:16px; --tcm-s-5:20px; --tcm-s-6:24px; --tcm-s-8:32px; --tcm-s-10:40px; --tcm-s-12:48px; --tcm-s-16:64px; --tcm-s-20:80px;
+  --tcm-container:1280px;  /* content width at 1440 viewport (80px gutters) */
+
+  /* Elevation */
+  --tcm-shadow-card:0 24px 60px rgba(10,10,10,.06);
+  --tcm-shadow-pop:0 30px 80px rgba(0,0,0,.30);  /* modals */
+
+  /* Touch & focus */
+  --tcm-touch-min:44px;
+  --tcm-focus-ring:0 0 0 3px rgba(23,80,235,.35);
+}

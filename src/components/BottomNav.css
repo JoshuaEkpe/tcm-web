@@ -1,0 +1,34 @@
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    height: 72px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #fff;
+    border-top: 1px solid var(--tcm-border);
+  }
+
+  .bottom-nav__tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--tcm-muted);
+    font-size: var(--tcm-fs-xs);
+    font-weight: 600;
+  }
+
+  .bottom-nav__tab.active {
+    color: var(--tcm-blue);
+    font-weight: 800;
+  }
+}

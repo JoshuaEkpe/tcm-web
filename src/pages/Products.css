@@ -1,0 +1,23 @@
+.chipbar { background: #fff; border-bottom: 1px solid var(--tcm-border); }
+.chipbar .page { display: flex; gap: 10px; padding: 20px 0; overflow-x: auto; scrollbar-width: none; }
+.chipbar a { flex: none; padding: 10px 18px; border: 1px solid #DCE5FF; border-radius: 99px; background: #F4F7FF; font-size: 14px; font-weight: 700; color: var(--tcm-blue-dark); }
+.chipbar a:hover { background: var(--tcm-blue-tint); }
+
+.pp { padding: 72px 0 96px; }
+.find { display: grid; grid-template-columns: 1.04fr 1fr; overflow: hidden; border-radius: 32px; background: #000; color: #fff; }
+.find img { width: 100%; height: 100%; min-height: 330px; object-fit: cover; }
+.find__body { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 48px; }
+.find__eyebrow { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--tcm-orange); }
+.find h2 { margin-top: 20px; font-size: clamp(32px, 4vw, 46px); line-height: 1.02; }
+.find__text { margin-top: 20px; max-width: 440px; line-height: 1.8; color: #cfcfcf; }
+.find strong { margin-top: 24px; font-size: 32px; font-weight: 800; letter-spacing: -.03em; }
+.find .btn { margin-top: 22px; }
+
+.pp__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 72px 0 28px; padding-bottom: 20px; border-bottom: 1px solid var(--tcm-border-strong); }
+.pp__eyebrow { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--tcm-blue); }
+.pp__head h2 { margin-top: 10px; font-size: clamp(30px, 4vw, 42px); }
+.pp__count { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 99px; background: var(--tcm-orange-tint); color: var(--tcm-orange-text); font-size: 14px; font-weight: 800; white-space: nowrap; }
+.pp__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+@media (max-width: 1100px) { .pp__grid { grid-template-columns: repeat(2, 1fr); } .find { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .pp { padding: 40px 0 56px; } .find__body { padding: 28px 24px 32px; } .pp__grid { gap: 12px; } .pp__head { margin-top: 48px; } }

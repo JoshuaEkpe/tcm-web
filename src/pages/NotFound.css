@@ -1,0 +1,77 @@
+.notfound {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 96px 0;
+}
+
+.notfound h1 {
+  margin-top: 18px;
+  font-size: 64px;
+  line-height: 1;
+}
+
+.notfound__text > p:not(.eyebrow) {
+  margin-top: 24px;
+  max-width: 440px;
+  font-size: 18px;
+  color: var(--tcm-muted);
+}
+
+.notfound__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* Big blue 404 block with an orange dot */
+.notfound__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.52;
+  overflow: hidden;
+  border-radius: var(--tcm-r-3xl);
+  background: var(--tcm-blue);
+  color: #fff;
+  font-size: 190px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+.notfound__dot {
+  position: absolute;
+  left: 6%;
+  bottom: 8%;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--tcm-orange);
+}
+
+.notfound__ring {
+  position: absolute;
+  top: -22%;
+  right: -4%;
+  width: 40%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+@media (max-width: 899px) {
+  .notfound {
+    grid-template-columns: 1fr;
+    padding: 56px 0;
+  }
+
+  .notfound h1 {
+    font-size: 44px;
+  }
+
+  .notfound__art {
+    font-size: 110px;
+  }
+}

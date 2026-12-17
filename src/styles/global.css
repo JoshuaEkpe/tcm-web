@@ -1,0 +1,136 @@
+/* Base styles shared by every page. Colours, fonts and sizes come from tokens.css */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--tcm-font);
+  font-size: var(--tcm-fs-base);
+  line-height: var(--tcm-line-body);
+  color: var(--tcm-black);
+  background: var(--tcm-page);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: var(--tcm-heading-tracking);
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--tcm-focus-ring);
+}
+
+/* Content column used by every page: 1280px wide on a 1440px screen */
+.page {
+  width: min(1280px, 100% - 48px);
+  margin: 0 auto;
+}
+
+/* Small uppercase blue label that sits above headings */
+.eyebrow {
+  font-size: var(--tcm-fs-eyebrow);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tcm-blue);
+}
+
+/* Visible to screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Buttons. The orange one ALWAYS takes dark text (see tokens.css) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tcm-touch-min);
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--tcm-r-pill);
+  font-weight: 800;
+  font-size: var(--tcm-fs-md);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn--orange {
+  background: var(--tcm-orange);
+  color: var(--tcm-black);
+}
+
+.btn--dark {
+  background: var(--tcm-black);
+  color: #fff;
+}
+
+.btn--white {
+  background: #fff;
+  color: var(--tcm-black);
+}
+
+.btn--outline-light {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+
+.btn--outline {
+  border-color: var(--tcm-border-strong);
+  background: #fff;
+  color: var(--tcm-black);
+}
+
+/* On phones the bottom tab bar covers the last 72px of the page */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 72px;
+  }
+}

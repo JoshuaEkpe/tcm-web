@@ -1,0 +1,37 @@
+.phero { position: relative; min-height: 495px; overflow: hidden; background: #0a0a0a; color: #fff; }
+.phero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phero__tint { position: absolute; inset: 0; }
+.phero--blue .phero__tint { background: linear-gradient(100deg, rgba(23,80,235,.96) 0%, rgba(23,80,235,.82) 45%, rgba(23,80,235,.45) 100%); }
+.phero--dark .phero__tint { background: linear-gradient(100deg, rgba(5,5,5,.94) 0%, rgba(5,5,5,.78) 50%, rgba(5,5,5,.45) 100%); }
+.phero__grid { position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(rgba(255,255,255,.1), rgba(255,255,255,.1)) 54% 0 / 1px 100% no-repeat,
+    linear-gradient(rgba(255,255,255,.1), rgba(255,255,255,.1)) 85% 0 / 1px 100% no-repeat,
+    linear-gradient(rgba(255,255,255,.1), rgba(255,255,255,.1)) 0 60% / 100% 1px no-repeat; }
+
+.phero__inner { position: relative; min-height: 495px; padding: 72px 0 56px; }
+.phero__text { max-width: 620px; }
+.phero__eyebrow { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--tcm-orange); }
+.phero h1 { margin-top: 22px; font-size: clamp(40px, 6vw, 66px); line-height: .98; }
+.phero__lead { margin-top: 24px; max-width: 480px; font-size: 17px; line-height: 1.7; color: #dbe5ff; }
+.phero--dark .phero__lead { color: #d6d6d6; }
+.phero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
+.phero__place { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border: 1px solid rgba(255,255,255,.3); border-radius: 99px; background: rgba(255,255,255,.08); font-size: 14px; font-weight: 700; }
+.phero__place svg { color: var(--tcm-orange); }
+
+.phero__circle { position: absolute; top: 70px; left: 59.5%; display: grid; place-items: center; width: 90px; height: 90px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: rgba(255,255,255,.1); color: var(--tcm-orange); backdrop-filter: blur(4px); }
+.phero__circle svg { width: 36px; height: 36px; }
+.phero__stat { position: absolute; top: 158px; right: 0; width: 198px; padding: 18px; border-radius: 28px; background: #fff; color: var(--tcm-black); box-shadow: 0 24px 60px rgba(0,0,0,.2); }
+.phero__stat-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; color: var(--tcm-blue); }
+.phero__stat-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--tcm-blue); color: #fff; }
+.phero__stat strong { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.phero__stat > span { display: block; margin-top: 6px; font-size: 13px; color: var(--tcm-muted); }
+.phero__pill { position: absolute; right: 18%; bottom: 62px; display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 99px; background: var(--tcm-orange); color: var(--tcm-black); font-size: 14px; font-weight: 800; }
+
+@media (max-width: 900px) {
+  .phero, .phero__inner { min-height: 0; }
+  .phero__inner { padding: 44px 0 40px; }
+  .phero__circle, .phero__pill { display: none; }
+  .phero__stat { position: static; margin-top: 28px; width: 170px; }
+  .phero__lead { font-size: 15px; }
+}
