@@ -8,11 +8,14 @@ const EXPLORE = [
   { label: 'Services', to: '/services' },
   { label: 'Products', to: '/products' },
   { label: 'Verified businesses', to: '/verified-businesses' },
+  { label: 'Today’s deals', to: '/deals' },
+  { label: 'Help centre', to: '/help' },
 ]
 
 const FOR_BUSINESS = [
   { label: 'Create account', to: '/sign-up' },
   { label: 'Vendor dashboard', to: '/vendor' },
+  { label: 'Plans & pricing', to: '/pricing' },
   { label: 'Admin portal', to: '/admin' },
 ]
 

@@ -4,6 +4,7 @@ import ListingCard from '../components/ListingCard'
 import { ArrowRightIcon, SparkleIcon, HeadphonesIcon, CheckCircleIcon, CalendarCheckIcon, ShieldOutlineIcon } from '../components/Icons'
 import { getListings } from '../api/listings'
 import { SERVICE_CATEGORIES } from '../data/sampleListings'
+import { slugify } from '../utils/slugify'
 import { usePageTitle } from '../hooks/usePageTitle'
 import './Services.css'
 
@@ -54,7 +55,7 @@ export default function Services() {
           </div>
           <div className="svc-grid">
             {SERVICE_CATEGORIES.map((c) => (
-              <Link key={c.name} to={`/search?type=service&category=${encodeURIComponent(c.name)}`} className="svc">
+              <Link key={c.name} to={`/category/${slugify(c.name)}`} className="svc">
                 <SparkleIcon size={20} />
                 <h3>{c.label || c.name}</h3>
                 <p>{c.text}</p>

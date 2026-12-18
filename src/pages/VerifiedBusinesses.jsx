@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import { ArrowRightIcon, ArrowUpRightIcon, PinIcon, StarIcon, VerifiedIcon, ShieldOutlineIcon, CheckCircleIcon, BuildingIcon, FileCheckIcon, UserCheckIcon } from '../components/Icons'
 import { VENDORS } from '../data/sampleListings'
+import { slugify } from '../utils/slugify'
 import { usePageTitle } from '../hooks/usePageTitle'
 import './VerifiedBusinesses.css'
 
@@ -57,7 +58,7 @@ export default function VerifiedBusinesses() {
 
           <div className="dir__grid">
             {VENDORS.map((v) => (
-              <Link key={v.name} to={`/search?q=${encodeURIComponent(v.name)}`} className="vbiz">
+              <Link key={v.name} to={`/business/${slugify(v.name)}`} className="vbiz">
                 <div className="vbiz__cover">
                   <img src={`/photos/${v.photo}.jpg`} alt="" />
                   <span className="vbiz__badge"><ShieldOutlineIcon size={14} /> Verified</span>

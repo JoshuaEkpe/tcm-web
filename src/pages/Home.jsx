@@ -8,6 +8,7 @@ import {
 } from '../components/Icons'
 import { getListings } from '../api/listings'
 import { CATEGORY_CARDS, VENDORS, TESTIMONIALS, HERO_SLIDES } from '../data/sampleListings'
+import { slugify } from '../utils/slugify'
 import { formatPrice } from '../utils/formatPrice'
 import { usePageTitle } from '../hooks/usePageTitle'
 import './Home.css'
@@ -139,7 +140,7 @@ export default function Home() {
             {CATEGORY_CARDS.map((c) => {
               const Icon = CATEGORY_ICONS[c.icon]
               return (
-                <Link key={c.name} to={`/search?category=${encodeURIComponent(c.name)}`} className="cat">
+                <Link key={c.name} to={`/category/${slugify(c.name)}`} className="cat">
                   <span className="cat__icon"><Icon size={20} /></span>
                   <h3>{c.name}</h3>
                   <p>{c.text}</p>
@@ -153,7 +154,7 @@ export default function Home() {
       {/* Deal of the day */}
       <section className="block block--tint">
         <div className="page">
-          <SectionHead eyebrow="Today’s deal" title="One standout offer, just for today" to="/search?deals=1" />
+          <SectionHead eyebrow="Today’s deal" title="One standout offer, just for today" to="/deals" />
           <Link to={`/listing/${deal.slug}`} className="deal">
             <div className="deal__media">
               <img src={`/photos/${deal.photo}.jpg`} alt={deal.title} />
@@ -182,7 +183,7 @@ export default function Home() {
       <section className="block block--dark">
         <div className="page">
           <SectionHead dark eyebrow="Flash sales" title="Fast-moving offers"
-            sub="Limited offers from verified Abuja vendors." to="/search?deals=1" linkText="See all offers" />
+            sub="Limited offers from verified Abuja vendors." to="/deals" linkText="See all offers" />
           <div className="grid4">
             {flash.map((l) => <ListingCard key={l.id} listing={l} />)}
           </div>
@@ -195,7 +196,7 @@ export default function Home() {
           <SectionHead eyebrow="People you can trust" title="Top vendors" to="/verified-businesses" />
           <div className="vendors">
             {VENDORS.map((v) => (
-              <Link key={v.name} to={`/search?q=${encodeURIComponent(v.name)}`} className="vendor">
+              <Link key={v.name} to={`/business/${slugify(v.name)}`} className="vendor">
                 <img src={`/photos/${v.photo}.jpg`} alt="" />
                 <div>
                   <h3>{v.name} <VerifiedIcon size={16} /></h3>

@@ -158,6 +158,13 @@ export const UserCheckIcon = (p) => (<Icon {...p}><circle cx="9" cy="8" r="3.2" 
 
 export const FilterIcon = (p) => (<Icon {...p}><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></Icon>)
 
+export const PhoneIcon = (p) => (<Icon {...p}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></Icon>)
+export const ShareIcon = (p) => (<Icon {...p}><circle cx="6" cy="12" r="2.5" /><circle cx="17" cy="6" r="2.5" /><circle cx="17" cy="18" r="2.5" /><path d="m8.2 10.8 6.6-3.6M8.2 13.2l6.6 3.6" /></Icon>)
+export const MinusIcon = (p) => (<Icon strokeWidth={2.2} {...p}><path d="M5 12h14" /></Icon>)
+export const PlusIcon = (p) => (<Icon strokeWidth={2.2} {...p}><path d="M12 5v14M5 12h14" /></Icon>)
+
+export const XIcon = (p) => (<Icon strokeWidth={2.2} {...p}><path d="M6 6l12 12M18 6 6 18" /></Icon>)
+
 // Filled shapes
 export function StarIcon({ size = 14 }) {
   return (

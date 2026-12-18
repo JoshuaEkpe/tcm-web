@@ -9,6 +9,7 @@
 .auth__form legend { padding: 0; margin-bottom: 10px; }
 .auth__form input { height: 55px; padding: 0 18px; border: 1px solid var(--tcm-border-strong); border-radius: 18px; background: #fff; font-size: 16px; }
 .auth__form input:focus { outline: none; border-color: var(--tcm-blue); box-shadow: var(--tcm-focus-ring); }
+.auth__forgot { align-self: flex-end; margin-top: -10px; font-size: 14px; font-weight: 700; color: var(--tcm-blue); }
 .auth__roles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .auth__roles button { height: 48px; border: 1px solid var(--tcm-border-strong); border-radius: 16px; background: #fff; font-size: 14px; font-weight: 600; color: var(--tcm-black); }
 .auth__roles button[aria-pressed='true'] { border-color: var(--tcm-black); background: var(--tcm-black); color: #fff; }
@@ -22,3 +23,19 @@
   .auth { padding: 32px 16px 56px; }
   .auth__card { padding: 28px 22px; border-radius: 28px; }
 }
+
+.auth__pw { position: relative; display: block; }
+.auth__pw input { padding-right: 70px; }
+.auth__pw button { position: absolute; right: 16px; top: 50%; translate: 0 -50%; border: 0; background: none; font-size: 13px; font-weight: 800; color: var(--tcm-blue); }
+.auth__meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: -8px; }
+.auth__meter i { height: 4px; border-radius: 99px; background: #e5e5e2; }
+.auth__meter i.is-on { background: var(--tcm-blue); }
+.auth__rules { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin: -6px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--tcm-muted); }
+.auth__rules .is-ok { color: #11823B; }
+.auth__error { margin-top: -8px; font-size: 13px; color: #C2261B; }
+.auth__small { text-align: center; font-size: 13px; color: var(--tcm-muted); }
+.auth__inline, .auth__link { font-weight: 800; color: var(--tcm-black); text-decoration: underline; background: none; border: 0; padding: 0; font-size: inherit; }
+.auth__code { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.auth__form .auth__code input { width: 100%; min-width: 0; height: 64px; padding: 0; text-align: center; font-size: 24px; font-weight: 800; }
+.auth__submit:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+@media (max-width: 720px) { .auth__form .auth__code input { height: 54px; font-size: 20px; } .auth__code { gap: 6px; } }

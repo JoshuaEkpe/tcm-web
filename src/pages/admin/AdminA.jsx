@@ -1,0 +1,172 @@
+import { useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import NotFound from '../NotFound'
+import { Head, Stat, Tag, Bars } from '../../components/Dash'
+import { D } from '../../components/DashIcons'
+import { A_APPROVALS, STATUS_TONE } from '../../data/dash'
+import { usePageTitle } from '../../hooks/usePageTitle'
+
+export function AdminLogin() {
+  usePageTitle('Admin sign in')
+  const navigate = useNavigate()
+  const [email, setEmail] = useState('josh@thecontourmarketing.com')
+  const [pw, setPw] = useState('password123')
+  return (
+    <div className="alogin">
+      <section className="alogin__art">
+        <img src="/logo-white.png" alt="The Contour Marketing" />
+        <div><span className="dash-admin-tag" style={{ margin: 0 }}>Admin portal</span><h1>Keep the marketplace trusted.</h1><p>Review businesses, moderate listings and reviews, and grow Abuja's verified directory.</p></div>
+        <small>Team members only. Activity in this portal is logged.</small>
+      </section>
+      <section className="alogin__form">
+        <form onSubmit={(e) => { e.preventDefault(); navigate('/admin') }} className="dform">
+          <p className="eyebrow">Team sign-in</p>
+          <h2 style={{ fontSize: 34 }}>Welcome back</h2>
+          <label className="dfield">Work email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+          <label className="dfield">Password<input type="password" value={pw} onChange={(e) => setPw(e.target.value)} /></label>
+          <div className="alogin__row"><label><input type="checkbox" /> Keep me signed in</label><Link to="/forgot-password">Forgot password?</Link></div>
+          <button type="submit" className="btn btn--dark" style={{ width: '100%' }}>Sign in to admin →</button>
+          <p className="dnote dnote--center">You'll confirm with a code sent to your phone.</p>
+        </form>
+      </section>
+    </div>
+  )
+}
+
+export function AdminOverview() {
+  usePageTitle('Platform overview')
+  const cats = [['Electronics & Gadgets', 3], ['Beauty & Salons', 3], ['Events & Entertainment', 2], ['Fashion & Clothing', 2], ['Food & Restaurants', 2], ['Other categories', 2]]
+  return (
+    <>
+      <Head eyebrow="Wednesday, 9 December" title="Platform overview" />
+      <div className="dgrid dgrid--4 mb">
+        <Stat variant="blue" label="Live businesses" value="14" note="14 of 20 launch goal" />
+        <Stat label="Active listings" value="86" note="▲ 21 this month" tone="up" />
+        <Stat label="Bookings this week" value="61" note="▲ 30% week on week" tone="up" />
+        <Stat label="Buyer accounts" value="1,140" note="▲ 212 this month" tone="up" />
+      </div>
+      <div className="dgrid dgrid--main mb" style={{ gridTemplateColumns: 'minmax(0,1fr) 380px' }}>
+        <div className="dpanel">
+          <div className="dpanel__top"><h2>Weekly bookings across the marketplace</h2><small>Last 8 weeks</small></div>
+          <Bars data={[12, 15, 19, 24, 30, 38, 47, 61]} showValues height={230} />
+        </div>
+        <div className="dpanel">
+          <h2 className="mb">Businesses by category</h2>
+          {cats.map(([c, n]) => <div key={c} className="catbar"><span>{c}</span><span className="meter"><i style={{ width: `${(n / 3) * 100}%` }} /></span><b>{n}</b></div>)}
+        </div>
+      </div>
+      <div className="dgrid dgrid--2">
+        <div className="dpanel dpanel--dark">
+          <h2 className="mb">Needs attention</h2>
+          <dl className="kv" style={{ color: '#fff' }}>
+            {[['Businesses awaiting approval', 4, '/admin/approvals'], ['Listings in review', 2, '/admin/listings'], ['Reported reviews', 1, '/admin/reviews'], ['Vendors not replying (48h+)', 2, '/admin/businesses']].map(([t, n, to]) => (
+              <div key={t}><dt><Link to={to} style={{ color: '#fff' }}>{t}</Link></dt><dd style={{ color: 'var(--tcm-orange)' }}>{n}</dd></div>
+            ))}
+          </dl>
+        </div>
+        <div className="dpanel">
+          <h2 className="mb">Recent activity</h2>
+          <ul className="activity">
+            {[['orange', 'Luma Events & Home submitted an application', 'Today, 9:41 AM'], ['blue', 'Orbit Gadgets received a booking (₦329,000)', 'Today, 7:02 AM'], ['red', 'Review on Pulse Pro Headphones was reported', 'Yesterday'], ['green', 'Aurelia House was approved and went live', 'Thu, 3 Dec']].map(([c, t, w]) => (
+              <li key={t}><i className={`dot dot--${c}`} /><span><b>{t}</b><small>{w}</small></span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </>
+  )
+}
+
+const Check = ({ ok, label }) => <span className={`chk${ok ? ' is-ok' : ''}`}>{ok ? '✓' : '○'} {label}</span>
+
+export function AdminApprovals() {
+  usePageTitle('Approval queue')
+  const [q, setQ] = useState('')
+  const [rows, setRows] = useState(A_APPROVALS)
+  const list = rows.filter((r) => r.name.toLowerCase().includes(q.toLowerCase()))
+  const approve = (id) => setRows(rows.map((r) => (r.id === id ? { ...r, status: 'Approved' } : r)))
+  const reject = (id) => setRows(rows.filter((r) => r.id !== id))
+  const waiting = rows.filter((r) => r.status !== 'Approved').length
+  return (
+    <>
+      <Head eyebrow="Verification" title="Approval queue" sub="Review new businesses before they go live with a Verified badge.">
+        <label className="dsearch"><D name="search" size={16} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search applications" /></label>
+      </Head>
+      <div className="dgrid dgrid--4 mb">
+        <Stat variant="dark" label="Awaiting review" value={waiting} />
+        <Stat label="Approved this week" value="6" />
+        <Stat label="Live businesses" value="14" />
+        <Stat label="Avg. time to approve" value="1.6 days" />
+      </div>
+      <div className="dpanel" style={{ padding: 8 }}>
+        <div className="dscroll"><table className="dtable">
+          <thead><tr><th>Business</th><th>Category</th><th>Submitted</th><th>Checks</th><th>Status</th><th className="num">Actions</th></tr></thead>
+          <tbody>
+            {list.map((r) => (
+              <tr key={r.id}>
+                <td><div className="dthumb"><img src={`/photos/${r.photo}.jpg`} alt="" /><span>{r.name}<small>{r.area}</small></span></div></td>
+                <td>{r.cat}</td><td>{r.when}</td>
+                <td><div className="chks"><Check ok={r.phone} label="Phone" /><Check ok={r.photos} label="Photos" /><Check ok={r.visit} label="Visit" /></div></td>
+                <td><Tag tone={STATUS_TONE[r.status] || (r.status === 'Pending' ? 'amber' : 'blue')}>{r.status}</Tag></td>
+                <td className="num"><div className="acts">
+                  <Link to={`/admin/approvals/${r.id}`} className="dbtn dbtn--sm">Review</Link>
+                  {r.status !== 'Approved' && <><button type="button" className="dbtn dbtn--sm dbtn--blue" onClick={() => approve(r.id)}>Approve</button><button type="button" className="iconbtn" aria-label="Reject" onClick={() => reject(r.id)}><D name="x" size={12} /></button></>}
+                </div></td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+      </div>
+    </>
+  )
+}
+
+export function AdminReview() {
+  const { id } = useParams()
+  const a = A_APPROVALS.find((x) => x.id === id)
+  const navigate = useNavigate()
+  const [checks, setChecks] = useState([true, true, true, false, false])
+  const [note, setNote] = useState('Spoke to Hadiza. Studio is above the Jabi Lake Mall car park. Visit Thursday morning.')
+  const [done, setDone] = useState('')
+  usePageTitle(a ? `Review ${a.name}` : 'Review')
+  if (!a) return <NotFound />
+  const labels = ['Phone number confirmed', 'Photos are real and owned', 'Category is correct', 'Address checked on map', 'Location visited']
+  return (
+    <>
+      <Head back={{ to: '/admin/approvals', label: 'Approval queue' }} title={a.name} sub={`Application ${a.id} · submitted ${a.when.toLowerCase()}`} />
+      <p style={{ margin: '-12px 0 20px' }}><Tag tone={done ? 'green' : 'amber'}>{done || 'Pending review'}</Tag></p>
+      <div className="dgrid dgrid--main" style={{ gridTemplateColumns: 'minmax(0,1fr) 380px' }}>
+        <div className="dcol">
+          <div className="dpanel">
+            <h2 className="mb">Submitted details</h2>
+            <dl className="kv2">
+              {[['Owner', 'Hadiza L.'], ['Category', a.cat], ['Offers', 'Services'], ['Area', 'Jabi'], ['Address', 'Plot 14, Obafemi Awolowo Way'], ['Phone / WhatsApp', '0803 000 1142'], ['Instagram', '@lumaevents.abj'], ['Hours', 'Mon–Fri 9–7 · Sat 10–6']].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+            <p className="dsub" style={{ marginTop: 16 }}>Description</p>
+            <p style={{ margin: '4px 0 0' }}>A detail-driven Abuja team creating warm event experiences and polished spaces through styling.</p>
+          </div>
+          <div className="dpanel"><h2 className="mb">Photos (3)</h2><div className="dgrid dgrid--3"><img className="aphoto" src="/photos/eventhall.jpg" alt="" /><img className="aphoto" src="/photos/dining.jpg" alt="" /><img className="aphoto" src="/photos/chair.jpg" alt="" /></div></div>
+          <div className="dpanel"><h2 className="mb">Activity</h2><ul className="activity"><li><i className="dot dot--blue" /><span><b>Phone confirmed</b> by Josh A. · 10:20 AM</span></li><li><i className="dot" /><span><b>Application submitted</b> by Hadiza L. · 9:41 AM</span></li></ul></div>
+        </div>
+        <div className="dcol">
+          <div className="dpanel dform">
+            <h2>Verification checklist</h2>
+            {labels.map((l, i) => <label key={l} className="check-row"><input type="checkbox" checked={checks[i]} onChange={() => setChecks(checks.map((c, j) => (j === i ? !c : c)))} /> {l}</label>)}
+            <label className="dfield">Internal note<textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} /></label>
+          </div>
+          <div className="dpanel dpanel--dark dform">
+            <h2>Decision</h2>
+            {done ? <p>{done}. The owner has been notified on WhatsApp.</p> : (
+              <>
+                <button type="button" className="btn btn--orange" onClick={() => setDone('Approved & published')}>Approve &amp; publish with badge</button>
+                <button type="button" className="btn btn--outline-light" onClick={() => setDone('Changes requested')}>Request changes</button>
+                <label className="dfield" style={{ color: '#fff' }}>Reject reason<select style={{ background: '#1b1b1b', color: '#fff', borderColor: '#333' }}><option>Could not confirm phone number</option><option>Photos not original</option><option>Outside Abuja</option></select></label>
+                <button type="button" className="rejectlink" onClick={() => { setDone('Rejected'); setTimeout(() => navigate('/admin/approvals'), 900) }}>Reject application</button>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}

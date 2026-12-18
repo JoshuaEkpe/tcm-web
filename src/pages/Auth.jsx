@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRightIcon } from '../components/Icons'
 import { usePageTitle } from '../hooks/usePageTitle'
 import './Auth.css'
@@ -20,11 +20,12 @@ function AuthCard({ eyebrow, title, text, children }) {
 
 export function SignIn() {
   usePageTitle('Sign in')
-  const [sent, setSent] = useState(false)
+  const [sent] = useState(false)
 
+  const navigate = useNavigate()
   function handleSubmit(event) {
     event.preventDefault()
-    setSent(true) // The real sign-in arrives when the backend login is built.
+    navigate('/account') // Demo only: the real sign-in arrives when the backend login is built.
   }
 
   return (
@@ -42,6 +43,7 @@ export function SignIn() {
           Password
           <input type="password" name="password" autoComplete="current-password" required />
         </label>
+        <Link to="/forgot-password" className="auth__forgot">Forgot password?</Link>
         <button type="submit" className="auth__submit">
           Sign in <ArrowRightIcon size={18} />
         </button>
@@ -57,11 +59,12 @@ export function SignIn() {
 export function SignUp() {
   usePageTitle('Create account')
   const [role, setRole] = useState('vendor')
-  const [sent, setSent] = useState(false)
+  const [sent] = useState(false)
 
+  const navigate = useNavigate()
   function handleSubmit(event) {
     event.preventDefault()
-    setSent(true)
+    navigate('/verify-phone') // Demo only: real sign-up arrives with the backend.
   }
 
   return (
@@ -104,6 +107,172 @@ export function SignUp() {
       <p className="auth__alt">
         Already have an account? <Link to="/sign-in">Sign in</Link>
       </p>
+    </AuthCard>
+  )
+}
+
+export function ForgotPassword() {
+  usePageTitle('Reset your password')
+  const [sent, setSent] = useState(false)
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    setSent(true) // The real reset email arrives with the backend password-reset endpoint.
+  }
+
+  return (
+    <AuthCard
+      eyebrow="Account recovery"
+      title="Forgot your password?"
+      text="Enter the email on your account and we’ll send you a link to set a new one."
+    >
+      <form className="auth__form" onSubmit={handleSubmit}>
+        <label>
+          Email address
+          <input type="email" name="email" autoComplete="email" required />
+        </label>
+        <button type="submit" className="auth__submit">
+          Send reset link <ArrowRightIcon size={18} />
+        </button>
+        {sent && <p className="auth__note" role="status">If that email has an account, a reset link is on its way. (Email sending arrives with the backend.) <Link to="/reset-password" className="auth__inline">Preview the reset page</Link></p>}
+      </form>
+      <p className="auth__alt">
+        Remembered it? <Link to="/sign-in">Back to sign in</Link>
+      </p>
+    </AuthCard>
+  )
+}
+
+// Which of the four password rules are met?
+function passwordRules(value) {
+  return [
+    ['At least 8 characters', value.length >= 8],
+    ['Includes a number', /\d/.test(value)],
+    ['Includes a symbol', /[^A-Za-z0-9]/.test(value)],
+    ['Includes a capital letter', /[A-Z]/.test(value)],
+  ]
+}
+
+export function ResetPassword() {
+  usePageTitle('Set a new password')
+  const [password, setPassword] = useState('')
+  const [confirm, setConfirm] = useState('')
+  const [show, setShow] = useState(false)
+  const [sent, setSent] = useState(false)
+
+  const rules = passwordRules(password)
+  const score = rules.filter(([, ok]) => ok).length
+  const matches = password !== '' && password === confirm
+  const valid = score === 4 && matches
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    if (valid) setSent(true) // The real password change arrives with the backend reset endpoint.
+  }
+
+  return (
+    <AuthCard eyebrow="Account recovery" title="Set a new password" text="Choose something you haven’t used here before.">
+      <form className="auth__form" onSubmit={handleSubmit}>
+        <label>
+          New password
+          <span className="auth__pw">
+            <input type={show ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" required />
+            <button type="button" onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}</button>
+          </span>
+        </label>
+        <div className="auth__meter" aria-hidden="true">
+          {[1, 2, 3, 4].map((n) => <i key={n} className={n <= score ? 'is-on' : ''} />)}
+        </div>
+        <ul className="auth__rules">
+          {rules.map(([text, ok]) => <li key={text} className={ok ? 'is-ok' : ''}>{ok ? '✓' : '○'} {text}</li>)}
+        </ul>
+        <label>
+          Confirm new password
+          <input type={show ? 'text' : 'password'} value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" required />
+        </label>
+        {confirm !== '' && !matches && <p className="auth__error" role="alert">The two passwords don’t match yet.</p>}
+        <button type="submit" className="auth__submit" disabled={!valid}>
+          Update password &amp; sign in <ArrowRightIcon size={18} />
+        </button>
+        {sent && <p className="auth__note" role="status">Password updated. Signing in will work once the backend is connected.</p>}
+        <p className="auth__small">You’ll be signed out on other devices for your security.</p>
+      </form>
+    </AuthCard>
+  )
+}
+
+export function VerifyPhone() {
+  usePageTitle('Verify your phone')
+  const navigate = useNavigate()
+  const [digits, setDigits] = useState(['', '', '', '', '', ''])
+  const [seconds, setSeconds] = useState(42)
+  const [sent] = useState(false)
+  const boxes = useRef([])
+
+  // Count down so the person can ask for a new code.
+  useEffect(() => {
+    if (seconds <= 0) return undefined
+    const timer = setTimeout(() => setSeconds(seconds - 1), 1000)
+    return () => clearTimeout(timer)
+  }, [seconds])
+
+  function change(i, value) {
+    const digit = value.replace(/\D/g, '').slice(-1)
+    const next = [...digits]
+    next[i] = digit
+    setDigits(next)
+    if (digit && i < 5) boxes.current[i + 1].focus()
+  }
+
+  function keyDown(i, e) {
+    if (e.key === 'Backspace' && !digits[i] && i > 0) boxes.current[i - 1].focus()
+  }
+
+  // Pasting a whole code fills every box.
+  function paste(e) {
+    const pasted = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6)
+    if (!pasted) return
+    e.preventDefault()
+    setDigits(Array.from({ length: 6 }, (_, i) => pasted[i] || ''))
+    boxes.current[Math.min(pasted.length, 5)].focus()
+  }
+
+  const complete = digits.every(Boolean)
+  const clock = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+
+  return (
+    <AuthCard
+      eyebrow="Step 2 of 2 · Create account"
+      title="Verify your phone"
+      text={<>We sent a 6-digit code by SMS to <b>0803 000 1142</b>. <Link to="/sign-up" className="auth__inline">Change number</Link></>}
+    >
+      <form className="auth__form" onSubmit={(e) => { e.preventDefault(); if (complete) navigate('/account') }}>
+        <fieldset>
+          <legend>Verification code</legend>
+          <div className="auth__code" onPaste={paste}>
+            {digits.map((d, i) => (
+              <input
+                key={i}
+                ref={(el) => (boxes.current[i] = el)}
+                value={d}
+                inputMode="numeric"
+                autoComplete={i === 0 ? 'one-time-code' : 'off'}
+                aria-label={`Digit ${i + 1}`}
+                onChange={(e) => change(i, e.target.value)}
+                onKeyDown={(e) => keyDown(i, e)}
+              />
+            ))}
+          </div>
+        </fieldset>
+        <button type="submit" className="auth__submit" disabled={!complete}>
+          Verify &amp; continue <ArrowRightIcon size={18} />
+        </button>
+        {sent && <p className="auth__note" role="status">Code accepted. Real SMS checks arrive with the backend.</p>}
+        <p className="auth__small">
+          {seconds > 0 ? <>Resend code in <b>{clock}</b></> : <button type="button" className="auth__link" onClick={() => setSeconds(60)}>Resend code</button>}
+          {' · or '}<a href="https://wa.me/2349026125502" target="_blank" rel="noreferrer" className="auth__inline">get it on WhatsApp</a>
+        </p>
+      </form>
     </AuthCard>
   )
 }

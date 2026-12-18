@@ -1,0 +1,55 @@
+.reg { display: grid; grid-template-columns: 360px 1fr; gap: 24px; padding: 56px 0 96px; align-items: start; }
+.reg--done { display: block; }
+.reg__side { padding: 32px 28px; border-radius: 28px; background: #0a0a0a; color: #fff; }
+.reg__tag { font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--tcm-orange); }
+.reg__side h2 { margin-top: 14px; font-size: 32px; line-height: 1.05; }
+.reg__side ol { display: flex; flex-direction: column; gap: 6px; margin: 28px 0; padding: 0; list-style: none; }
+.reg__side li { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 14px; color: #bdbdbd; }
+.reg__side li.is-on { background: #1c1c1c; color: #fff; }
+.reg__side li span { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; background: #2a2a2a; font-size: 13px; font-weight: 800; }
+.reg__side li.is-on span { background: var(--tcm-orange); color: var(--tcm-black); }
+.reg__side li.is-done span { background: var(--tcm-blue); color: #fff; }
+.reg__side b { display: block; font-size: 15px; }
+.reg__side small { font-size: 12px; color: #8d8d8d; }
+.reg__help { padding-top: 20px; border-top: 1px solid #2a2a2a; font-size: 13px; line-height: 1.7; color: #9a9a9a; }
+
+.reg__card { padding: 40px; border: 1px solid var(--tcm-border); border-radius: 28px; background: #fff; display: flex; flex-direction: column; gap: 22px; }
+.reg__card--center { align-items: center; text-align: center; max-width: 620px; margin: 24px auto 0; padding: 56px 40px; }
+.reg__eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--tcm-blue); }
+.reg__card h1 { margin-top: -8px; font-size: clamp(26px, 3.6vw, 34px); }
+.reg__sub { margin-top: -12px; color: var(--tcm-muted); line-height: 1.7; }
+.reg__check { color: var(--tcm-blue); }
+.reg label, .reg legend { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700; color: var(--tcm-ink-2); }
+.reg fieldset { margin: 0; padding: 0; border: 0; }
+.reg legend { padding: 0; margin-bottom: 8px; }
+.reg input:not([type=checkbox]):not([type=file]), .reg select, .reg textarea { width: 100%; padding: 14px 16px; border: 1px solid var(--tcm-border-strong); border-radius: 16px; background: #fff; font-size: 15px; font-weight: 500; }
+.reg textarea { resize: vertical; }
+.reg input:focus, .reg select:focus, .reg textarea:focus { outline: none; border-color: var(--tcm-blue); box-shadow: var(--tcm-focus-ring); }
+.reg label small { font-size: 12px; font-weight: 500; color: var(--tcm-muted-2); }
+.reg__toggle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.reg__toggle button { height: 48px; border: 1px solid var(--tcm-border-strong); border-radius: 14px; background: #fff; font-weight: 600; }
+.reg__toggle button[aria-pressed='true'] { border-color: var(--tcm-black); background: var(--tcm-black); color: #fff; }
+.reg__two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.reg__drop { align-items: center; gap: 6px; padding: 40px 20px; border: 2px dashed var(--tcm-border-strong); border-radius: 20px; background: #FAFAF8; text-align: center; cursor: pointer; }
+.reg__drop input { display: none; }
+.reg__photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.reg__photos img { width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; object-fit: cover; }
+.reg__review { display: grid; grid-template-columns: 120px 1fr; gap: 12px 16px; margin: 0; font-size: 14px; }
+.reg__review dt { color: var(--tcm-muted); }
+.reg__review dd { margin: 0; font-weight: 600; }
+.reg label.reg__terms { flex-direction: row; align-items: center; gap: 10px; font-weight: 500; }
+.reg__terms a { color: var(--tcm-blue); text-decoration: underline; }
+.reg__actions { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--tcm-border); }
+.reg__back { padding: 12px 22px; border: 1px solid var(--tcm-border-strong); border-radius: 99px; background: #fff; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .reg { grid-template-columns: 1fr; padding: 24px 0 56px; }
+  .reg__side { padding: 24px 20px; }
+  .reg__side ol { display: none; }
+  .reg__side h2 { font-size: 26px; }
+  .reg__help { margin-top: 18px; }
+  .reg__card { padding: 24px 20px; }
+  .reg__two { grid-template-columns: 1fr; }
+  .reg__review { grid-template-columns: 1fr; gap: 2px; }
+  .reg__review dd { margin-bottom: 10px; }
+}
