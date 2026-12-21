@@ -5,8 +5,16 @@ import { V_PAYMENTS, V_REVIEWS, vendorGets } from '../../data/dash'
 import { formatPrice } from '../../utils/formatPrice'
 import { usePageTitle } from '../../hooks/usePageTitle'
 
+const BANKS = ['GTBank', 'Access Bank', 'First Bank', 'UBA', 'Zenith Bank', 'Kuda', 'Opay', 'Moniepoint']
+
 export function VendorEarnings() {
   usePageTitle('Earnings')
+  const [account, setAccount] = useState({ bank: 'GTBank', last4: '4471' })
+  const [step, setStep] = useState('view') // view | form | code | done
+  const [form, setForm] = useState({ bank: 'GTBank', number: '' })
+  const [code, setCode] = useState('')
+  const numOk = /^\d{10}$/.test(form.number)
+  const finish = () => { setAccount({ bank: form.bank, last4: form.number.slice(-4) }); setStep('done'); setForm({ ...form, number: '' }); setCode('') }
   const [tab, setTab] = useState('All')
   const [acc, setAcc] = useState({ online: true, pickup: true, wa: true })
   const rows = V_PAYMENTS.filter((p) => tab === 'All' || (tab === 'Held' && p.tone === 'blue') || (tab === 'Paid out' && p.tone === 'green') || (tab === 'Disputes' && p.tone === 'red'))
@@ -39,11 +47,42 @@ export function VendorEarnings() {
         <div className="dcol">
           <div className="dpanel dpanel--dark dform">
             <small style={{ color: 'var(--tcm-orange)', fontWeight: 800, letterSpacing: '.18em' }}>PAYOUT ACCOUNT</small>
-            <h2 style={{ fontSize: 24 }}>GTBank • • • • 4471</h2>
+            <h2 style={{ fontSize: 24 }}>{account.bank} • • • • {account.last4}</h2>
             <small>Orbit Gadgets Ltd</small>
             <small style={{ color: '#8fb4ff' }}>● Name matches your verified business</small>
-            <button type="button" className="btn btn--outline-light">Change account</button>
-            <small>Changing your account pauses payouts for 24 hours and sends a code to your phone, to protect you from fraud.</small>
+
+            {step === 'view' && (
+              <button type="button" className="btn btn--outline-light" onClick={() => setStep('form')}>Change account</button>
+            )}
+            {step === 'done' && (
+              <>
+                <p className="paynote">Account updated. Payouts are paused for 24 hours to protect you from fraud, and resume tomorrow.</p>
+                <button type="button" className="btn btn--outline-light" onClick={() => setStep('form')}>Change again</button>
+              </>
+            )}
+            {step === 'form' && (
+              <form className="dform paychange" onSubmit={(e) => { e.preventDefault(); if (numOk) setStep('code') }}>
+                <label className="dfield">Bank
+                  <select value={form.bank} onChange={(e) => setForm({ ...form, bank: e.target.value })}>{BANKS.map((x) => <option key={x}>{x}</option>)}</select>
+                </label>
+                <label className="dfield">Account number
+                  <input inputMode="numeric" maxLength={10} value={form.number} onChange={(e) => setForm({ ...form, number: e.target.value.replace(/\D/g, '') })} placeholder="10 digits" />
+                </label>
+                {numOk && <small style={{ color: '#8fb4ff' }}>● ORBIT GADGETS LTD (name matches)</small>}
+                <button type="submit" className="btn btn--orange" disabled={!numOk}>Send code to my phone</button>
+                <button type="button" className="paycancel" onClick={() => setStep('view')}>Cancel</button>
+              </form>
+            )}
+            {step === 'code' && (
+              <form className="dform paychange" onSubmit={(e) => { e.preventDefault(); if (code.length === 6) finish() }}>
+                <label className="dfield">6-digit code sent to 0809 000 4471
+                  <input inputMode="numeric" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} placeholder="••••••" />
+                </label>
+                <button type="submit" className="btn btn--orange" disabled={code.length !== 6}>Confirm new account</button>
+                <button type="button" className="paycancel" onClick={() => setStep('form')}>Back</button>
+              </form>
+            )}
+            {step !== 'done' && <small>Changing your account pauses payouts for 24 hours and sends a code to your phone, to protect you from fraud.</small>}
           </div>
           <div className="dpanel">
             <h3 className="mb">Payment settings</h3>

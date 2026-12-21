@@ -140,3 +140,10 @@ export const TIME_SLOTS = [
 ]
 
 export const SERVICE_INCLUDES = ['Consultation first', 'Materials included', 'Finishing touches', 'Aftercare guidance']
+
+// Placeholder vendor stories. Replace with real Premium vendors (and their permission) after launch.
+export const VENDOR_STORIES = [
+  { plan: 'Premium', paid: '₦50,000 / month', quote: 'The featured badge changed how buyers see us. More people message before they even visit.', name: 'Sample vendor A', biz: 'Electronics shop, Garki', got: ['Featured badge on all listings', 'Priority in search', 'Full analytics'], result: 'Enquiries up 2× in the first month' },
+  { plan: 'Premium Plus', paid: '₦100,000 / month', quote: 'Being on the homepage deal slot brought in a whole new set of customers for our weekend offers.', name: 'Sample vendor B', biz: 'Events & home styling, Jabi', got: ['Homepage deal slot', 'Top of category page', 'Account support'], result: '9 extra bookings from deals in 30 days' },
+  { plan: 'Premium', paid: '₦50,000 / month', quote: 'The analytics showed which searches find us, so we added the listings buyers actually look for.', name: 'Sample vendor C', biz: 'Beauty studio, Maitama', got: ['Full analytics dashboard', 'Unlimited listings', 'Featured badge'], result: 'Booking rate up from 0.6% to 1.2%' },
+]

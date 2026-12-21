@@ -329,3 +329,7 @@ select.dbtn { appearance: auto; padding: 0 12px; }
 .chk { padding: 3px 6px; }
 .dbtn { white-space: nowrap; flex: none; } .acts { white-space: nowrap; }
 .acts { flex-wrap: wrap; justify-content: flex-end; white-space: normal; } .dtable .num { width: 1%; }
+
+.paychange .dfield { color: #fff; } .paychange select, .paychange input { background: #1b1b1b; color: #fff; border-color: #333; }
+.paycancel { align-self: flex-start; padding: 0; border: 0; background: none; font-size: 13px; text-decoration: underline; color: #bdbdbd; }
+.paynote { margin: 0; padding: 12px 14px; border-radius: 12px; background: #1b2a18; font-size: 13px; line-height: 1.6; color: #b9f0c4; }
