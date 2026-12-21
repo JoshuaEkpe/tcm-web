@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Head, Stat, Tag, Tabs, Toggle, Bars } from '../../components/Dash'
-import { V_PAYMENTS, V_REVIEWS, vendorGets } from '../../data/dash'
+import { V_PAYMENTS, V_REVIEWS, vendorGets, COMMISSION } from '../../data/dash'
 import { formatPrice } from '../../utils/formatPrice'
 import { usePageTitle } from '../../hooks/usePageTitle'
 
@@ -42,7 +42,7 @@ export function VendorEarnings() {
               </tbody>
             </table>
           </div>
-          <p className="dnote">“You get” is the amount paid minus our 10% commission and the Paystack fee (1.5% + ₦100, capped at ₦2,000). Commission only applies to sales paid through the site.</p>
+          <p className="dnote">“You get” is the amount paid minus the Paystack fee (1.5% + ₦100, capped at ₦2,000).{COMMISSION > 0 ? ` Minus our ${COMMISSION * 100}% commission.` : ' No platform commission during launch.'}</p>
         </div>
         <div className="dcol">
           <div className="dpanel dpanel--dark dform">

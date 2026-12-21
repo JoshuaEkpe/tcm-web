@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { CheckIcon } from '../components/Icons'
-import { PLANS, COMPARE, PRICING_FAQS, VENDOR_STORIES } from '../data/pages'
+import { PLANS, COMPARE, PRICING_FAQS } from '../data/pages'
 import { usePageTitle } from '../hooks/usePageTitle'
 import './Pricing.css'
 
@@ -51,24 +51,6 @@ export default function Pricing() {
               </div>
             ))}
           </div>
-        </section>
-
-        <section className="pstories">
-          <p className="eyebrow">What Premium gets you</p>
-          <h2>Vendors who upgraded</h2>
-          <div className="pstories__grid">
-            {VENDOR_STORIES.map((v) => (
-              <figure key={v.name} className="pstory">
-                <p className="pstory__top"><span>{v.plan}</span><em>Sample story</em></p>
-                <blockquote>“{v.quote}”</blockquote>
-                <figcaption><b>{v.name}</b><small>{v.biz}</small></figcaption>
-                <p className="pstory__paid">Paid <b>{v.paid}</b></p>
-                <ul>{v.got.map((g) => <li key={g}>✓ {g}</li>)}</ul>
-                <p className="pstory__result">{v.result}</p>
-              </figure>
-            ))}
-          </div>
-          <p className="pstories__note">These are sample stories for the design. Real vendor stories replace them after launch.</p>
         </section>
 
         <div className="pfaq">
