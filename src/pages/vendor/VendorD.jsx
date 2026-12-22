@@ -4,6 +4,7 @@ import { Head, Stat, Tag, Tabs, Toggle, Bars } from '../../components/Dash'
 import { V_PAYMENTS, V_REVIEWS, vendorGets, COMMISSION } from '../../data/dash'
 import { formatPrice } from '../../utils/formatPrice'
 import { usePageTitle } from '../../hooks/usePageTitle'
+import PayModal from '../../components/PayModal'
 
 const BANKS = ['GTBank', 'Access Bank', 'First Bank', 'UBA', 'Zenith Bank', 'Kuda', 'Opay', 'Moniepoint']
 
@@ -246,6 +247,7 @@ export function VendorUpgrade() {
   usePageTitle('Upgrade')
   const navigate = useNavigate()
   const [plan, setPlan] = useState('Premium')
+  const [paying, setPaying] = useState(false)
   const price = plan === 'Premium' ? 50000 : 100000
   const vat = Math.round(price * 0.075)
   const plans = [
@@ -272,10 +274,19 @@ export function VendorUpgrade() {
           </dl>
           <p className="dpanel__top" style={{ margin: 0 }}><span>Due today</span><b style={{ fontSize: 28 }}>{formatPrice(price + vat)}</b></p>
           <small>Renews on 9 Jan 2027. You'll pay securely on Paystack with card, bank transfer or USSD.</small>
-          <button type="button" className="btn btn--orange" onClick={() => navigate('/vendor/settings')}>Continue to Paystack →</button>
+          <button type="button" className="btn btn--orange" onClick={() => setPaying(true)}>Continue to Paystack →</button>
           <small style={{ textAlign: 'center' }}>We never see or store your card details.</small>
         </div>
       </div>
+      {paying && (
+        <PayModal
+          amount={price + vat}
+          title={`${plan} plan · 1 month`}
+          onSuccess={() => navigate('/vendor/settings')}
+          onFail={() => setPaying(false)}
+          onClose={() => setPaying(false)}
+        />
+      )}
     </>
   )
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import NotFound from './NotFound'
+import PayModal from '../components/PayModal'
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, ChatIcon, PhoneIcon, StarIcon, VerifiedIcon, XIcon, PlusIcon, ShieldIcon, CheckCircleIcon } from '../components/Icons'
 import { getListing } from '../api/listings'
 import { DEFAULT_PRODUCT, PICKUP, ORDERS, BOOKINGS, DISPUTE_REASONS, DISPUTE_FIXES } from '../data/orders'
@@ -19,12 +20,14 @@ export function Checkout() {
   const [payNow, setPayNow] = useState(true)
   const [phone, setPhone] = useState('0816 000 2290')
   const [sms, setSms] = useState(true)
+  const [paying, setPaying] = useState(false)
   usePageTitle('Checkout')
   if (!listing) return <NotFound />
 
   const submit = (e) => {
     e.preventDefault()
-    navigate(payNow ? `/payment/success/${listing.slug}` : `/booking/confirmed/${listing.slug}`)
+    if (payNow) setPaying(true) // the demo payment window opens first
+    else navigate(`/booking/confirmed/${listing.slug}`)
   }
 
   return (
@@ -96,6 +99,15 @@ export function Checkout() {
           {payNow && <Link to={`/payment/failed/${listing.slug}`} className="co-demo">Preview a failed payment</Link>}
         </aside>
       </div>
+      {paying && (
+        <PayModal
+          amount={listing.price}
+          title={listing.title}
+          onSuccess={() => navigate(`/payment/success/${listing.slug}`)}
+          onFail={() => navigate(`/payment/failed/${listing.slug}`)}
+          onClose={() => setPaying(false)}
+        />
+      )}
     </form>
   )
 }
