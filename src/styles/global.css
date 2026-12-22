@@ -58,6 +58,14 @@ button {
   box-shadow: var(--tcm-focus-ring);
 }
 
+/* Search boxes show the ring on their rounded wrapper, not on the bare input */
+.searchbar input:focus-visible,
+.browse__search input:focus-visible,
+.help-search input:focus-visible {
+  box-shadow: none;
+}
+.searchbar:focus-within { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.45); }
+
 /* Content column used by every page: 1280px wide on a 1440px screen */
 .page {
   width: min(1280px, 100% - 48px);
@@ -133,4 +141,21 @@ button {
   body {
     padding-bottom: 72px;
   }
+}
+
+/* Stop the browser tinting search boxes blue (autofill / remembered text) */
+.searchbar input,
+.browse__search input,
+.help-search input {
+  background-color: transparent !important;
+}
+.searchbar input:-webkit-autofill,
+.searchbar input:-webkit-autofill:focus,
+.browse__search input:-webkit-autofill,
+.browse__search input:-webkit-autofill:focus,
+.help-search input:-webkit-autofill,
+.help-search input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 100px #fff inset !important;
+  -webkit-text-fill-color: var(--tcm-black);
+  transition: background-color 9999s ease-in-out 0s;
 }

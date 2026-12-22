@@ -1,7 +1,18 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { PinIcon, StoreIcon, UserIcon, ChevronDownIcon, SearchIcon } from './Icons'
+import { PinIcon, StoreIcon, UserIcon, ChevronDownIcon, SearchIcon, MenuIcon, XIcon } from './Icons'
 import './Header.css'
+
+const MENU = [
+  { label: 'Browse all', to: '/search' },
+  { label: 'Products', to: '/products' },
+  { label: 'Services', to: '/services' },
+  { label: 'Verified businesses', to: '/verified-businesses' },
+  { label: 'My bookings', to: '/account' },
+  { label: 'Saved', to: '/saved' },
+  { label: 'Sign in', to: '/sign-in' },
+  { label: 'Vendor dashboard', to: '/vendor' },
+]
 
 const NAV_LINKS = [
   { label: 'Products', to: '/products' },
@@ -11,6 +22,7 @@ const NAV_LINKS = [
 
 export default function Header() {
   const [query, setQuery] = useState('')
+  const [open, setOpen] = useState(false)
   const navigate = useNavigate()
 
   function handleSearch(event) {
@@ -46,6 +58,8 @@ export default function Header() {
             </label>
             <input
               id="header-search"
+              name="q"
+              autoComplete="off"
               type="search"
               placeholder="What are you looking for in Abuja?"
               value={query}
@@ -63,6 +77,9 @@ export default function Header() {
               <UserIcon size={16} />
               <span>Sign in</span>
             </Link>
+            <button type="button" className="account__menu" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
+              <MenuIcon size={22} />
+            </button>
           </nav>
         </div>
       </div>
@@ -87,6 +104,21 @@ export default function Header() {
           </div>
         </div>
       </div>
+      {open && (
+        <div className="drawer" role="dialog" aria-label="Menu">
+          <div className="drawer__scrim" onClick={() => setOpen(false)} />
+          <aside className="drawer__panel" onClick={(e) => e.target.closest('a') && setOpen(false)}>
+            <div className="drawer__head">
+              <strong>Menu</strong>
+              <button type="button" aria-label="Close menu" onClick={() => setOpen(false)}><XIcon size={20} /></button>
+            </div>
+            <nav>
+              {MENU.map((l) => <Link key={l.label} to={l.to}>{l.label}</Link>)}
+            </nav>
+            <Link to="/vendor/apply" className="pill pill--orange">Free vendor listings</Link>
+          </aside>
+        </div>
+      )}
     </header>
   )
 }

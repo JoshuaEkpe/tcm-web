@@ -183,3 +183,5 @@ export function VerifiedIcon({ size = 15 }) {
     </svg>
   )
 }
+
+export const MenuIcon = (p) => (<Icon strokeWidth={2.2} {...p}><path d="M4 7h16M4 12h16M4 17h16" /></Icon>)

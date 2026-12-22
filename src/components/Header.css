@@ -249,3 +249,28 @@
     display: none;
   }
 }
+
+/* ---------- Hamburger menu (phones only) ---------- */
+.account__menu { display: none; }
+
+@media (max-width: 767px) {
+  .account { display: flex; align-items: center; gap: 10px; }
+  .account__menu {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.4); background: transparent; color: #fff;
+  }
+}
+
+.drawer { position: fixed; inset: 0; z-index: 100; color: var(--tcm-black); }
+.drawer__scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); }
+.drawer__panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(320px, 86vw);
+  display: flex; flex-direction: column; gap: 18px; padding: 20px; background: #fff; overflow-y: auto;
+}
+.drawer__head { display: flex; align-items: center; justify-content: space-between; font-size: 18px; }
+.drawer__head button { border: 0; background: none; padding: 6px; }
+.drawer nav { display: flex; flex-direction: column; }
+.drawer nav a { padding: 14px 4px; border-bottom: 1px solid var(--tcm-border); font-weight: 600; }
+.drawer .pill { align-self: stretch; justify-content: center; text-align: center; }
+@media (min-width: 768px) { .drawer { display: none; } }

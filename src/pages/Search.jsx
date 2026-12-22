@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router-dom'
 import ListingCard from '../components/ListingCard'
 import { FilterIcon, SearchIcon } from '../components/Icons'
-import { getListings } from '../api/listings'
+import { getListings, searchScore } from '../api/listings'
 import { CATEGORIES } from '../data/sampleListings'
 import { usePageTitle } from '../hooks/usePageTitle'
 import './Search.css'
@@ -14,10 +14,7 @@ const TYPES = [
 
 // Does one listing pass every filter that is switched on?
 function matches(listing, f) {
-  if (f.q) {
-    const text = `${listing.title} ${listing.business} ${listing.category} ${listing.area}`.toLowerCase()
-    if (!f.q.toLowerCase().split(/\s+/).every((word) => text.includes(word))) return false
-  }
+  if (f.q && searchScore(listing, f.q) === 0) return false
   if (f.type && listing.type !== f.type) return false
   if (f.category && listing.category !== f.category) return false
   if (f.verified && !listing.verified) return false
@@ -48,6 +45,8 @@ export default function Browse() {
   }
 
   const results = getListings().filter((l) => matches(l, filters))
+  // Best matches first when the person typed something
+  if (filters.q) results.sort((a, b) => searchScore(b, filters.q) - searchScore(a, filters.q))
 
   return (
     <div className="page browse">
@@ -64,6 +63,7 @@ export default function Browse() {
           <span className="sr-only">Search products, services or vendors</span>
           <input
             type="search"
+            autoComplete="off"
             placeholder="Search products, services or vendors"
             value={filters.q}
             onChange={(e) => setFilter('q', e.target.value)}
