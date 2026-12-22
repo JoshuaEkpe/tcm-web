@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useAuth } from '../auth/AuthContext'
 import { ArrowRightIcon, CheckCircleIcon } from '../components/Icons'
 import { CATEGORIES, AREAS } from '../data/sampleListings'
 import { usePageTitle } from '../hooks/usePageTitle'
@@ -17,6 +18,7 @@ export default function RegisterBusiness() {
   usePageTitle('List your business')
 
   const [step, setStep] = useState(1)
+  const { markApplied } = useAuth()
   const [done, setDone] = useState(false)
   const [form, setForm] = useState({
     name: '', category: CATEGORIES[0], offer: 'Services', description: '',
@@ -32,6 +34,7 @@ export default function RegisterBusiness() {
       setStep(step + 1)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } else {
+      markApplied()
       setDone(true) // The real submit arrives with the backend application endpoint.
     }
   }
@@ -49,7 +52,7 @@ export default function RegisterBusiness() {
           <p className="reg__eyebrow">Application submitted</p>
           <h1>Thanks, {form.name || 'your business'} is in review.</h1>
           <p className="reg__sub">Our team reviews every application, usually within 2 working days. We’ll contact you on {form.phone || 'your phone'} once it is approved.</p>
-          <Link to="/" className="btn btn--orange">Back to home <ArrowRightIcon size={16} /></Link>
+          <Link to="/vendor" className="btn btn--orange">Go to my dashboard <ArrowRightIcon size={16} /></Link>
         </div>
       </main>
     )

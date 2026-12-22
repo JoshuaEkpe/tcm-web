@@ -17,6 +17,7 @@ import ListingDetail from './pages/ListingDetail'
 import BusinessProfile from './pages/BusinessProfile'
 import Deals from './pages/Deals'
 import RegisterBusiness from './pages/RegisterBusiness'
+import { RequireAuth } from './auth/AuthContext'
 import NotFound from './pages/NotFound'
 import { DashLayout } from './components/Dash'
 import { VendorOverview, VendorListings, VendorAddListing } from './pages/vendor/VendorHome'
@@ -44,7 +45,7 @@ export default function App() {
         <Route path="/listing/:slug" element={<ListingDetail />} />
         <Route path="/business/:slug" element={<BusinessProfile />} />
         <Route path="/deals" element={<Deals />} />
-        <Route path="/vendor/apply" element={<RegisterBusiness />} />
+        <Route path="/vendor/apply" element={<RequireAuth role="vendor"><RegisterBusiness /></RequireAuth>} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/verify-phone" element={<VerifyPhone />} />
         <Route path="/category/:slug" element={<Category />} />
@@ -53,29 +54,29 @@ export default function App() {
         <Route path="/privacy" element={<Legal doc="privacy" />} />
         <Route path="/review-policy" element={<Legal doc="review-policy" />} />
         <Route path="/pricing" element={<Pricing />} />
-        <Route path="/review/:slug" element={<WriteReview />} />
-        <Route path="/book/:slug" element={<ServiceBooking />} />
-        <Route path="/checkout" element={<Checkout />} />
-        <Route path="/checkout/:slug" element={<Checkout />} />
-        <Route path="/payment/success/:slug" element={<PaymentResult ok />} />
-        <Route path="/payment/failed/:slug" element={<PaymentResult />} />
-        <Route path="/booking/confirmed/:slug" element={<BookingConfirmed />} />
-        <Route path="/bookings/:ref" element={<BookingDetail />} />
-        <Route path="/orders/:ref/confirm" element={<ConfirmReceipt />} />
-        <Route path="/orders/:ref/dispute" element={<OpenDispute />} />
-        <Route path="/request" element={<PostRequest />} />
-        <Route path="/request/quotes" element={<RequestQuotes />} />
-        <Route path="/account" element={<BuyerAccount />} />
-        <Route path="/account/settings" element={<AccountSettings />} />
-        <Route path="/account/notifications" element={<Notifications />} />
+        <Route path="/review/:slug" element={<RequireAuth><WriteReview /></RequireAuth>} />
+        <Route path="/book/:slug" element={<RequireAuth><ServiceBooking /></RequireAuth>} />
+        <Route path="/checkout" element={<RequireAuth><Checkout /></RequireAuth>} />
+        <Route path="/checkout/:slug" element={<RequireAuth><Checkout /></RequireAuth>} />
+        <Route path="/payment/success/:slug" element={<RequireAuth><PaymentResult ok /></RequireAuth>} />
+        <Route path="/payment/failed/:slug" element={<RequireAuth><PaymentResult /></RequireAuth>} />
+        <Route path="/booking/confirmed/:slug" element={<RequireAuth><BookingConfirmed /></RequireAuth>} />
+        <Route path="/bookings/:ref" element={<RequireAuth><BookingDetail /></RequireAuth>} />
+        <Route path="/orders/:ref/confirm" element={<RequireAuth><ConfirmReceipt /></RequireAuth>} />
+        <Route path="/orders/:ref/dispute" element={<RequireAuth><OpenDispute /></RequireAuth>} />
+        <Route path="/request" element={<RequireAuth><PostRequest /></RequireAuth>} />
+        <Route path="/request/quotes" element={<RequireAuth><RequestQuotes /></RequireAuth>} />
+        <Route path="/account" element={<RequireAuth><BuyerAccount /></RequireAuth>} />
+        <Route path="/account/settings" element={<RequireAuth><AccountSettings /></RequireAuth>} />
+        <Route path="/account/notifications" element={<RequireAuth><Notifications /></RequireAuth>} />
         <Route path="/whatsapp-messages" element={<WhatsAppMessages />} />
         <Route path="/application-submitted" element={<ApplicationSubmitted />} />
         <Route path="/how-it-works" element={<HowItWorks />} />
-        <Route path="/saved" element={<Saved />} />
-        <Route path="/account/reviews" element={<MyReviews />} />
+        <Route path="/saved" element={<RequireAuth><Saved /></RequireAuth>} />
+        <Route path="/account/reviews" element={<RequireAuth><MyReviews /></RequireAuth>} />
         <Route path="*" element={<NotFound />} />
       </Route>
-      <Route path="/vendor" element={<DashLayout kind="vendor" />}>
+      <Route path="/vendor" element={<RequireAuth role="vendor" applied><DashLayout kind="vendor" /></RequireAuth>}>
         <Route index element={<VendorOverview />} />
         <Route path="listings" element={<VendorListings />} />
         <Route path="listings/new" element={<VendorAddListing />} />

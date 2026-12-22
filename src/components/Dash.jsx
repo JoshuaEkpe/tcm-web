@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { D } from './DashIcons'
+import { useAuth } from '../auth/AuthContext'
 import './Dash.css'
 
 /* ---------- sidebars ---------- */
@@ -33,6 +34,7 @@ function Logo() {
 }
 
 function Sidebar({ kind, onNavigate }) {
+  const { signOut } = useAuth()
   const vendor = kind === 'vendor'
   const nav = vendor ? VENDOR_NAV : ADMIN_NAV
   return (
@@ -65,7 +67,7 @@ function Sidebar({ kind, onNavigate }) {
           </div>
           <div className="dash-side__foot">
             <Link to="/business/orbit-gadgets" onClick={onNavigate}><D name="out" size={14} /> View storefront</Link>
-            <Link to="/sign-in" onClick={onNavigate}><D name="logout" size={14} /> Log out</Link>
+            <Link to="/" onClick={() => { signOut(); onNavigate?.() }}><D name="logout" size={14} /> Log out</Link>
           </div>
         </>
       ) : (

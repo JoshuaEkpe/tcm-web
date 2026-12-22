@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { PinIcon, StoreIcon, UserIcon, ChevronDownIcon, SearchIcon, MenuIcon, XIcon } from './Icons'
+import { PinIcon, StoreIcon, UserIcon, ChevronDownIcon, SearchIcon, MenuIcon, XIcon, HeartIcon } from './Icons'
+import { useAuth } from '../auth/AuthContext'
 import './Header.css'
 
 const MENU = [
@@ -23,6 +24,9 @@ const NAV_LINKS = [
 export default function Header() {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
+  const { user, signOut } = useAuth()
+  const isBuyer = user?.role === 'buyer' // buyers don't need the vendor links
+  const home = user?.role === 'vendor' ? '/vendor' : '/account'
   const navigate = useNavigate()
 
   function handleSearch(event) {
@@ -40,7 +44,7 @@ export default function Header() {
             <PinIcon size={14} />
             Discover trusted businesses across Abuja
           </span>
-          <Link to="/vendor/apply">Own a business? Get listed for free</Link>
+          {!isBuyer && <Link to="/vendor/apply">Own a business? Get listed for free</Link>}
         </div>
       </div>
 
@@ -69,14 +73,26 @@ export default function Header() {
           </form>
 
           <nav className="account" aria-label="Account">
-            <Link to="/vendor" className="account__vendor">
-              <StoreIcon size={17} />
-              <span>Vendor dashboard</span>
-            </Link>
-            <Link to="/sign-in" className="account__signin">
+            {isBuyer ? (
+              <Link to="/saved" className="account__vendor">
+                <HeartIcon size={17} />
+                <span>Saved</span>
+              </Link>
+            ) : (
+              <Link to="/vendor" className="account__vendor">
+                <StoreIcon size={17} />
+                <span>Vendor dashboard</span>
+              </Link>
+            )}
+            <Link to={user ? home : '/sign-in'} className="account__signin">
               <UserIcon size={16} />
-              <span>Sign in</span>
+              <span>{user ? 'My account' : 'Sign in'}</span>
             </Link>
+            {user && (
+              <Link to="/" className="account__vendor account__out" onClick={signOut}>
+                <span>Sign out</span>
+              </Link>
+            )}
             <button type="button" className="account__menu" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
               <MenuIcon size={22} />
             </button>
@@ -98,9 +114,11 @@ export default function Header() {
             ))}
           </nav>
           <div className="navbar__actions">
-            <Link to="/vendor/apply" className="pill pill--orange">
-              Free vendor listings
-            </Link>
+            {!isBuyer && (
+              <Link to="/vendor/apply" className="pill pill--orange">
+                Free vendor listings
+              </Link>
+            )}
           </div>
         </div>
       </div>
@@ -113,9 +131,10 @@ export default function Header() {
               <button type="button" aria-label="Close menu" onClick={() => setOpen(false)}><XIcon size={20} /></button>
             </div>
             <nav>
-              {MENU.map((l) => <Link key={l.label} to={l.to}>{l.label}</Link>)}
+              {MENU.filter((l) => !(user && l.label === 'Sign in') && !(isBuyer && l.label === 'Vendor dashboard')).map((l) => <Link key={l.label} to={l.to}>{l.label}</Link>)}
+              {user && <Link to="/" onClick={signOut}>Sign out</Link>}
             </nav>
-            <Link to="/vendor/apply" className="pill pill--orange">Free vendor listings</Link>
+            {!isBuyer && <Link to="/vendor/apply" className="pill pill--orange">Free vendor listings</Link>}
           </aside>
         </div>
       )}

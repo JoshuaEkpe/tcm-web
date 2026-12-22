@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useAuth } from '../auth/AuthContext'
 import { ArrowRightIcon } from '../components/Icons'
 import { usePageTitle } from '../hooks/usePageTitle'
 import './Auth.css'
@@ -21,20 +22,30 @@ function AuthCard({ eyebrow, title, text, children }) {
 export function SignIn() {
   usePageTitle('Sign in')
   const [sent] = useState(false)
+  const [params] = useSearchParams()
+  const [role, setRole] = useState(params.get('role') === 'vendor' ? 'vendor' : 'buyer')
+  const next = params.get('next')
+  const { signIn } = useAuth()
 
   const navigate = useNavigate()
   function handleSubmit(event) {
     event.preventDefault()
-    navigate('/account') // Demo only: the real sign-in arrives when the backend login is built.
+    // Demo only: the real sign-in arrives with the backend login. The account will decide the role.
+    signIn(role)
+    navigate(next || (role === 'vendor' ? '/vendor' : '/account'))
   }
 
   return (
     <AuthCard
       eyebrow="Welcome back"
       title="Sign in to your account"
-      text="Manage your business, products and customer enquiries."
+      text={role === 'vendor' ? 'Manage your business, products and customer enquiries.' : 'Track your bookings, orders and saved items.'}
     >
       <form className="auth__form" onSubmit={handleSubmit}>
+        <div className="auth__roles">
+          <button type="button" aria-pressed={role === 'buyer'} onClick={() => setRole('buyer')}>Customer</button>
+          <button type="button" aria-pressed={role === 'vendor'} onClick={() => setRole('vendor')}>Vendor</button>
+        </div>
         <label>
           Email address
           <input type="email" name="email" autoComplete="email" required />
@@ -50,7 +61,7 @@ export function SignIn() {
         {sent && <p className="auth__note" role="status">Sign in will work once the backend login is connected.</p>}
       </form>
       <p className="auth__alt">
-        New to The Contour Marketing? <Link to="/sign-up">Create account</Link>
+        New to The Contour Marketing? <Link to={`/sign-up?role=${role}${next ? `&next=${encodeURIComponent(next)}` : ''}`}>Create account</Link>
       </p>
     </AuthCard>
   )
@@ -58,13 +69,16 @@ export function SignIn() {
 
 export function SignUp() {
   usePageTitle('Create account')
-  const [role, setRole] = useState('vendor')
+  const [params] = useSearchParams()
+  const [role, setRole] = useState(params.get('role') === 'buyer' ? 'buyer' : 'vendor')
+  const next = params.get('next')
   const [sent] = useState(false)
 
   const navigate = useNavigate()
   function handleSubmit(event) {
     event.preventDefault()
-    navigate('/verify-phone') // Demo only: real sign-up arrives with the backend.
+    // Demo only: real sign-up arrives with the backend.
+    navigate(`/verify-phone?role=${role}${next ? `&next=${encodeURIComponent(next)}` : ''}`)
   }
 
   return (
@@ -105,7 +119,7 @@ export function SignUp() {
         {sent && <p className="auth__note" role="status">Sign up will work once the backend is connected.</p>}
       </form>
       <p className="auth__alt">
-        Already have an account? <Link to="/sign-in">Sign in</Link>
+        Already have an account? <Link to={`/sign-in?role=${role}${next ? `&next=${encodeURIComponent(next)}` : ''}`}>Sign in</Link>
       </p>
     </AuthCard>
   )
@@ -204,6 +218,8 @@ export function ResetPassword() {
 export function VerifyPhone() {
   usePageTitle('Verify your phone')
   const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const { signIn } = useAuth()
   const [digits, setDigits] = useState(['', '', '', '', '', ''])
   const [seconds, setSeconds] = useState(42)
   const [sent] = useState(false)
@@ -246,7 +262,10 @@ export function VerifyPhone() {
       title="Verify your phone"
       text={<>We sent a 6-digit code by SMS to <b>0803 000 1142</b>. <Link to="/sign-up" className="auth__inline">Change number</Link></>}
     >
-      <form className="auth__form" onSubmit={(e) => { e.preventDefault(); if (complete) navigate('/account') }}>
+      <form className="auth__form" onSubmit={(e) => { e.preventDefault(); if (!complete) return
+        const role = params.get('role') === 'buyer' ? 'buyer' : 'vendor'
+        signIn(role, { applied: role !== 'vendor' }) // a new vendor lists their business first
+        navigate(role === 'vendor' ? '/vendor/apply' : params.get('next') || '/account') }}>
         <fieldset>
           <legend>Verification code</legend>
           <div className="auth__code" onPaste={paste}>

@@ -136,12 +136,6 @@ button {
   color: var(--tcm-black);
 }
 
-/* On phones the bottom tab bar covers the last 72px of the page */
-@media (max-width: 767px) {
-  body {
-    padding-bottom: 72px;
-  }
-}
 
 /* Stop the browser tinting search boxes blue (autofill / remembered text) */
 .searchbar input,
