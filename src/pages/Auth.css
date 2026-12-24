@@ -39,3 +39,5 @@
 .auth__form .auth__code input { width: 100%; min-width: 0; height: 64px; padding: 0; text-align: center; font-size: 24px; font-weight: 800; }
 .auth__submit:disabled { opacity: .45; cursor: not-allowed; filter: none; }
 @media (max-width: 720px) { .auth__form .auth__code input { height: 54px; font-size: 20px; } .auth__code { gap: 6px; } }
+
+.auth__fielderr { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--tcm-danger); }

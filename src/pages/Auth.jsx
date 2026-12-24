@@ -73,12 +73,20 @@ export function SignUp() {
   const [role, setRole] = useState(params.get('role') === 'buyer' ? 'buyer' : 'vendor')
   const next = params.get('next')
   const [sent] = useState(false)
+  const [phone, setPhone] = useState('')
+  const [phoneError, setPhoneError] = useState('')
 
   const navigate = useNavigate()
   function handleSubmit(event) {
     event.preventDefault()
+    // Nigerian mobile: 0803 000 1142 or +234 803 000 1142
+    const digits = phone.replace(/\D/g, '')
+    if (!/^(234|0)[789][01]\d{8}$/.test(digits)) {
+      setPhoneError('Enter a valid Nigerian phone number, for example 0803 000 1142.')
+      return
+    }
     // Demo only: real sign-up arrives with the backend.
-    navigate(`/verify-phone?role=${role}${next ? `&next=${encodeURIComponent(next)}` : ''}`)
+    navigate(`/verify-phone?role=${role}&phone=${encodeURIComponent(phone.trim())}${next ? `&next=${encodeURIComponent(next)}` : ''}`)
   }
 
   return (
@@ -95,6 +103,21 @@ export function SignUp() {
         <label>
           Email address
           <input type="email" name="email" autoComplete="email" required />
+        </label>
+        <label>
+          Phone number
+          <input
+            type="tel"
+            name="phone"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="0803 000 1142"
+            value={phone}
+            onChange={(e) => { setPhone(e.target.value); setPhoneError('') }}
+            aria-invalid={phoneError ? 'true' : undefined}
+            required
+          />
+          {phoneError && <small className="auth__fielderr" role="alert">{phoneError}</small>}
         </label>
         <label>
           Password
@@ -260,7 +283,7 @@ export function VerifyPhone() {
     <AuthCard
       eyebrow="Step 2 of 2 · Create account"
       title="Verify your phone"
-      text={<>We sent a 6-digit code by SMS to <b>0803 000 1142</b>. <Link to="/sign-up" className="auth__inline">Change number</Link></>}
+      text={<>We sent a 6-digit code by SMS to <b>{params.get('phone') || '0803 000 1142'}</b>. <Link to="/sign-up" className="auth__inline">Change number</Link></>}
     >
       <form className="auth__form" onSubmit={(e) => { e.preventDefault(); if (!complete) return
         const role = params.get('role') === 'buyer' ? 'buyer' : 'vendor'
