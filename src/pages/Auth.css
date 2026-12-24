@@ -41,3 +41,6 @@
 @media (max-width: 720px) { .auth__form .auth__code input { height: 54px; font-size: 20px; } .auth__code { gap: 6px; } }
 
 .auth__fielderr { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--tcm-danger); }
+
+.auth__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.auth__row label { min-width: 0; }

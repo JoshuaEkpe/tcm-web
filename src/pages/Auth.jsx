@@ -96,10 +96,16 @@ export function SignUp() {
       text="Get discovered, build trust and connect with customers across Abuja."
     >
       <form className="auth__form" onSubmit={handleSubmit}>
-        <label>
-          Full name
-          <input type="text" name="name" autoComplete="name" required />
-        </label>
+        <div className="auth__row">
+          <label>
+            First name
+            <input type="text" name="first_name" autoComplete="given-name" required />
+          </label>
+          <label>
+            Last name
+            <input type="text" name="last_name" autoComplete="family-name" required />
+          </label>
+        </div>
         <label>
           Email address
           <input type="email" name="email" autoComplete="email" required />
