@@ -136,8 +136,7 @@ export function PaymentResult({ ok }) {
           </dl>
           <p className="res__note"><ChatIcon size={16} /> Receipt sent on WhatsApp to 0816 000 2290. Email copy on its way.</p>
           <div className="res__actions">
-            <Link to="/orders/TCM-24817/confirm" className="btn btn--orange">Track my order</Link>
-            <a href={wa('09026125502')} className="btn btn--dark">Chat with {listing.business}</a>
+            <Link to="/account" className="btn btn--orange">View dashboard</Link>
           </div>
         </div>
       </main>
