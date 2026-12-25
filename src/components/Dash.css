@@ -334,3 +334,18 @@ select.dbtn { appearance: auto; padding: 0 12px; }
 .paycancel { align-self: flex-start; padding: 0; border: 0; background: none; font-size: 13px; text-decoration: underline; color: #bdbdbd; }
 .paynote { margin: 0; padding: 12px 14px; border-radius: 12px; background: #1b2a18; font-size: 13px; line-height: 1.6; color: #b9f0c4; }
 
+
+/* students (teacher dashboard) */
+.stu__av { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--tcm-blue); color: #fff; font-style: normal; font-weight: 800; }
+.stu__av--lg { width: 56px; height: 56px; font-size: 20px; }
+.stu__top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.stu__top > span { flex: 1; min-width: 160px; display: grid; gap: 2px; }
+.stu__top h2 { font-size: 22px; }
+.stu__top small { color: var(--tcm-muted); font-size: 13px; }
+.stu__log { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
+.stu__log li { display: flex; gap: 12px; }
+.stu__log i { width: 10px; height: 10px; margin-top: 6px; flex: none; border-radius: 50%; background: var(--tcm-blue); }
+.stu__log span { display: grid; gap: 2px; font-size: 14px; }
+.stu__log small { color: var(--tcm-muted); font-size: 12px; }
+.stu__log em { font-style: normal; color: #444; line-height: 1.5; }
+.dpanel .dform textarea { width: 100%; font: inherit; font-size: 14px; padding: 12px 14px; border: 1px solid var(--tcm-border-strong); border-radius: 12px; resize: vertical; }

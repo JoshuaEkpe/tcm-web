@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Head, Tag, Toggle } from '../../components/Dash'
+import { Head, Stat, Tag, Toggle } from '../../components/Dash'
+import { D } from '../../components/DashIcons'
 import { useVendor } from '../../auth/useVendor'
 import { WEEK_DEFAULT, PORTFOLIO_SAMPLE } from '../../data/vendorTypes'
 import { usePageTitle } from '../../hooks/usePageTitle'
@@ -82,41 +83,116 @@ export function VendorPortfolio() {
   )
 }
 
-// Teachers only: everyone you currently teach.
+// Teachers only: everyone you currently teach, with progress, attendance and lesson notes.
+const FLAG_TONE = { Active: 'green', New: 'blue', 'Exam in 5 weeks': 'amber', 'Missed 2 lessons': 'red' }
+
 export function VendorStudents() {
   usePageTitle('Students')
   const v = useVendor()
-  const list = v.data.students || []
-  const [sel, setSel] = useState(list[0]?.id)
-  const st = list.find((x) => x.id === sel) || list[0]
-  if (!st) return <Head title="Students" sub="Students appear here after their first session." />
+  const [students, setStudents] = useState(v.data.students || [])
+  const [q, setQ] = useState('')
+  const [filter, setFilter] = useState('All')
+  const [sel, setSel] = useState((v.data.students || [])[0]?.id)
+  const [draft, setDraft] = useState('')
+  const [sent, setSent] = useState(false)
+
+  if (students.length === 0) return <Head title="Students" sub="Students appear here after their first session." />
+
+  const levels = ['All', 'Primary', 'JSS', 'SS', 'Adult']
+  const rows = students.filter((x) => (filter === 'All' || x.level.startsWith(filter)) && `${x.name} ${x.subject}`.toLowerCase().includes(q.toLowerCase()))
+  const st = students.find((x) => x.id === sel) || students[0]
+  const totalSessions = students.reduce((n, x) => n + x.sessions, 0)
+  const attendance = Math.round((students.reduce((n, x) => n + x.attended, 0) / totalSessions) * 100)
+  const avg = Math.round(students.reduce((n, x) => n + x.progress, 0) / students.length)
+  const today = students.filter((x) => x.next.startsWith('Today')).length
+
+  const addNote = () => {
+    if (!draft.trim()) return
+    setStudents(students.map((x) => (x.id === st.id ? { ...x, history: [['Just now', 'Progress note', draft.trim()], ...x.history] } : x)))
+    setDraft(''); setSent(true); setTimeout(() => setSent(false), 2200)
+  }
+
   return (
     <>
-      <Head eyebrow="Your classroom" title="Students" sub={`${list.length} students you are teaching right now.`} />
-      <div className="dgrid dgrid--main" style={{ gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)' }}>
+      <Head eyebrow="Your classroom" title="Students" sub="Who you teach, how they are doing, and what to cover next.">
+        <label className="dsearch"><D name="search" size={16} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search students" /></label>
+      </Head>
+
+      <div className="dgrid dgrid--4 mb">
+        <Stat variant="blue" label="Active students" value={students.length} note="1 new this month" />
+        <Stat label="Sessions taught" value={totalSessions} note="All time" />
+        <Stat label="Attendance" value={`${attendance}%`} note="Lessons attended" tone="up" />
+        <Stat label="Average progress" value={`${avg}%`} note={today ? `${today} lesson today` : 'No lesson today'} />
+      </div>
+
+      <div style={{ marginBottom: 16 }}><div className="dchips">{levels.map((l) => <button key={l} type="button" className={filter === l ? 'is-on' : ''} onClick={() => setFilter(l)}>{l}</button>)}</div></div>
+
+      <div className="dgrid dgrid--main" style={{ gridTemplateColumns: 'minmax(0,1.1fr) minmax(0,1fr)' }}>
         <div className="dcol">
-          {list.map((x) => (
-            <button type="button" key={x.id} className={`bk${x.id === sel ? ' is-on' : ''}`} onClick={() => setSel(x.id)}>
-              <i style={{ width: 44, height: 44, borderRadius: 99, background: 'var(--tcm-blue)', color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 800 }}>{x.name[0]}</i>
-              <span><b>{x.name}</b><small>{x.level} · {x.subject}</small></span>
-              <span className="bk__r"><b>{x.sessions} sessions</b><Tag>{x.next.split(' · ')[0]}</Tag></span>
-            </button>
-          ))}
-        </div>
-        <div className="dpanel dform">
-          <h2>{st.name}</h2>
-          <dl className="kv">
-            <div><dt>Level</dt><dd>{st.level}</dd></div>
-            <div><dt>Subject</dt><dd>{st.subject}</dd></div>
-            <div><dt>Sessions taught</dt><dd>{st.sessions}</dd></div>
-            <div><dt>Next session</dt><dd>{st.next}</dd></div>
-            <div><dt>Parent / contact</dt><dd>{st.parent}</dd></div>
-          </dl>
-          <div className="note-box"><small>Your progress note</small>{st.note}</div>
-          <div className="drow">
-            <Link to="/vendor/bookings" className="btn btn--orange">See sessions</Link>
-            <a href="https://wa.me/2349026125502" className="btn btn--dark">WhatsApp parent</a>
+        <div className="dpanel" style={{ padding: 8 }}>
+          <div className="dscroll">
+            <table className="dtable">
+              <thead><tr><th>Student</th><th>Progress</th><th>Attendance</th><th>Next lesson</th></tr></thead>
+              <tbody>
+                {rows.map((x) => (
+                  <tr key={x.id} onClick={() => setSel(x.id)} style={{ cursor: 'pointer', background: x.id === st.id ? 'var(--tcm-blue-tint)' : undefined }}>
+                    <td>
+                      <div className="dthumb">
+                        <i className="stu__av">{x.name[0]}</i>
+                        <span><b>{x.name}</b><small>{x.level} · {x.subject}</small></span>
+                      </div>
+                    </td>
+                    <td style={{ minWidth: 110 }}><b>{x.progress}%</b><span className="meter" style={{ marginTop: 6 }}><i style={{ width: `${x.progress}%` }} /></span></td>
+                    <td>{x.attended}/{x.sessions}</td>
+                    <td><b style={{ fontSize: 13 }}>{x.next.split(' · ')[0]}</b><small style={{ display: 'block', color: 'var(--tcm-muted)' }}>{x.next.split(' · ')[1]}</small></td>
+                  </tr>
+                ))}
+                {rows.length === 0 && <tr><td colSpan="4" style={{ textAlign: 'center', color: 'var(--tcm-muted)' }}>No student matches.</td></tr>}
+              </tbody>
+            </table>
           </div>
+        </div>
+          <div className="dpanel">
+            <h2 className="mb">Lesson notes</h2>
+            <div className="dform">
+              <textarea rows={2} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={`Write a progress note for ${st.name.split(' ')[0]}…`} />
+              <button type="button" className="btn btn--orange" onClick={addNote}>{sent ? 'Note saved ✓' : 'Save note'}</button>
+              <p className="dnote" style={{ margin: 0 }}>{st.parent === 'Self' ? 'The student can see this note.' : 'The parent can see this note.'}</p>
+            </div>
+            <ol className="stu__log">
+              {st.history.map(([d, t, n], i) => <li key={i}><i /><span><b>{t}</b><small>{d}</small><em>{n}</em></span></li>)}
+            </ol>
+          </div>
+        </div>
+
+        <div className="dcol">
+          <div className="dpanel">
+            <div className="stu__top">
+              <i className="stu__av stu__av--lg">{st.name[0]}</i>
+              <span><h2>{st.name}</h2><small>{st.level} · {st.subject} · {st.mode}</small></span>
+              <Tag tone={FLAG_TONE[st.flag]}>{st.flag}</Tag>
+            </div>
+            <dl className="kv" style={{ marginTop: 14 }}>
+              <div><dt>Parent / contact</dt><dd>{st.parent} · {st.phone}</dd></div>
+              <div><dt>Student since</dt><dd>{st.since}</dd></div>
+              <div><dt>Next lesson</dt><dd>{st.next}</dd></div>
+            </dl>
+            <div className="drow" style={{ marginTop: 14 }}>
+              <Link to="/vendor/enquiries" className="btn btn--orange">Message</Link>
+              <a href="https://wa.me/2349026125502" className="btn btn--dark">WhatsApp</a>
+            </div>
+          </div>
+
+          <div className="dpanel">
+            <div className="dpanel__top"><h2>Topic progress</h2><b style={{ color: 'var(--tcm-blue)' }}>{st.progress}%</b></div>
+            <div className="dcol">
+              {st.topics.map(([t, n]) => (
+                <div key={t} className="src"><p><span>{t}</span><b>{n}%</b></p><span className="meter"><i style={{ width: `${n}%`, background: n < 50 ? 'var(--tcm-orange)' : undefined }} /></span></div>
+              ))}
+            </div>
+            <p className="dnote">Orange topics are below 50%. Cover these next.</p>
+          </div>
+
         </div>
       </div>
     </>
