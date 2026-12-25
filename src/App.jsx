@@ -23,6 +23,7 @@ import { DashLayout } from './components/Dash'
 import { VendorOverview, VendorListings, VendorAddListing } from './pages/vendor/VendorHome'
 import { VendorBookings, VendorEnquiries, VendorPaymentLink } from './pages/vendor/VendorB'
 import { VendorLeads, VendorLeadAlerts, VendorSendQuote } from './pages/vendor/VendorC'
+import { VendorAvailability, VendorPortfolio, VendorStudents } from './pages/vendor/VendorE'
 import { VendorEarnings, VendorAnalytics, VendorReviews, VendorSettings, VendorUpgrade } from './pages/vendor/VendorD'
 import { ApplicationSubmitted, VendorLive, VendorChanges } from './pages/vendor/VendorStatus'
 import { AdminLogin, AdminOverview, AdminApprovals, AdminReview } from './pages/admin/AdminA'
@@ -89,6 +90,9 @@ export default function App() {
         <Route path="earnings" element={<VendorEarnings />} />
         <Route path="analytics" element={<VendorAnalytics />} />
         <Route path="reviews" element={<VendorReviews />} />
+        <Route path="availability" element={<VendorAvailability />} />
+        <Route path="portfolio" element={<VendorPortfolio />} />
+        <Route path="students" element={<VendorStudents />} />
         <Route path="settings" element={<VendorSettings />} />
         <Route path="upgrade" element={<VendorUpgrade />} />
         <Route path="welcome" element={<VendorLive />} />

@@ -333,3 +333,8 @@ select.dbtn { appearance: auto; padding: 0 12px; }
 .paychange .dfield { color: #fff; } .paychange select, .paychange input { background: #1b1b1b; color: #fff; border-color: #333; }
 .paycancel { align-self: flex-start; padding: 0; border: 0; background: none; font-size: 13px; text-decoration: underline; color: #bdbdbd; }
 .paynote { margin: 0; padding: 12px 14px; border-radius: 12px; background: #1b2a18; font-size: 13px; line-height: 1.6; color: #b9f0c4; }
+
+/* demo view switcher (team preview only) */
+.dash-demo{display:grid;gap:4px;margin:0 14px 12px;padding:10px;border:1px dashed rgba(255,255,255,.3);border-radius:10px;color:#fff}
+.dash-demo small{font-size:11px;opacity:.7}
+.dash-demo select{font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:0;background:#fff;color:#0a0a0a}

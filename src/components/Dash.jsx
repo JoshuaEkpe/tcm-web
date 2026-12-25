@@ -2,22 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { D } from './DashIcons'
 import { useAuth } from '../auth/AuthContext'
+import { useVendor } from '../auth/useVendor'
+import { VENDOR_TYPES } from '../data/vendorTypes'
 import './Dash.css'
 
 /* ---------- sidebars ---------- */
-const VENDOR_NAV = [
-  { to: '/vendor', end: true, label: 'Overview', icon: 'grid' },
-  { to: '/vendor/leads', label: 'Leads', icon: 'pulse', badge: 4 },
-  { to: '/vendor/analytics', label: 'Analytics', icon: 'bars', pro: true },
-  { to: '/vendor/listings', label: 'My listings', icon: 'box' },
-  { to: '/vendor/listings/new', label: 'Add listing', icon: 'plus' },
-  { to: '/vendor/bookings', label: 'Bookings', icon: 'calendar', badge: 3 },
-  { to: '/vendor/enquiries', label: 'Enquiries', icon: 'chat', badge: 3 },
-  { to: '/vendor/earnings', label: 'Earnings', icon: 'card' },
-  { to: '/vendor/reviews', label: 'Reviews', icon: 'star' },
-  { to: '/vendor/settings', label: 'Profile & plan', icon: 'shield' },
-]
-
 const ADMIN_NAV = [
   { to: '/admin', end: true, label: 'Overview', icon: 'grid' },
   { to: '/admin/approvals', label: 'Approvals', icon: 'shieldCheck', badge: 4 },
@@ -34,16 +23,17 @@ function Logo() {
 }
 
 function Sidebar({ kind, onNavigate }) {
-  const { signOut } = useAuth()
+  const { user, signOut, setOffer } = useAuth()
+  const v = useVendor()
   const vendor = kind === 'vendor'
-  const nav = vendor ? VENDOR_NAV : ADMIN_NAV
+  const nav = vendor ? v.nav : ADMIN_NAV
   return (
     <aside className={`dash-side dash-side--${kind}`}>
       <Link to={vendor ? '/vendor' : '/admin'} className="dash-side__logo" onClick={onNavigate}><Logo /></Link>
       {vendor ? (
         <div className="dash-biz">
-          <img src="/photos/phone.jpg" alt="" />
-          <span><b>Orbit Gadgets</b><small><i /> Verified · Free plan</small></span>
+          <img src={`/photos/${v.biz.photo}.jpg`} alt="" />
+          <span><b>{v.biz.name}</b><small><i /> Verified · Free plan</small></span>
         </div>
       ) : (
         <span className="dash-admin-tag">Admin portal</span>
@@ -60,6 +50,12 @@ function Sidebar({ kind, onNavigate }) {
       </nav>
       {vendor ? (
         <>
+          <label className="dash-demo">
+            <small>Demo view (team preview only)</small>
+            <select value={user?.offer || 'products'} onChange={(e) => setOffer(e.target.value)}>
+              {Object.values(VENDOR_TYPES).map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}
+            </select>
+          </label>
           <div className="dash-promo">
             <b>Go Premium</b>
             <p>Featured placement, priority in search and full analytics.</p>
@@ -93,6 +89,7 @@ function Sidebar({ kind, onNavigate }) {
 export function DashLayout({ kind }) {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
+  const v = useVendor()
 
   useEffect(() => {
     document.body.classList.add('is-dash')
@@ -109,7 +106,7 @@ export function DashLayout({ kind }) {
       <div className="dash-main">
         <div className="dash-mobilebar">
           <button type="button" onClick={() => setOpen(true)} aria-label="Open menu"><D name="menu" size={20} /></button>
-          <b>{kind === 'vendor' ? 'Orbit Gadgets' : 'Admin portal'}</b>
+          <b>{kind === 'vendor' ? v.biz.name : 'Admin portal'}</b>
         </div>
         <div className="dash-content"><Outlet /></div>
       </div>

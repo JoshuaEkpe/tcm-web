@@ -2,24 +2,28 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Head, Tag, Tabs } from '../../components/Dash'
 import { D } from '../../components/DashIcons'
-import { V_BOOKINGS, V_ENQUIRIES, STATUS_TONE, COMMISSION, paystackFee } from '../../data/dash'
+import { STATUS_TONE, COMMISSION, paystackFee } from '../../data/dash'
 import { formatPrice } from '../../utils/formatPrice'
+import { useVendor } from '../../auth/useVendor'
 import { usePageTitle } from '../../hooks/usePageTitle'
 
 export function VendorBookings() {
-  usePageTitle('Bookings')
-  const [tab, setTab] = useState('All (5)')
-  const [items, setItems] = useState(V_BOOKINGS)
-  const [sel, setSel] = useState(V_BOOKINGS[0].id)
-  const tabs = ['All (5)', 'New (3)', 'Confirmed (1)', 'Completed (1)']
-  const rows = items.filter((b) => tab.startsWith('New') ? b.status === 'New' : tab.startsWith('Confirmed') ? b.status === 'Confirmed' : tab.startsWith('Completed') ? b.status === 'Completed' : true)
+  const v = useVendor()
+  usePageTitle(v.words.bookings)
+  const [tab, setTab] = useState('All')
+  const [items, setItems] = useState(v.data.bookings)
+  const [sel, setSel] = useState(v.data.bookings[0].id)
+  const n = (st) => items.filter((x) => x.status === st).length
+  const tabs = [`All (${items.length})`, `New (${n('New')})`, `Confirmed (${n('Confirmed')})`, `Completed (${n('Completed')})`]
+  const active = tabs.find((t) => t.startsWith(tab))
+  const rows = items.filter((b) => active.startsWith('New') ? b.status === 'New' : active.startsWith('Confirmed') ? b.status === 'Confirmed' : active.startsWith('Completed') ? b.status === 'Completed' : true)
   const b = items.find((x) => x.id === sel) || items[0]
   const setStatus = (status) => setItems(items.map((x) => (x.id === b.id ? { ...x, status } : x)))
 
   return (
     <>
-      <Head eyebrow="Booking book" title="Bookings" sub="Every product and service request from buyers, in one place." />
-      <div style={{ marginBottom: 16 }}><Tabs items={tabs} value={tab} onChange={setTab} /></div>
+      <Head eyebrow={v.words.bookingsEyebrow} title={v.words.bookings} sub={v.words.bookingsSub} />
+      <div style={{ marginBottom: 16 }}><Tabs items={tabs} value={active} onChange={(t) => setTab(t.split(' (')[0])} /></div>
       <div className="dgrid dgrid--main" style={{ gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)' }}>
         <div className="dcol">
           {rows.map((x) => (
@@ -34,16 +38,16 @@ export function VendorBookings() {
           <p className="dpanel__top" style={{ margin: 0 }}><small>{b.id}</small><Tag tone={STATUS_TONE[b.status]}>{b.status}</Tag></p>
           <div className="dthumb"><img style={{ width: 64, height: 64 }} src={`/photos/${b.photo}.jpg`} alt="" /><span style={{ fontSize: 18 }}>{b.title}<small>{b.qty}</small></span></div>
           <dl className="kv">
-            <div><dt>Buyer</dt><dd>{b.buyer} · {b.phone}</dd></div>
+            <div><dt>{v.key === 'teaching' ? 'Student / parent' : 'Buyer'}</dt><dd>{b.buyer} · {b.phone}</dd></div>
             <div><dt>When</dt><dd>{b.when}</dd></div>
             <div><dt>How</dt><dd>{b.how}</dd></div>
             <div><dt>Amount (paid to you)</dt><dd style={{ fontSize: 20 }}>{formatPrice(b.amount)}</dd></div>
           </dl>
           {b.note && <div className="note-box"><small>Buyer note</small>{b.note}</div>}
-          {b.status === 'New' && <button type="button" className="btn btn--orange" onClick={() => setStatus('Confirmed')}>Confirm booking</button>}
-          {b.status === 'Confirmed' && <button type="button" className="btn btn--orange" onClick={() => setStatus('Completed')}>Mark as completed</button>}
+          {b.status === 'New' && <button type="button" className="btn btn--orange" onClick={() => setStatus('Confirmed')}>{v.words.confirm}</button>}
+          {b.status === 'Confirmed' && <button type="button" className="btn btn--orange" onClick={() => setStatus('Completed')}>{v.words.done}</button>}
           <div className="drow">
-            <a href="https://wa.me/2349026125502" className="btn btn--dark">WhatsApp buyer</a>
+            <a href="https://wa.me/2349026125502" className="btn btn--dark">WhatsApp {v.key === 'teaching' ? 'parent' : 'buyer'}</a>
             <button type="button" className="btn btn--outline" onClick={() => setStatus('Declined')} disabled={b.status !== 'New'}>Decline</button>
           </div>
         </div>
@@ -53,8 +57,9 @@ export function VendorBookings() {
 }
 
 export function VendorEnquiries() {
+  const v = useVendor()
   usePageTitle('Enquiries')
-  const [list, setList] = useState(V_ENQUIRIES)
+  const [list, setList] = useState(v.data.enquiries)
   const [sel, setSel] = useState(1)
   const [text, setText] = useState('')
   const e = list.find((x) => x.id === sel)
@@ -92,9 +97,9 @@ export function VendorEnquiries() {
             {e.thread.map((m, i) => <p key={i} className={m.me ? 'me' : ''}>{m.text}<small>{m.time}</small></p>)}
           </div>
           <div className="inbox__quick">
-            <button type="button" onClick={() => send("Yes, it's available")}>Yes, it's available</button>
+            <button type="button" onClick={() => send(v.key === 'products' || v.key === 'both' ? "Yes, it's available" : 'Yes, I have a slot. Which day suits you?')}>{v.key === 'products' || v.key === 'both' ? "Yes, it's available" : 'I have a free slot'}</button>
             <Link to="/vendor/enquiries/1/payment-link" className="is-warm">Send payment link</Link>
-            <button type="button" onClick={() => send('Our store is at Shop 12, Garki Area 11 Shopping Plaza.')}>Share store location</button>
+            <button type="button" onClick={() => send('We are at Shop 12, Garki Area 11 Shopping Plaza.')}>Share location</button>
           </div>
           <form className="inbox__send" onSubmit={(ev) => { ev.preventDefault(); send() }}>
             <input aria-label="Reply" value={text} onChange={(ev) => setText(ev.target.value)} placeholder="Type a reply…" />

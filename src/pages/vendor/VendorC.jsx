@@ -1,20 +1,22 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Head, Stat, Tag, Tabs, Toggle } from '../../components/Dash'
-import { V_LEADS } from '../../data/dash'
+import { useVendor } from '../../auth/useVendor'
 import { formatPrice } from '../../utils/formatPrice'
 import { usePageTitle } from '../../hooks/usePageTitle'
 
 export function VendorLeads() {
-  usePageTitle('Leads')
+  const v = useVendor()
+  const V_LEADS = v.data.leads
+  usePageTitle(v.words.leads)
   const [tab, setTab] = useState('New (4)')
   const [passed, setPassed] = useState([])
-  const tabs = ['New (4)', 'Quoted (1)', 'Won (1)', 'Passed (0)']
+  const tabs = [`New (${V_LEADS.length})`, 'Quoted (1)', 'Won (1)', 'Passed (0)']
   const rows = tab.startsWith('New') ? V_LEADS.filter((l) => !passed.includes(l.id)) : []
 
   return (
     <>
-      <Head eyebrow="Buyer requests" title="Leads for you today" sub={<>Matched to Electronics &amp; Gadgets in Garki, Wuse 2 and Area 1. <Link to="/vendor/leads/alerts">Change</Link></>}>
+      <Head eyebrow={v.key === 'teaching' ? 'Student requests' : 'Buyer requests'} title={`${v.words.leads} for you today`} sub={<>Matched to {v.biz.category} in Garki, Wuse 2 and Area 1. <Link to="/vendor/leads/alerts">Change</Link></>}>
         <Link to="/vendor/leads/alerts" className="dbtn">Alert settings</Link>
       </Head>
       <div className="dgrid dgrid--4 mb">
@@ -46,6 +48,7 @@ export function VendorLeads() {
 }
 
 export function VendorLeadAlerts() {
+  const v = useVendor()
   usePageTitle('Lead alerts')
   const [areas, setAreas] = useState(['Garki', 'Wuse 2', 'Area 1'])
   const [on, setOn] = useState({ instant: true, brief: true, email: false })
@@ -82,8 +85,8 @@ export function VendorLeadAlerts() {
           <div className="phone">
             <div className="phone__msg">
               <b>The Contour Marketing</b>
-              <p>Good morning, Orbit Gadgets<br />Yesterday: 96 profile views · 3 enquiries · 1 booking.</p>
-              <p>4 new leads match you, including “10 wireless earbuds for staff gifts” (₦250k–₦350k, Area 1).</p>
+              <p>Good morning, {v.biz.name}<br />Yesterday: 96 profile views · 3 enquiries · 1 booking.</p>
+              <p>{v.data.leads.length} new {v.words.leads.toLowerCase()} match you, including “{v.data.leads[0].title.slice(0, 48)}…” ({v.data.leads[0].budget}, {v.data.leads[0].area}).</p>
               <p>To do: confirm Kene's booking for Friday.</p>
               <small>7:30 AM</small>
             </div>
@@ -100,13 +103,15 @@ export function VendorLeadAlerts() {
 export function VendorSendQuote() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const v = useVendor()
+  const V_LEADS = v.data.leads
   const lead = V_LEADS.find((l) => l.id === id) || V_LEADS[0]
   usePageTitle('Send a quote')
-  const [price, setPrice] = useState('320000')
+  const [price, setPrice] = useState(v.quotePrice)
   const [inc, setInc] = useState(['Gift wrapping', 'Free delivery'])
   const [sent, setSent] = useState(false)
   const [att, setAtt] = useState(0)
-  const ATT = [['Pulse Mini Earbuds', '₦38,500 each', 'headphones'], ['Pulse Pro Wireless Headphones', '₦89,000 each', 'headphones']]
+  const ATT = v.quoteAttach
   const opts = ['Gift wrapping', 'Free delivery', 'Warranty', 'Invoice for company']
   const flip = (o) => setInc(inc.includes(o) ? inc.filter((x) => x !== o) : [...inc, o])
 
@@ -142,7 +147,7 @@ export function VendorSendQuote() {
             <label className="dfield">Ready by<select><option>Fri, 11 Dec (pickup or delivery)</option><option>Sat, 12 Dec</option></select></label>
           </div>
           <div className="dfield">What's included<div className="dchips">{opts.map((o) => <button key={o} type="button" className={inc.includes(o) ? 'is-on' : ''} onClick={() => flip(o)}>{o}</button>)}</div></div>
-          <label className="dfield">Message to {lead.who.split(' ')[0]}<textarea rows={4} defaultValue="10 × Pulse Mini Earbuds in black, each gift-wrapped with a card. Bulk price for 10 (usually ₦38,500 each), with free delivery to Area 1 on Friday." /></label>
+          <label className="dfield">Message to {lead.who.split(' ')[0]}<textarea rows={4} defaultValue={v.quoteMsg} /></label>
           <div className="attached"><img src={`/photos/${ATT[att][2]}.jpg`} alt="" /><span><b>Attached listing: {ATT[att][0]}</b><small>{ATT[att][1]} · buyer can view photos and reviews</small></span><button type="button" onClick={() => setAtt((att + 1) % ATT.length)} style={{ padding: 0, border: 0, background: 'none', fontSize: 12, fontWeight: 700, color: 'var(--tcm-blue)' }}>Change</button></div>
           <p className="dnote" style={{ margin: 0 }}>Phone numbers and links in messages are hidden. You can edit your quote until {lead.who.split(' ')[0]} opens it.</p>
           <button type="submit" className="btn btn--orange" disabled={!(Number(price) > 0)}>Send quote · {formatPrice(Number(price) || 0)}</button>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
+import { OFFER_TO_TYPE } from '../data/vendorTypes'
 import { ArrowRightIcon, CheckCircleIcon } from '../components/Icons'
 import { CATEGORIES, AREAS } from '../data/sampleListings'
 import { usePageTitle } from '../hooks/usePageTitle'
@@ -34,7 +35,7 @@ export default function RegisterBusiness() {
       setStep(step + 1)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } else {
-      markApplied()
+      markApplied({ offer: OFFER_TO_TYPE[form.offer], bizName: form.name.trim() || undefined })
       setDone(true) // The real submit arrives with the backend application endpoint.
     }
   }
@@ -90,8 +91,8 @@ export default function RegisterBusiness() {
             <fieldset>
               <legend>What do you offer?</legend>
               <div className="reg__toggle">
-                {['Products', 'Services', 'Both'].map((o) => (
-                  <button type="button" key={o} aria-pressed={form.offer === o} onClick={() => setForm({ ...form, offer: o })}>{o}</button>
+                {['Products', 'Services', 'Teaching', 'Both'].map((o) => (
+                  <button type="button" key={o} aria-pressed={form.offer === o} onClick={() => setForm({ ...form, offer: o, category: o === 'Teaching' ? 'Education & Tutoring' : form.category })}>{o === 'Both' ? 'Products & services' : o}</button>
                 ))}
               </div>
             </fieldset>

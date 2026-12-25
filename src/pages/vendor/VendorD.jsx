@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Head, Stat, Tag, Tabs, Toggle, Bars } from '../../components/Dash'
-import { V_PAYMENTS, V_REVIEWS, vendorGets, COMMISSION } from '../../data/dash'
+import { Head, Stat, Tag, Tabs, Toggle } from '../../components/Dash'
+import { vendorGets, COMMISSION } from '../../data/dash'
+import { useVendor } from '../../auth/useVendor'
 import { formatPrice } from '../../utils/formatPrice'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import PayModal from '../../components/PayModal'
@@ -9,6 +10,8 @@ import PayModal from '../../components/PayModal'
 const BANKS = ['GTBank', 'Access Bank', 'First Bank', 'UBA', 'Zenith Bank', 'Kuda', 'Opay', 'Moniepoint']
 
 export function VendorEarnings() {
+  const v = useVendor()
+  const V_PAYMENTS = v.data.payments
   usePageTitle('Earnings')
   const [account, setAccount] = useState({ bank: 'GTBank', last4: '4471' })
   const [step, setStep] = useState('view') // view | form | code | done
@@ -49,7 +52,7 @@ export function VendorEarnings() {
           <div className="dpanel dpanel--dark dform">
             <small style={{ color: 'var(--tcm-orange)', fontWeight: 800, letterSpacing: '.18em' }}>PAYOUT ACCOUNT</small>
             <h2 style={{ fontSize: 24 }}>{account.bank} • • • • {account.last4}</h2>
-            <small>Orbit Gadgets Ltd</small>
+            <small>{v.biz.name}</small>
             <small style={{ color: '#8fb4ff' }}>● Name matches your verified business</small>
 
             {step === 'view' && (
@@ -98,6 +101,7 @@ export function VendorEarnings() {
 }
 
 export function VendorAnalytics() {
+  const v = useVendor()
   usePageTitle('Analytics')
   const [range, setRange] = useState('30 days')
   const views = [48, 62, 55, 70, 66, 84, 78, 92, 110, 100, 122, 140]
@@ -128,14 +132,14 @@ export function VendorAnalytics() {
         </div>
         <div className="dpanel">
           <h3 className="mb">Top searches that showed you</h3>
-          <ol className="tops">{[['iphone alternative', 410], ['5g phone abuja', 322], ['wireless headphones', 268], ['phone shop garki', 190], ['earbuds', 121]].map(([t, v], i) => <li key={t}><span>{i + 1}</span>{t}<b>{v}</b></li>)}</ol>
+          <ol className="tops">{v.searches.map(([t, n], i) => <li key={t}><span>{i + 1}</span>{t}<b>{n}</b></li>)}</ol>
         </div>
       </div>
       <div className="dpanel">
         <h3 className="mb">Listing performance</h3>
         <div className="dscroll"><table className="dtable">
-          <thead><tr><th>Listing</th><th>Views</th><th>Enquiries</th><th>Bookings</th><th>Conversion</th></tr></thead>
-          <tbody>{[['Nova X5 5G Smartphone', 1180, 18, 14, '1.2%'], ['Pulse Pro Wireless Headphones', 760, 11, 6, '0.8%'], ['Pulse Mini Earbuds', 330, 5, 2, '0.6%']].map((r) => <tr key={r[0]}><td><b>{r[0]}</b></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td style={{ color: 'var(--tcm-blue)', fontWeight: 800 }}>{r[4]}</td></tr>)}</tbody>
+          <thead><tr><th>Listing</th><th>Views</th><th>Enquiries</th><th>{v.words.bookings}</th><th>Conversion</th></tr></thead>
+          <tbody>{v.topListings.map((r) => <tr key={r[0]}><td><b>{r[0]}</b></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td style={{ color: 'var(--tcm-blue)', fontWeight: 800 }}>{r[4]}</td></tr>)}</tbody>
         </table></div>
       </div>
     </>
@@ -143,8 +147,9 @@ export function VendorAnalytics() {
 }
 
 export function VendorReviews() {
+  const v = useVendor()
   usePageTitle('Reviews')
-  const [items, setItems] = useState(V_REVIEWS)
+  const [items, setItems] = useState(v.data.reviews)
   const [draft, setDraft] = useState({})
   const [flagged, setFlagged] = useState([])
   const post = (id) => { if ((draft[id] || '').trim()) { setItems(items.map((r) => (r.id === id ? { ...r, reply: draft[id] } : r))); setDraft({ ...draft, [id]: '' }) } }
@@ -183,6 +188,7 @@ export function VendorReviews() {
 }
 
 export function VendorSettings() {
+  const v = useVendor()
   usePageTitle('Business profile & plan')
   const [saved, setSaved] = useState(false)
   const [n, setN] = useState({ wa: true, mail: true, weekly: false })
@@ -197,11 +203,11 @@ export function VendorSettings() {
       <div className="dgrid dgrid--main" style={{ gridTemplateColumns: 'minmax(0,1fr) 360px' }}>
         <div className="dcol">
           <div className="dpanel" style={{ padding: 0, overflow: 'hidden' }}>
-            <div className="cover"><img src="/photos/phone.jpg" alt="" /><button type="button" className="dbtn dbtn--sm">Change cover</button></div>
+            <div className="cover"><img src={`/photos/${v.biz.photo}.jpg`} alt="" /><button type="button" className="dbtn dbtn--sm">Change cover</button></div>
             <div className="dform" style={{ padding: 24 }} onChange={() => setSaved(false)}>
-              <div className="logorow"><img src="/photos/phone.jpg" alt="" /><button type="button" className="dbtn dbtn--sm">Change logo</button></div>
-              <div className="drow"><label className="dfield">Business name<input defaultValue="Orbit Gadgets" /></label><label className="dfield">Category<select><option>Electronics &amp; Gadgets</option></select></label></div>
-              <label className="dfield">About your business<textarea rows={3} defaultValue="A trusted gadget store offering tested smartphones, audio gear and accessories with clear pricing and after-sales support." /></label>
+              <div className="logorow"><img src={`/photos/${v.biz.photo}.jpg`} alt="" /><button type="button" className="dbtn dbtn--sm">Change logo</button></div>
+              <div className="drow"><label className="dfield">Business name<input defaultValue={v.biz.name} /></label><label className="dfield">Category<select defaultValue={v.biz.category}><option>{v.biz.category}</option></select></label></div>
+              <label className="dfield">About your business<textarea rows={3} defaultValue={v.biz.about} /></label>
               <div className="drow"><label className="dfield">Phone<input defaultValue="0809 000 4471" /></label><label className="dfield">WhatsApp<input defaultValue="0809 000 4471" /></label></div>
               <label className="dfield">Address<input defaultValue="Shop 12, Garki Area 11 Shopping Plaza, Abuja" /></label>
             </div>
@@ -244,6 +250,7 @@ export function VendorSettings() {
 }
 
 export function VendorUpgrade() {
+  const v = useVendor()
   usePageTitle('Upgrade')
   const navigate = useNavigate()
   const [plan, setPlan] = useState('Premium')
@@ -256,7 +263,7 @@ export function VendorUpgrade() {
   ]
   return (
     <>
-      <Head back={{ to: '/vendor/settings', label: 'Profile & plan' }} title="Upgrade Orbit Gadgets" sub="Billed monthly. Cancel anytime from Profile & plan." />
+      <Head back={{ to: '/vendor/settings', label: 'Profile & plan' }} title={`Upgrade ${v.biz.name}`} sub="Billed monthly. Cancel anytime from Profile & plan." />
       <div className="dgrid dgrid--main" style={{ gridTemplateColumns: 'minmax(0,1fr) 400px' }}>
         <div className="dcol">
           {plans.map((x) => (
