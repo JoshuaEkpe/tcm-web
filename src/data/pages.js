@@ -106,6 +106,24 @@ export const PRICING_FAQS = [
 ]
 
 // ---------- Service booking ----------
+export const LESSON_PACKS = {
+  'maths-home-lesson': [
+    { title: 'Free trial', text: 'First 20 minutes, no payment', price: 0 },
+    { title: 'Single lesson', text: '1 hour', price: 6000 },
+    { title: '4-lesson pack', text: 'Once a week for a month', price: 22000 },
+  ],
+  'waec-maths-crash-course': [
+    { title: 'Free trial', text: 'First 20 minutes, no payment', price: 0 },
+    { title: 'Single session', text: '2 hours', price: 12000 },
+    { title: '5-week course', text: '2 hours a week', price: 60000 },
+  ],
+  'jamb-maths-small-group': [
+    { title: 'Free trial', text: 'First 20 minutes, no payment', price: 0 },
+    { title: 'Single session', text: '90 minutes, group of up to 4', price: 8000 },
+    { title: '4-session pack', text: 'Once a week for a month', price: 28000 },
+  ],
+}
+
 export const BOOKING_OPTIONS = {
   'protective-styling-appointment': [
     { title: 'Knotless braids', text: 'Mid-back length · about 4 hours', price: 32000 },

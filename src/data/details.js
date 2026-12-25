@@ -2,6 +2,33 @@
 // Day 3 of the frontend plan replaces this with the real API.
 
 export const LISTING_DETAILS = {
+  'maths-home-lesson': {
+    description: 'One-to-one maths lessons that follow your school scheme of work. Every lesson ends with practice questions and a short progress note for the parent.',
+    stock: 'Taking new students',
+    options: [['Online', 'Google Meet · No travel'], ['At your home', 'Gwarinpa, Kubwa, Garki, Wuse']],
+    specsTitle: 'About this lesson',
+    specs: [['Levels', 'JSS1 to SS3'], ['Length', '1 hour'], ['Group size', 'One to one'], ['Where', 'Online or at home'], ['Materials', 'Past questions included'], ['Trial', 'First 20 minutes free']],
+    reviewCount: 17,
+    trust: ['Verified teacher', 'Free 20-minute trial', 'Progress note after every lesson'],
+  },
+  'waec-maths-crash-course': {
+    description: 'A five-week revision plan that works through every WAEC maths topic with timed past questions and corrections.',
+    stock: 'Taking new students',
+    options: [['Online', 'Google Meet · No travel'], ['At your home', 'Gwarinpa, Kubwa, Garki, Wuse']],
+    specsTitle: 'About this lesson',
+    specs: [['Levels', 'SS3'], ['Length', '2 hours'], ['Group size', 'One to one'], ['Where', 'Online'], ['Materials', 'Past questions included'], ['Trial', 'First 20 minutes free']],
+    reviewCount: 17,
+    trust: ['Verified teacher', 'Free 20-minute trial', 'Progress note after every lesson'],
+  },
+  'jamb-maths-small-group': {
+    description: 'Small-group JAMB maths practice, four students at most, with weekly mock tests and score tracking.',
+    stock: 'Taking new students',
+    options: [['Online', 'Google Meet · No travel'], ['At your home', 'Gwarinpa, Kubwa, Garki, Wuse']],
+    specsTitle: 'About this lesson',
+    specs: [['Levels', 'SS3'], ['Length', '90 minutes'], ['Group size', 'Up to 4 students'], ['Where', 'Online'], ['Materials', 'Mock tests included'], ['Trial', 'First 20 minutes free']],
+    reviewCount: 17,
+    trust: ['Verified teacher', 'Free 20-minute trial', 'Progress note after every lesson'],
+  },
   'nova-x5-5g-smartphone': {
     description: 'A fast, reliable 5G smartphone with a bright display, all-day battery, dual SIM support and a crisp everyday camera system. Sealed in box, with a 12-month vendor warranty.',
     stock: '6 in stock',
@@ -87,6 +114,7 @@ export const BUSINESS_DETAILS = {
   'naya-beauty-studio': { openNow: 'Open now · closes 7pm', reviews: 31, since: 'Jan 2026', address: '8 Ibrahim Babangida Way, Maitama', phone: '+234 803 555 0142', instagram: '@nayabeauty.abj', hours: [['Mon – Sat', '9:00 AM – 7:00 PM'], ['Sunday', 'Closed']], verifiedOn: 'Feb 2026' },
   'luma-events-and-home': { openNow: 'Open now · closes 7pm', reviews: 46, since: 'Mar 2026', address: 'Plot 14, Obafemi Awolowo Way, Jabi', phone: '+234 803 000 1142', instagram: '@lumaevents.abj', hours: [['Mon – Fri', '9:00 AM – 7:00 PM'], ['Saturday', '10:00 AM – 6:00 PM'], ['Sunday', 'By appointment']], verifiedOn: 'Mar 2026' },
   'orbit-gadgets': { openNow: 'Open now · closes 8pm', reviews: 24, since: 'Feb 2026', address: 'Shop 22, Garki Area 11 Market', phone: '+234 803 555 0188', instagram: '@orbitgadgets.ng', hours: [['Mon – Sat', '9:00 AM – 8:00 PM'], ['Sunday', '1:00 PM – 6:00 PM']], verifiedOn: 'Feb 2026' },
+  'bright-minds-maths': { openNow: 'Taking students · replies in 1 hour', reviews: 17, since: 'Sep 2026', address: 'Home lessons across Gwarinpa, Kubwa, Garki and Wuse. Online lessons anywhere.', phone: '+234 803 555 0166', instagram: '@brightmindsmaths', hours: [['Mon – Fri', '3:00 PM – 8:00 PM'], ['Saturday', '8:00 AM – 2:00 PM'], ['Sunday', 'Closed']], verifiedOn: 'Oct 2026' },
   'aurelia-house': { openNow: 'Open now · closes 6pm', reviews: 17, since: 'Apr 2026', address: '12 Aminu Kano Crescent, Wuse 2', phone: '+234 803 555 0120', instagram: '@aureliahouse.ng', hours: [['Mon – Sat', '10:00 AM – 6:00 PM'], ['Sunday', 'Closed']], verifiedOn: 'Apr 2026' },
 }
 
@@ -106,3 +134,18 @@ export const EXTRA_LISTINGS = [
   { id: 'x2', slug: 'bridal-makeup-home-visit', title: 'Bridal Makeup (Home Visit)', type: 'service', business: 'Glow by Ifeoma', verified: true, rating: 4.9, price: 60000, area: 'Abuja', category: 'Beauty & Salons', photo: 'store', featured: true },
   { id: 'x3', slug: 'silk-press-and-trim', title: 'Silk Press & Trim', type: 'service', business: 'Naya Beauty Studio', verified: true, rating: 4.8, price: 22000, area: 'Maitama', category: 'Beauty & Salons', photo: 'salon' },
 ]
+
+// What a teacher's storefront shows besides the lessons. In the backend this is the teacher's profile.
+export const TEACHER_INFO = {
+  'bright-minds-maths': {
+    title: 'Mrs Adaeze Nwosu, B.Sc. Mathematics Education',
+    years: '9 years teaching',
+    subjects: ['Mathematics', 'Further Mathematics'],
+    levels: ['Primary 6 Common Entrance', 'JSS1 to JSS3', 'SS1 to SS3', 'WAEC and JAMB'],
+    modes: ['Online (Google Meet)', 'At your home'],
+    areas: 'Gwarinpa, Kubwa, Garki and Wuse 2',
+    credentials: ['Qualification checked by our team', 'Teaching certificate (TRCN) seen', 'Identity confirmed'],
+    how: ['Free 20-minute first session so your child meets the teacher', 'Lessons follow the school scheme of work', 'A short progress note after every lesson', 'Reschedule free up to 12 hours before'],
+    packs: [['Single lesson', '1 hour', 6000], ['4-lesson pack', 'Once a week for a month', 22000], ['WAEC crash course', '5 weeks, 2 hours a week', 60000]],
+  },
+}

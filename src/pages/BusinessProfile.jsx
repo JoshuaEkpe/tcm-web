@@ -5,17 +5,19 @@ import NotFound from './NotFound'
 import { VerifiedIcon, StarIcon, HeartIcon, ChatIcon, CheckIcon, ShieldOutlineIcon, PinIcon } from '../components/Icons'
 import { getListings } from '../api/listings'
 import { VENDORS } from '../data/sampleListings'
-import { BUSINESS_DETAILS, PRODUCT_REVIEWS } from '../data/details'
+import { BUSINESS_DETAILS, PRODUCT_REVIEWS, TEACHER_INFO } from '../data/details'
 import { slugify } from '../utils/slugify'
 import { usePageTitle } from '../hooks/usePageTitle'
 import './BusinessProfile.css'
 
 const TABS = ['Listings', 'About', 'Photos', 'Reviews']
+const TEACHER_TABS = ['Lessons', 'About the teacher', 'Reviews']
 
 export default function BusinessProfile() {
   const { slug } = useParams()
   const vendor = VENDORS.find((v) => slugify(v.name) === slug)
-  const [tab, setTab] = useState('Listings')
+  const teacher = vendor?.teacher ? TEACHER_INFO[slug] : null
+  const [tab, setTab] = useState(teacher ? 'Lessons' : 'Listings')
   const [saved, setSaved] = useState(false)
   usePageTitle(vendor ? vendor.name : 'Business')
 
@@ -56,7 +58,7 @@ export default function BusinessProfile() {
         </section>
 
         <div className="tabs" role="tablist">
-          {TABS.map((name) => (
+          {(teacher ? TEACHER_TABS : TABS).map((name) => (
             <button key={name} role="tab" aria-selected={tab === name} className={tab === name ? 'is-on' : ''} onClick={() => setTab(name)}>
               {name === 'Reviews' ? `Reviews (${info.reviews})` : name}
             </button>
@@ -65,14 +67,38 @@ export default function BusinessProfile() {
 
         <div className="blayout">
           <div className="bmain">
-            {tab === 'Listings' && (
+            {(tab === 'Listings' || tab === 'Lessons') && (
               <>
                 <div className="bmain__head">
-                  <h2>Listings <span>· {items.length}</span></h2>
-                  <small>Sorted by most booked</small>
+                  <h2>{teacher ? 'Lessons' : 'Listings'} <span>· {items.length}</span></h2>
+                  <small>{teacher ? 'First 20 minutes free' : 'Sorted by most booked'}</small>
                 </div>
                 <div className="bgrid">
                   {items.map((l) => <ListingCard key={l.id} listing={l} />)}
+                </div>
+              </>
+            )}
+
+            {tab === 'About the teacher' && teacher && (
+              <>
+                <div className="bcard">
+                  <h2>{teacher.title}</h2>
+                  <p className="about">{vendor.about}</p>
+                  <dl className="tinfo">
+                    <dt>Experience</dt><dd>{teacher.years}</dd>
+                    <dt>Subjects</dt><dd>{teacher.subjects.join(', ')}</dd>
+                    <dt>Levels</dt><dd>{teacher.levels.join(' · ')}</dd>
+                    <dt>How lessons run</dt><dd>{teacher.modes.join(' · ')}</dd>
+                    <dt>Home lessons in</dt><dd>{teacher.areas}</dd>
+                  </dl>
+                </div>
+                <div className="bcard">
+                  <h2>How lessons work</h2>
+                  <ul className="tlist">{teacher.how.map((t) => <li key={t}><CheckIcon size={15} /> {t}</li>)}</ul>
+                </div>
+                <div className="bcard">
+                  <h2>Prices</h2>
+                  <ul className="hours">{teacher.packs.map(([n, d, p]) => <li key={n}><span>{n} <small>· {d}</small></span><b>₦{p.toLocaleString('en-NG')}</b></li>)}</ul>
                 </div>
               </>
             )}
@@ -108,9 +134,9 @@ export default function BusinessProfile() {
 
           <aside className="bside">
             <section className="bcard">
-              <h3>Contact &amp; location</h3>
+              <h3>{teacher ? 'Contact & areas' : 'Contact & location'}</h3>
               <dl>
-                <dt>Address</dt><dd>{info.address}</dd>
+                <dt>{teacher ? 'Where' : 'Address'}</dt><dd>{info.address}</dd>
                 <dt>Phone / WhatsApp</dt><dd>{info.phone}</dd>
                 <dt>Instagram</dt><dd>{info.instagram}</dd>
               </dl>
@@ -118,7 +144,7 @@ export default function BusinessProfile() {
             </section>
 
             <section className="bcard">
-              <h3>Opening hours</h3>
+              <h3>{teacher ? 'Teaching hours' : 'Opening hours'}</h3>
               <ul className="hours">
                 {info.hours.map(([day, time]) => (
                   <li key={day}><span>{day}</span><b>{time}</b></li>
@@ -129,9 +155,9 @@ export default function BusinessProfile() {
             <section className="why">
               <p>Why it’s verified</p>
               <ul>
-                <li><CheckIcon size={15} /> Business details reviewed</li>
-                <li><CheckIcon size={15} /> Phone number confirmed</li>
-                <li><CheckIcon size={15} /> Location visited by our team</li>
+                {teacher ? teacher.credentials.map((c) => <li key={c}><CheckIcon size={15} /> {c}</li>) : <li><CheckIcon size={15} /> Business details reviewed</li>}
+                {!teacher && <li><CheckIcon size={15} /> Phone number confirmed</li>}
+                {!teacher && <li><CheckIcon size={15} /> Location visited by our team</li>}
               </ul>
               <small>Verified by The Contour Marketing · {info.verifiedOn}</small>
             </section>

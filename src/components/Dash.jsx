@@ -3,7 +3,6 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { D } from './DashIcons'
 import { useAuth } from '../auth/AuthContext'
 import { useVendor } from '../auth/useVendor'
-import { VENDOR_TYPES } from '../data/vendorTypes'
 import './Dash.css'
 
 /* ---------- sidebars ---------- */
@@ -23,7 +22,7 @@ function Logo() {
 }
 
 function Sidebar({ kind, onNavigate }) {
-  const { user, signOut, setOffer } = useAuth()
+  const { signOut } = useAuth()
   const v = useVendor()
   const vendor = kind === 'vendor'
   const nav = vendor ? v.nav : ADMIN_NAV
@@ -50,19 +49,13 @@ function Sidebar({ kind, onNavigate }) {
       </nav>
       {vendor ? (
         <>
-          <label className="dash-demo">
-            <small>Demo view (team preview only)</small>
-            <select value={user?.offer || 'products'} onChange={(e) => setOffer(e.target.value)}>
-              {Object.values(VENDOR_TYPES).map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}
-            </select>
-          </label>
           <div className="dash-promo">
             <b>Go Premium</b>
             <p>Featured placement, priority in search and full analytics.</p>
             <Link to="/vendor/upgrade" className="btn btn--orange" onClick={onNavigate}>Upgrade</Link>
           </div>
           <div className="dash-side__foot">
-            <Link to="/business/orbit-gadgets" onClick={onNavigate}><D name="out" size={14} /> View storefront</Link>
+            <Link to={`/business/${v.biz.slug}`} onClick={onNavigate}><D name="out" size={14} /> View storefront</Link>
             <Link to="/" onClick={() => { signOut(); onNavigate?.() }}><D name="logout" size={14} /> Log out</Link>
           </div>
         </>

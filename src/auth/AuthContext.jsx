@@ -32,17 +32,12 @@ export function AuthProvider({ children }) {
     if (user) save({ ...user, ...extra, name: extra.bizName || user.name, applied: true })
   }
 
-  // Demo only: lets the team preview each vendor type. Not part of the real product.
-  function setOffer(offer) {
-    if (user) save({ ...user, offer, name: undefined })
-  }
-
   function signOut() {
     setUser(null)
     try { localStorage.removeItem(KEY) } catch { /* private mode */ }
   }
 
-  return <AuthContext.Provider value={{ user, signIn, signOut, markApplied, setOffer }}>{children}</AuthContext.Provider>
+  return <AuthContext.Provider value={{ user, signIn, signOut, markApplied }}>{children}</AuthContext.Provider>
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

@@ -68,3 +68,10 @@
   .bhead__actions .btn { flex: 1; justify-content: center; }
   .bgrid { gap: 12px; }
 }
+
+/* teacher storefront */
+.tinfo{display:grid;grid-template-columns:150px 1fr;gap:10px 16px;margin:16px 0 0}
+.tinfo dt{color:var(--tcm-muted);font-size:14px}.tinfo dd{margin:0;font-weight:700;font-size:14px}
+.tlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.tlist li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.5}
+@media(max-width:600px){.tinfo{grid-template-columns:1fr}}

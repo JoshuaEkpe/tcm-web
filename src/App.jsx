@@ -13,6 +13,7 @@ import Legal from './pages/Legal'
 import Pricing from './pages/Pricing'
 import WriteReview from './pages/WriteReview'
 import ServiceBooking from './pages/ServiceBooking'
+import LessonBooking from './pages/LessonBooking'
 import ListingDetail from './pages/ListingDetail'
 import BusinessProfile from './pages/BusinessProfile'
 import Deals from './pages/Deals'
@@ -56,6 +57,7 @@ export default function App() {
         <Route path="/review-policy" element={<Legal doc="review-policy" />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/review/:slug" element={<RequireAuth><WriteReview /></RequireAuth>} />
+        <Route path="/book-lesson/:slug" element={<RequireAuth><LessonBooking /></RequireAuth>} />
         <Route path="/book/:slug" element={<RequireAuth><ServiceBooking /></RequireAuth>} />
         <Route path="/checkout" element={<RequireAuth><Checkout /></RequireAuth>} />
         <Route path="/checkout/:slug" element={<RequireAuth><Checkout /></RequireAuth>} />

@@ -39,6 +39,7 @@ export default function ListingDetail() {
   if (!listing) return <NotFound />
 
   const isProduct = listing.type === 'product'
+  const isLesson = !!listing.lesson
   const details = LISTING_DETAILS[listing.slug] || LISTING_DETAILS['nova-x5-5g-smartphone']
   const vendor = VENDORS.find((v) => v.name === listing.business)
   // Other listings, same type first
@@ -107,7 +108,7 @@ export default function ListingDetail() {
 
             <div className="book">
               <div className="book__head">
-                <h2>{isProduct ? 'Book this product' : 'Book this service'}</h2>
+                <h2>{isProduct ? 'Book this product' : isLesson ? 'Book this lesson' : 'Book this service'}</h2>
                 <span className="stock">{details.stock}</span>
               </div>
 
@@ -142,8 +143,8 @@ export default function ListingDetail() {
                 <b>{formatPrice(total)}</b>
               </div>
 
-              <Link to={isProduct ? `/checkout/${listing.slug}` : `/book/${listing.slug}`} className="btn btn--orange book__cta">
-                Continue to checkout <ArrowRightIcon size={16} />
+              <Link to={isProduct ? `/checkout/${listing.slug}` : isLesson ? `/book-lesson/${listing.slug}` : `/book/${listing.slug}`} className="btn btn--orange book__cta">
+                {isLesson ? 'Book a lesson' : 'Continue to checkout'} <ArrowRightIcon size={16} />
               </Link>
               <div className="book__contact">
                 <a className="btn btn--dark" href="https://wa.me/2349026125502" target="_blank" rel="noreferrer">

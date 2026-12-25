@@ -1,0 +1,17 @@
+.lb-who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.lb-who button{display:flex;flex-direction:column;gap:3px;padding:16px 18px;border:1px solid var(--tcm-border-strong);border-radius:16px;background:#fff;text-align:left}
+.lb-who button small{font-size:13px;color:var(--tcm-muted)}
+.lb-who button.is-on{border:2px solid var(--tcm-blue);background:#EEF3FF;padding:15px 17px}
+.lb-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.lb-fields label{display:grid;gap:6px;font-size:13px;font-weight:700}
+.lb-fields input,.lb-fields select,.lb-fields textarea{font:inherit;font-weight:400;padding:12px 14px;border:1px solid var(--tcm-border-strong);border-radius:12px;background:#fff;width:100%}
+.lb-wide{grid-column:1/-1}
+.lb-days{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.lb-days button{padding:10px 18px;border:1px solid var(--tcm-border-strong);border-radius:99px;background:#fff;font-weight:700;font-size:13px}
+.lb-days .is-on{background:var(--tcm-black);border-color:var(--tcm-black);color:#fff}
+.lb-done{text-align:left}
+.lb-sum{display:grid;gap:10px;margin:18px 0;padding:18px;border-radius:16px;background:#f5f5f3}
+.lb-sum div{display:flex;justify-content:space-between;gap:16px;font-size:14px}
+.lb-sum dt{color:var(--tcm-muted)}.lb-sum dd{margin:0;font-weight:700;text-align:right}
+.lb-next{margin:0 0 20px;padding-left:20px;display:grid;gap:8px;font-size:14px}
+@media(max-width:600px){.lb-who,.lb-fields{grid-template-columns:1fr}}

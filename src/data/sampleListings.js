@@ -25,6 +25,9 @@ export const listings = [
   { id: 6, slug: 'pulse-pro-wireless-headphones', title: 'Pulse Pro Wireless Headphones', type: 'product', business: 'Orbit Gadgets', verified: true, rating: 4.8, price: 89000, oldPrice: 105000, area: 'Garki', category: 'Electronics & Gadgets', photo: 'headphones', featured: true },
   { id: 7, slug: 'personal-styling-session', title: 'Personal Styling Session', type: 'service', business: 'Aurelia House', verified: true, rating: 4.8, price: 25000, area: 'Wuse 2', category: 'Fashion & Clothing', photo: 'store' },
   { id: 8, slug: 'ayo-structured-leather-tote', title: 'Ayo Structured Leather Tote', type: 'product', business: 'Aurelia House', verified: true, rating: 4.8, price: 48500, oldPrice: 56000, area: 'Wuse 2', category: 'Fashion & Clothing', photo: 'bag', featured: true },
+  { id: 9, slug: 'maths-home-lesson', title: 'Maths Lesson, JSS1 to SS3', type: 'service', lesson: true, business: 'Bright Minds Maths', verified: true, rating: 4.9, price: 6000, area: 'Gwarinpa', category: 'Education & Tutoring', photo: 'chair', featured: true },
+  { id: 10, slug: 'waec-maths-crash-course', title: 'WAEC Maths Crash Course', type: 'service', lesson: true, business: 'Bright Minds Maths', verified: true, rating: 4.9, price: 12000, area: 'Gwarinpa', category: 'Education & Tutoring', photo: 'chair' },
+  { id: 11, slug: 'jamb-maths-small-group', title: 'JAMB Maths Prep, Small Group', type: 'service', lesson: true, business: 'Bright Minds Maths', verified: true, rating: 4.8, price: 8000, area: 'Gwarinpa', category: 'Education & Tutoring', photo: 'store' },
 ]
 
 // Landing page extras (also sample data)
@@ -51,6 +54,7 @@ export const VENDORS = [
   { name: 'Naya Beauty Studio', category: 'Beauty & Salons', rating: 4.8, area: 'Maitama', photo: 'salon', about: 'A calm, modern beauty studio for protective styling, natural hair care and occasion makeup, known for gentle hands and punctual service.' },
   { name: 'Luma Events & Home', category: 'Events & Entertainment', rating: 4.8, area: 'Jabi', photo: 'eventhall', about: 'A detail-driven Abuja team creating warm event experiences and polished spaces through styling, catering and home care.' },
   { name: 'Orbit Gadgets', category: 'Electronics & Gadgets', rating: 4.8, area: 'Garki Area 11', photo: 'phone', about: 'A trusted gadget store offering tested smartphones, audio gear and accessories with clear pricing, product checks and after-sales support.' },
+  { name: 'Bright Minds Maths', category: 'Education & Tutoring', rating: 4.9, area: 'Gwarinpa', photo: 'chair', teacher: true, about: 'Patient, exam-focused maths lessons for primary, JSS and SS students, at home in Abuja or online. WAEC, JAMB and Common Entrance preparation.' },
   { name: 'Aurelia House', category: 'Fashion & Clothing', rating: 4.8, area: 'Wuse 2', photo: 'store', about: 'A contemporary Abuja fashion and lifestyle studio curating locally made bags, clothing and refined accessories for everyday style.' },
 ]
 

@@ -121,7 +121,7 @@ export const VENDOR_TYPES = {
   products: {
     key: 'products',
     label: 'Seller',
-    biz: { name: 'Orbit Gadgets', photo: 'phone', category: 'Electronics & Gadgets', about: 'A trusted gadget store offering tested smartphones, audio gear and accessories with clear pricing and after-sales support.' },
+    biz: { slug: 'orbit-gadgets', name: 'Orbit Gadgets', photo: 'phone', category: 'Electronics & Gadgets', about: 'A trusted gadget store offering tested smartphones, audio gear and accessories with clear pricing and after-sales support.' },
     words: { listings: 'My listings', add: 'Add listing', bookings: 'Orders', bookingsEyebrow: 'Order book', bookingsSub: 'Every order from buyers, in one place.', leads: 'Leads', thing: 'listing', confirm: 'Confirm order', done: 'Mark as delivered' },
     nav: nav([['overview', 'Overview'], ['leads', 'Leads'], ['analytics', 'Analytics'], ['listings', 'My listings'], ['add', 'Add listing'], ['bookings', 'Orders'], ['enquiries', 'Enquiries'], ['earnings', 'Earnings'], ['reviews', 'Reviews'], ['settings', 'Profile & plan']]),
     data: { listings: V_LISTINGS, bookings: V_BOOKINGS, enquiries: V_ENQUIRIES, leads: V_LEADS, payments: V_PAYMENTS, reviews: V_REVIEWS },
@@ -143,7 +143,7 @@ export const VENDOR_TYPES = {
   services: {
     key: 'services',
     label: 'Service provider',
-    biz: { name: 'Naya Beauty Studio', photo: 'salon', category: 'Beauty & Salons', about: 'A calm, modern beauty studio for protective styling, natural hair care and occasion makeup, known for gentle hands and punctual service.' },
+    biz: { slug: 'naya-beauty-studio', name: 'Naya Beauty Studio', photo: 'salon', category: 'Beauty & Salons', about: 'A calm, modern beauty studio for protective styling, natural hair care and occasion makeup, known for gentle hands and punctual service.' },
     words: { listings: 'My services', add: 'Add service', bookings: 'Bookings', bookingsEyebrow: 'Booking book', bookingsSub: 'Every appointment request from clients, in one place.', leads: 'Quote requests', thing: 'service', confirm: 'Confirm booking', done: 'Mark as completed' },
     nav: nav([['overview', 'Overview'], ['leads', 'Quote requests'], ['analytics', 'Analytics'], ['bookings', 'Bookings'], ['availability', 'Availability'], ['listings', 'My services'], ['add', 'Add service'], ['portfolio', 'Portfolio'], ['enquiries', 'Enquiries'], ['earnings', 'Earnings'], ['reviews', 'Reviews'], ['settings', 'Profile & plan']]),
     data: SERVICES,
@@ -165,7 +165,7 @@ export const VENDOR_TYPES = {
   teaching: {
     key: 'teaching',
     label: 'Teacher',
-    biz: { name: 'Bright Minds Maths', photo: 'chair', category: 'Education & Tutoring', about: 'Patient, exam-focused maths lessons for primary, JSS and SS students, at home in Abuja or online. WAEC, JAMB and Common Entrance preparation.' },
+    biz: { slug: 'bright-minds-maths', name: 'Bright Minds Maths', photo: 'chair', category: 'Education & Tutoring', about: 'Patient, exam-focused maths lessons for primary, JSS and SS students, at home in Abuja or online. WAEC, JAMB and Common Entrance preparation.' },
     words: { listings: 'My lessons', add: 'Add lesson', bookings: 'Sessions', bookingsEyebrow: 'Session book', bookingsSub: 'Every lesson booking from students and parents, in one place.', leads: 'Student requests', thing: 'lesson', confirm: 'Confirm session', done: 'Mark as taught' },
     nav: nav([['overview', 'Overview'], ['leads', 'Student requests'], ['analytics', 'Analytics'], ['bookings', 'Sessions'], ['students', 'Students'], ['availability', 'Availability'], ['listings', 'My lessons'], ['add', 'Add lesson'], ['enquiries', 'Enquiries'], ['earnings', 'Earnings'], ['reviews', 'Reviews'], ['settings', 'Profile & plan']]),
     data: TEACHING,
