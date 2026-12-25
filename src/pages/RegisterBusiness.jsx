@@ -84,18 +84,26 @@ export default function RegisterBusiness() {
             <p className="reg__sub">This is what buyers see first on your profile.</p>
             <label>Business name<input value={form.name} onChange={set('name')} required /></label>
             <label>Category
-              <select value={form.category} onChange={set('category')}>
+              <select value={form.category} onChange={(e) => {
+                const category = e.target.value
+                const teaching = category === 'Education & Tutoring'
+                setForm({ ...form, category, offer: teaching ? 'Teaching' : form.offer === 'Teaching' ? 'Services' : form.offer })
+              }}>
                 {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
               </select>
             </label>
-            <fieldset>
-              <legend>What do you offer?</legend>
-              <div className="reg__toggle">
-                {['Products', 'Services', 'Teaching', 'Both'].map((o) => (
-                  <button type="button" key={o} aria-pressed={form.offer === o} onClick={() => setForm({ ...form, offer: o, category: o === 'Teaching' ? 'Education & Tutoring' : form.category })}>{o === 'Both' ? 'Both' : o}</button>
-                ))}
-              </div>
-            </fieldset>
+            {form.offer === 'Teaching' ? (
+              <p className="reg__sub" style={{ margin: 0 }}>You teach lessons, so you will get the teacher dashboard: sessions, students and availability.</p>
+            ) : (
+              <fieldset>
+                <legend>What do you offer?</legend>
+                <div className="reg__toggle">
+                  {['Products', 'Services', 'Both'].map((o) => (
+                    <button type="button" key={o} aria-pressed={form.offer === o} onClick={() => setForm({ ...form, offer: o })}>{o}</button>
+                  ))}
+                </div>
+              </fieldset>
+            )}
             <label>Short description
               <textarea rows={4} maxLength={MAX_DESCRIPTION} value={form.description} onChange={set('description')} required />
               <small>{form.description.length} / {MAX_DESCRIPTION} characters</small>

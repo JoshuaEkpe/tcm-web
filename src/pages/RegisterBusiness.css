@@ -26,9 +26,8 @@
 .reg textarea { resize: vertical; }
 .reg input:focus, .reg select:focus, .reg textarea:focus { outline: none; border-color: var(--tcm-blue); box-shadow: var(--tcm-focus-ring); }
 .reg label small { font-size: 12px; font-weight: 500; color: var(--tcm-muted-2); }
-.reg__toggle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.reg__toggle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .reg__toggle button { height: 42px; padding: 0 6px; border: 1px solid var(--tcm-border-strong); border-radius: 12px; background: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; }
-@media (max-width: 560px) { .reg__toggle { grid-template-columns: repeat(2, 1fr); } }
 .reg__toggle button[aria-pressed='true'] { border-color: var(--tcm-black); background: var(--tcm-black); color: #fff; }
 .reg__two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .reg__drop { align-items: center; gap: 6px; padding: 40px 20px; border: 2px dashed var(--tcm-border-strong); border-radius: 20px; background: #FAFAF8; text-align: center; cursor: pointer; }
