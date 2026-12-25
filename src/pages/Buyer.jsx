@@ -5,6 +5,7 @@ import { formatPrice } from '../utils/formatPrice'
 import { Toggle } from '../components/Dash'
 import ListingCard from '../components/ListingCard'
 import { getListing } from '../api/listings'
+import { listLessons } from '../data/lessonStore'
 import { CalendarIcon, ChatIcon, TagIcon, StarIcon, ArrowRightIcon, CheckIcon } from '../components/Icons'
 import './Buyer.css'
 
@@ -147,6 +148,11 @@ const MY_BOOKINGS = [
 
 export function BuyerAccount() {
   usePageTitle('My bookings')
+  // Lessons the customer booked on this device (demo storage) come first.
+  const lessons = listLessons().map((l) => ({
+    ref: l.ref, title: l.title, sub: `${l.business} · ${l.student.name} · ${l.days[0] || 'Wed'} ${l.time}`, photo: l.photo, amt: l.amount || 0,
+    st: l.status === 'confirmed' ? 'Confirmed' : 'Awaiting teacher', tone: l.status === 'confirmed' ? 'green' : 'amber', act: 'Open lesson & chat', to: `/account/lessons/${l.ref}`, ghost: true,
+  }))
   return (
     <div className="page acc">
       <AccountNav />
@@ -154,11 +160,11 @@ export function BuyerAccount() {
         <p className="eyebrow">My account</p>
         <h1>My bookings</h1>
         <div className="acc__list">
-          {MY_BOOKINGS.map((b) => (
+          {[...lessons, ...MY_BOOKINGS].map((b) => (
             <article key={b.ref} className="abk">
               <img src={`/photos/${b.photo}.jpg`} alt="" />
               <div><p><em className={`abk__tag abk__tag--${b.tone}`}>{b.st}</em> <small>{b.ref}</small></p><b>{b.title}</b><small>{b.sub}</small></div>
-              <div className="abk__r"><b>{formatPrice(b.amt)}</b>{b.ghost ? <Link to={b.to} className="abk__link">{b.act}</Link> : <Link to={b.to} className="btn btn--orange">{b.act}</Link>}</div>
+              <div className="abk__r"><b>{b.amt ? formatPrice(b.amt) : 'Free trial'}</b>{b.ghost ? <Link to={b.to} className="abk__link">{b.act}</Link> : <Link to={b.to} className="btn btn--orange">{b.act}</Link>}</div>
             </article>
           ))}
         </div>

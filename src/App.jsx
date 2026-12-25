@@ -14,6 +14,7 @@ import Pricing from './pages/Pricing'
 import WriteReview from './pages/WriteReview'
 import ServiceBooking from './pages/ServiceBooking'
 import LessonBooking from './pages/LessonBooking'
+import LessonHome from './pages/LessonHome'
 import ListingDetail from './pages/ListingDetail'
 import BusinessProfile from './pages/BusinessProfile'
 import Deals from './pages/Deals'
@@ -69,6 +70,7 @@ export default function App() {
         <Route path="/orders/:ref/dispute" element={<RequireAuth><OpenDispute /></RequireAuth>} />
         <Route path="/request" element={<RequireAuth><PostRequest /></RequireAuth>} />
         <Route path="/request/quotes" element={<RequireAuth><RequestQuotes /></RequireAuth>} />
+        <Route path="/account/lessons/:ref" element={<RequireAuth><LessonHome /></RequireAuth>} />
         <Route path="/account" element={<RequireAuth><BuyerAccount /></RequireAuth>} />
         <Route path="/account/settings" element={<RequireAuth><AccountSettings /></RequireAuth>} />
         <Route path="/account/notifications" element={<RequireAuth><Notifications /></RequireAuth>} />

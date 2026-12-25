@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import PayModal from '../components/PayModal'
+import { createLesson } from '../data/lessonStore'
 import NotFound from './NotFound'
-import { VerifiedIcon, StarIcon, ArrowRightIcon, CheckCircleIcon, ChatIcon } from '../components/Icons'
+import { VerifiedIcon, StarIcon, ArrowRightIcon, ChatIcon } from '../components/Icons'
 import { getListing } from '../api/listings'
 import { LESSON_PACKS, TIME_SLOTS } from '../data/pages'
 import { LISTING_DETAILS } from '../data/details'
@@ -29,7 +31,9 @@ export default function LessonBooking() {
   const [time, setTime] = useState('4:30 PM')
   const [goal, setGoal] = useState('')
   const [contact, setContact] = useState({ name: '', phone: '' })
-  const [done, setDone] = useState(false)
+  const [paying, setPaying] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const navigate = useNavigate()
 
   if (!listing) return <NotFound />
   const packs = LESSON_PACKS[listing.slug] || [{ title: 'Single lesson', text: '1 hour', price: listing.price }]
@@ -39,31 +43,22 @@ export default function LessonBooking() {
   const forWhom = who === 'me' ? 'You' : student.name || 'Your child'
   const teacherFirst = 'Mrs Nwosu'
 
-  if (done) {
-    return (
-      <main className="sb-done page">
-        <div className="sb-done__card lb-done">
-          <span><CheckCircleIcon size={40} /></span>
-          <p>Lesson request sent</p>
-          <h1>{picked.title} with {listing.business}</h1>
-          <small>{teacherFirst} will reply on WhatsApp within an hour to confirm the first session.</small>
-          <dl className="lb-sum">
-            <div><dt>Student</dt><dd>{who === 'me' ? contact.name || 'You' : student.name || '—'} · {who === 'me' ? 'Adult learner' : student.level}</dd></div>
-            <div><dt>Lesson</dt><dd>{listing.title}</dd></div>
-            <div><dt>How</dt><dd>{mode}</dd></div>
-            <div><dt>Preferred</dt><dd>{days.join(', ') || '—'} · {time}</dd></div>
-            <div><dt>Price</dt><dd>{picked.price ? formatPrice(picked.price) : 'Free trial'}</dd></div>
-            {goal && <div><dt>Goal</dt><dd>{goal}</dd></div>}
-          </dl>
-          <ol className="lb-next">
-            <li><b>The teacher confirms</b> a day and time on WhatsApp.</li>
-            <li><b>Start with the free 20-minute trial</b> to see if it is a good fit.</li>
-            <li><b>Get a progress note</b> after every lesson.</li>
-          </ol>
-          <Link to="/" className="btn btn--orange">Back to home <ArrowRightIcon size={16} /></Link>
-        </div>
-      </main>
-    )
+  // Save the booking, then take the customer to their own lesson page where they chat with the teacher.
+  function finish(paid) {
+    const lesson = createLesson({
+      slug: listing.slug, title: listing.title, business: listing.business, photo: listing.photo,
+      plan: picked.title, planText: picked.text, amount: picked.price, paid,
+      who, student: who === 'me' ? { name: contact.name, level: 'Adult learner' } : { name: student.name, level: student.level, school: student.school },
+      contact, mode, days, time, goal,
+    })
+    navigate(`/account/lessons/${lesson.ref}`)
+  }
+
+  function submit(e) {
+    e.preventDefault()
+    setFailed(false)
+    if (picked.price > 0) setPaying(true) // paid plans are paid now, then held until the lesson is taught
+    else finish(false) // the free trial needs no payment
   }
 
   return (
@@ -83,7 +78,7 @@ export default function LessonBooking() {
         </div>
       </section>
 
-      <form className="page sb" onSubmit={(e) => { e.preventDefault(); setDone(true) }}>
+      <form className="page sb" onSubmit={submit}>
         <div className="sb__main">
           <section className="sb-card">
             <p className="eyebrow">Step 1</p>
@@ -162,16 +157,21 @@ export default function LessonBooking() {
             <div><dt>Plan</dt><dd>{picked.title}</dd></div>
             <div><dt>How</dt><dd>{mode}</dd></div>
             <div><dt>Preferred</dt><dd>{days.join(', ') || 'Any day'} · {time}</dd></div>
-            <div><dt>Pay</dt><dd>The teacher, after the trial</dd></div>
+            <div><dt>Payment</dt><dd>{picked.price ? 'Now, held until the lesson' : 'Free, nothing to pay'}</dd></div>
           </dl>
           <label>{who === 'child' ? 'Parent / guardian name' : 'Your name'}<input value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} placeholder="e.g. Kene Okafor" required /></label>
           <label>WhatsApp number<input type="tel" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} placeholder="080 0000 0000" required /></label>
           <div className="sb-total"><span>{picked.price ? 'Total' : 'Today'}</span><b>{picked.price ? formatPrice(picked.price) : '₦0'}</b></div>
-          <button type="submit" className="btn btn--orange">Request lesson <ArrowRightIcon size={16} /></button>
+          <button type="submit" className="btn btn--orange">{picked.price ? `Pay ${formatPrice(picked.price)} and book` : 'Book free trial'} <ArrowRightIcon size={16} /></button>
+          {failed && <p className="auth__error" role="alert" style={{ margin: 0, color: '#c0392b', fontSize: 13 }}>Payment did not go through. Nothing was charged. Try again.</p>}
+          <p className="sb-note" style={{ margin: 0 }}>Your money is held safely and only released to the teacher after your lesson.</p>
           <a className="btn btn--dark" href="https://wa.me/2349026125502" target="_blank" rel="noreferrer"><ChatIcon size={16} /> Ask the teacher first</a>
           <p className="sb-note">Free to reschedule up to 12 hours before a lesson.</p>
         </aside>
       </form>
+      {paying && (
+        <PayModal amount={picked.price} title={`${picked.title} · ${listing.title}`} onClose={() => setPaying(false)} onFail={() => { setPaying(false); setFailed(true) }} onSuccess={() => finish(true)} />
+      )}
     </>
   )
 }
