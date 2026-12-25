@@ -92,7 +92,7 @@ export default function RegisterBusiness() {
               <legend>What do you offer?</legend>
               <div className="reg__toggle">
                 {['Products', 'Services', 'Teaching', 'Both'].map((o) => (
-                  <button type="button" key={o} aria-pressed={form.offer === o} onClick={() => setForm({ ...form, offer: o, category: o === 'Teaching' ? 'Education & Tutoring' : form.category })}>{o === 'Both' ? 'Products & services' : o}</button>
+                  <button type="button" key={o} aria-pressed={form.offer === o} onClick={() => setForm({ ...form, offer: o, category: o === 'Teaching' ? 'Education & Tutoring' : form.category })}>{o === 'Both' ? 'Both' : o}</button>
                 ))}
               </div>
             </fieldset>
