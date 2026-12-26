@@ -5,14 +5,20 @@ import { D } from '../../components/DashIcons'
 import { STATUS_TONE } from '../../data/dash'
 import { useVendor } from '../../auth/useVendor'
 import { PRODUCT_CATEGORIES, SERVICE_CATEGORIES_LIST, TEACHING_CATEGORIES, CATEGORY_FIELDS } from '../../data/vendorTypes'
+import { DeliveryOverview } from './VendorF'
 import { formatPrice } from '../../utils/formatPrice'
 import { usePageTitle } from '../../hooks/usePageTitle'
 
 const SAMPLE_VIEWS = [58, 66, 52, 78, 82, 90, 85, 72, 96, 98, 86, 108, 118, 124]
 
 export function VendorOverview() {
-  usePageTitle('Vendor dashboard')
   const v = useVendor()
+  if (v.key === 'delivery') return <DeliveryOverview />
+  return <ServiceOverview v={v} />
+}
+
+function ServiceOverview({ v }) {
+  usePageTitle('Vendor dashboard')
   const { listings, bookings, reviews } = v.data
   const rev = reviews[0]
   return (
@@ -152,7 +158,7 @@ export function VendorAddListing() {
   const [f, setF] = useState({ title: '', cat: '', area: 'Garki Area 11', desc: '', price: '', stock: '' })
   const [extra, setExtra] = useState({})
   const [saved, setSaved] = useState('')
-  const cat = cats.includes(f.cat) ? f.cat : cats[0]
+  const cat = cats.includes(f.cat) ? f.cat : cats.includes(v.category) ? v.category : cats[0]
   const fields = CATEGORY_FIELDS[cat] || []
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
   const valid = f.title.trim() && Number(f.price) > 0

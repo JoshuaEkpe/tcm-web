@@ -27,7 +27,7 @@ export function AuthProvider({ children }) {
     save({ role, applied, offer: 'products', name: role === 'vendor' ? 'Orbit Gadgets' : 'Kene' })
   }
 
-  // extra = { offer: 'products' | 'services' | 'teaching' | 'both', bizName }
+  // extra = { offer: 'products' | 'services' | 'teaching' | 'both', bizName, category }
   function markApplied(extra = {}) {
     if (user) save({ ...user, ...extra, name: extra.bizName || user.name, applied: true })
   }

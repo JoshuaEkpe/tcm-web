@@ -35,7 +35,7 @@ export default function RegisterBusiness() {
       setStep(step + 1)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } else {
-      markApplied({ offer: OFFER_TO_TYPE[form.offer], bizName: form.name.trim() || undefined })
+      markApplied({ offer: OFFER_TO_TYPE[form.offer], bizName: form.name.trim() || undefined, category: form.category })
       setDone(true) // The real submit arrives with the backend application endpoint.
     }
   }

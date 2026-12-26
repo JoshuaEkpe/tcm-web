@@ -15,6 +15,8 @@ import WriteReview from './pages/WriteReview'
 import ServiceBooking from './pages/ServiceBooking'
 import LessonBooking from './pages/LessonBooking'
 import LessonHome from './pages/LessonHome'
+import DeliveryBooking from './pages/DeliveryBooking'
+import DeliveryTrack from './pages/DeliveryTrack'
 import ListingDetail from './pages/ListingDetail'
 import BusinessProfile from './pages/BusinessProfile'
 import Deals from './pages/Deals'
@@ -25,6 +27,7 @@ import { DashLayout } from './components/Dash'
 import { VendorOverview, VendorListings, VendorAddListing } from './pages/vendor/VendorHome'
 import { VendorBookings, VendorEnquiries, VendorPaymentLink } from './pages/vendor/VendorB'
 import { VendorLeads, VendorLeadAlerts, VendorSendQuote } from './pages/vendor/VendorC'
+import { VendorRiders } from './pages/vendor/VendorF'
 import { VendorAvailability, VendorPortfolio, VendorStudents } from './pages/vendor/VendorE'
 import { VendorEarnings, VendorAnalytics, VendorReviews, VendorSettings, VendorUpgrade } from './pages/vendor/VendorD'
 import { ApplicationSubmitted, VendorLive, VendorChanges } from './pages/vendor/VendorStatus'
@@ -70,6 +73,8 @@ export default function App() {
         <Route path="/orders/:ref/dispute" element={<RequireAuth><OpenDispute /></RequireAuth>} />
         <Route path="/request" element={<RequireAuth><PostRequest /></RequireAuth>} />
         <Route path="/request/quotes" element={<RequireAuth><RequestQuotes /></RequireAuth>} />
+        <Route path="/book-delivery/:slug" element={<RequireAuth><DeliveryBooking /></RequireAuth>} />
+        <Route path="/account/deliveries/:ref" element={<RequireAuth><DeliveryTrack /></RequireAuth>} />
         <Route path="/account/lessons/:ref" element={<RequireAuth><LessonHome /></RequireAuth>} />
         <Route path="/account" element={<RequireAuth><BuyerAccount /></RequireAuth>} />
         <Route path="/account/settings" element={<RequireAuth><AccountSettings /></RequireAuth>} />
@@ -97,6 +102,7 @@ export default function App() {
         <Route path="availability" element={<VendorAvailability />} />
         <Route path="portfolio" element={<VendorPortfolio />} />
         <Route path="students" element={<VendorStudents />} />
+        <Route path="riders" element={<VendorRiders />} />
         <Route path="settings" element={<VendorSettings />} />
         <Route path="upgrade" element={<VendorUpgrade />} />
         <Route path="welcome" element={<VendorLive />} />

@@ -29,7 +29,7 @@ export function VendorBookings() {
           {rows.map((x) => (
             <button type="button" key={x.id} className={`bk${x.id === sel ? ' is-on' : ''}`} onClick={() => setSel(x.id)}>
               <img src={`/photos/${x.photo}.jpg`} alt="" />
-              <span><b>{x.buyer} · {x.title}</b><small>{x.when} · {x.how}</small></span>
+              <span><b>{x.buyer} · {x.title}</b><small>{x.pickup ? `${x.pickup.split(',')[0]} → ${x.dropoff.split(',')[0]} · ${x.km} km` : `${x.when} · ${x.how}`}</small></span>
               <span className="bk__r"><b>{formatPrice(x.amount)}</b><Tag tone={STATUS_TONE[x.status]}>{x.status}</Tag></span>
             </button>
           ))}
@@ -38,16 +38,19 @@ export function VendorBookings() {
           <p className="dpanel__top" style={{ margin: 0 }}><small>{b.id}</small><Tag tone={STATUS_TONE[b.status]}>{b.status}</Tag></p>
           <div className="dthumb"><img style={{ width: 64, height: 64 }} src={`/photos/${b.photo}.jpg`} alt="" /><span style={{ fontSize: 18 }}>{b.title}<small>{b.qty}</small></span></div>
           <dl className="kv">
-            <div><dt>{v.key === 'teaching' ? 'Student / parent' : 'Buyer'}</dt><dd>{b.buyer} · {b.phone}</dd></div>
+            <div><dt>{v.key === 'teaching' ? 'Student / parent' : v.key === 'delivery' ? 'Customer' : 'Buyer'}</dt><dd>{b.buyer} · {b.phone}</dd></div>
             <div><dt>When</dt><dd>{b.when}</dd></div>
             <div><dt>How</dt><dd>{b.how}</dd></div>
+            {b.pickup && <div><dt>Pickup</dt><dd>{b.pickup}</dd></div>}
+            {b.dropoff && <div><dt>Drop-off</dt><dd>{b.dropoff}</dd></div>}
+            {b.km && <div><dt>Distance</dt><dd>{b.km} km</dd></div>}
             <div><dt>Amount (paid to you)</dt><dd style={{ fontSize: 20 }}>{formatPrice(b.amount)}</dd></div>
           </dl>
-          {b.note && <div className="note-box"><small>Buyer note</small>{b.note}</div>}
+          {b.note && <div className="note-box"><small>{v.key === 'delivery' ? 'Customer note' : 'Buyer note'}</small>{b.note}</div>}
           {b.status === 'New' && <button type="button" className="btn btn--orange" onClick={() => setStatus('Confirmed')}>{v.words.confirm}</button>}
           {b.status === 'Confirmed' && <button type="button" className="btn btn--orange" onClick={() => setStatus('Completed')}>{v.words.done}</button>}
           <div className="drow">
-            <a href="https://wa.me/2349026125502" className="btn btn--dark">WhatsApp {v.key === 'teaching' ? 'parent' : 'buyer'}</a>
+            <a href="https://wa.me/2349026125502" className="btn btn--dark">WhatsApp {v.key === 'teaching' ? 'parent' : v.key === 'delivery' ? 'customer' : 'buyer'}</a>
             <button type="button" className="btn btn--outline" onClick={() => setStatus('Declined')} disabled={b.status !== 'New'}>Decline</button>
           </div>
         </div>

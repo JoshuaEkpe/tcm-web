@@ -39,6 +39,8 @@ export default function ServiceBooking() {
   const options = BOOKING_OPTIONS[listing.slug] || [{ title: listing.title, text: 'As described on the listing', price: listing.price }]
   const picked = options[choice]
   const about = (LISTING_DETAILS[listing.slug] || {}).description || ''
+  const events = listing.category === 'Events & Entertainment'
+  const deposit = Math.round(picked.price * 0.3)
 
   if (done) {
     return (
@@ -123,12 +125,16 @@ export default function ServiceBooking() {
           <dl>
             <div><dt>Date</dt><dd>{longDate(days[dayIndex])}</dd></div>
             <div><dt>Time</dt><dd>{time}</dd></div>
-            <div><dt>Pay</dt><dd>At the studio</dd></div>
+            {events
+              ? <div><dt>Deposit now</dt><dd>{formatPrice(deposit)} (30%)</dd></div>
+              : <div><dt>Pay</dt><dd>At the studio</dd></div>}
+            {events && <div><dt>Balance</dt><dd>{formatPrice(picked.price - deposit)} before the event</dd></div>}
           </dl>
           <label>Full name<input placeholder="e.g. Kene Okafor" required /></label>
           <label>WhatsApp number<input type="tel" placeholder="080 0000 0000" required /></label>
           <label>Note for the studio <small>(optional)</small><textarea rows={3} placeholder="Anything they should know?" /></label>
           <div className="sb-total"><span>Total</span><b>{formatPrice(picked.price)}</b></div>
+          {events && <p className="sb-note" style={{ margin: 0 }}>A 30% deposit holds your date. It is paid when the vendor accepts, and held safely until the event.</p>}
           <button type="submit" className="btn btn--orange">Request booking <ArrowRightIcon size={16} /></button>
           <a className="btn btn--dark" href="https://wa.me/2349026125502" target="_blank" rel="noreferrer"><ChatIcon size={16} /> Ask on WhatsApp first</a>
           <p className="sb-note">Free to cancel up to 12 hours before your slot.</p>

@@ -153,3 +153,6 @@ button {
   -webkit-text-fill-color: var(--tcm-black);
   transition: background-color 9999s ease-in-out 0s;
 }
+
+.rxnote { margin: 12px 0; padding: 12px 14px; border-radius: 14px; background: var(--tcm-warning-tint, #fff4e0); color: #7a4b00; font-size: 13px; line-height: 1.5; }
+.rxnote__ok { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-weight: 700; }

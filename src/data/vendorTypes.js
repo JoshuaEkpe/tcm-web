@@ -114,6 +114,75 @@ const TEACHING = {
   ],
 }
 
+
+/* ---------------- delivery: Swift Dispatch Abuja (Logistics & Delivery) ---------------- */
+const DELIVERY = {
+  listings: [
+    { id: 1, title: 'Same-day Bike Delivery, Abuja', sub: 'Dispatch · Bike · Up to 10 kg', photo: 'bag', type: 'Service', price: 2500, duration: 60, views: 612, bookings: 48, status: 'Live' },
+    { id: 2, title: 'Car Delivery, Parcels up to 30 kg', sub: 'Dispatch · Car · Up to 30 kg', photo: 'store', type: 'Service', price: 5000, duration: 90, views: 340, bookings: 19, status: 'Live' },
+    { id: 3, title: 'Van Moving, 1 to 2 rooms', sub: 'Moving · Van · 2 helpers', photo: 'chair', type: 'Service', price: 45000, duration: 240, views: 201, bookings: 6, status: 'Live' },
+    { id: 4, title: 'Weekly Business Deliveries', sub: 'Dispatch · Bike · Contract', photo: 'store', type: 'Service', price: 60000, duration: 0, views: null, bookings: null, status: 'In review' },
+  ],
+  bookings: [
+    { id: 'TCM-26011', buyer: 'Aisha K.', phone: '0803 xxx 4410', title: 'Same-day Bike Delivery, Abuja', photo: 'bag', amount: 2800, when: 'Today · within 2 hrs', how: 'Bike · 6.4 km', status: 'New', note: 'Fragile: a boxed cake. Please keep it flat.', qty: '1 parcel', pickup: 'Garki Area 11, Shop 7', dropoff: 'Gwarinpa, 3rd Avenue', km: 6.4 },
+    { id: 'TCM-26009', buyer: 'Olu B.', phone: '0816 xxx 9022', title: 'Car Delivery, Parcels up to 30 kg', photo: 'store', amount: 6500, when: 'Today · 3:00 PM', how: 'Car · 12 km', status: 'New', note: 'Two boxes of shoes, about 18 kg.', qty: '2 boxes', pickup: 'Wuse 2, Aminu Kano Crescent', dropoff: 'Kubwa, Phase 4', km: 12 },
+    { id: 'TCM-26004', buyer: 'Ngozi A.', phone: '0905 xxx 3318', title: 'Same-day Bike Delivery, Abuja', photo: 'bag', amount: 2500, when: 'Today · 11:30 AM', how: 'Bike · 4 km', status: 'Confirmed', note: '', qty: '1 envelope', pickup: 'Maitama, Ibrahim Babangida Way', dropoff: 'Jabi Lake Mall', km: 4 },
+    { id: 'TCM-25990', buyer: 'Daniel E.', phone: '0701 xxx 7745', title: 'Van Moving, 1 to 2 rooms', photo: 'chair', amount: 45000, when: 'Sat, 5 Dec · 9:00 AM', how: 'Van · 2 helpers', status: 'Completed', note: '', qty: '2 rooms', pickup: 'Lugbe, FHA Estate', dropoff: 'Gwarinpa, 2nd Avenue', km: 24 },
+  ],
+  // Live board. stage: new | picked | road | done. a = pickup point, b = drop-off point on the sample map (0 to 100).
+  jobs: [
+    { id: 'TCM-26011', customer: 'Aisha K.', what: '1 parcel · boxed cake', vehicle: 'Bike', from: 'Garki Area 11', to: 'Gwarinpa', km: 6.4, price: 2800, stage: 'new', rider: null, eta: null, a: [22, 62], b: [70, 24], code: '4821' },
+    { id: 'TCM-26009', customer: 'Olu B.', what: '2 boxes · shoes, 18 kg', vehicle: 'Car', from: 'Wuse 2', to: 'Kubwa', km: 12, price: 6500, stage: 'new', rider: null, eta: null, a: [40, 48], b: [86, 14], code: '1937' },
+    { id: 'TCM-26004', customer: 'Ngozi A.', what: '1 envelope · documents', vehicle: 'Bike', from: 'Maitama', to: 'Jabi Lake Mall', km: 4, price: 2500, stage: 'picked', rider: 'Musa Ibrahim', eta: '15 min', a: [48, 36], b: [58, 52], code: '7260' },
+    { id: 'TCM-26001', customer: 'Chef Tola', what: '6 lunch packs · hot food', vehicle: 'Bike', from: 'Wuse Market', to: 'Maitama', km: 5, price: 2600, stage: 'road', rider: 'Emeka Obi', eta: '8 min', a: [36, 56], b: [50, 32], code: '3305' },
+    { id: 'TCM-25996', customer: 'Kemi R.', what: '1 box · laptop', vehicle: 'Car', from: 'Garki Area 2', to: 'Asokoro', km: 7, price: 4500, stage: 'done', rider: 'Tunde Alabi', eta: 'Delivered 10:12', a: [26, 66], b: [34, 76], code: '5518' },
+  ],
+  riders: [
+    { id: 1, name: 'Musa Ibrahim', vehicle: 'Bike', phone: '0803 xxx 2210', state: 'On a job', today: 7, rating: 4.9 },
+    { id: 2, name: 'Emeka Obi', vehicle: 'Bike', phone: '0816 xxx 3405', state: 'On a job', today: 9, rating: 4.8 },
+    { id: 3, name: 'Tunde Alabi', vehicle: 'Car', phone: '0905 xxx 8812', state: 'Available', today: 4, rating: 4.8 },
+    { id: 4, name: 'Sani Garba', vehicle: 'Van', phone: '0701 xxx 5530', state: 'Available', today: 1, rating: 4.7 },
+    { id: 5, name: 'Peter Eze', vehicle: 'Bike', phone: '0812 xxx 6071', state: 'Offline', today: 0, rating: 4.6 },
+  ],
+  enquiries: [
+    { id: 1, name: 'Aisha K.', about: 'Bike delivery', time: '10:40', unread: true, preview: 'Can you pick up from Garki in the next hour?', thread: [{ me: false, text: 'Can you pick up from Garki in the next hour? It is a cake, so it must stay flat.', time: '10:40 AM' }] },
+    { id: 2, name: 'Olu B.', about: 'Car delivery', time: '09:15', unread: true, preview: 'Do you deliver to Kubwa?', thread: [{ me: false, text: 'Do you deliver to Kubwa?', time: '9:15 AM' }, { me: true, text: 'Yes we do. For 12 km the price is ₦6,500.', time: '9:30 AM' }] },
+    { id: 3, name: 'Chef Tola', about: 'Weekly deliveries', time: 'Yesterday', unread: false, preview: 'We need 20 deliveries a week for our restaurant.', thread: [{ me: false, text: 'We need about 20 deliveries a week for our restaurant. Can you give a weekly price?', time: 'Yesterday' }] },
+  ],
+  leads: [
+    { id: 'RQ-1501', tag: 'Today', who: 'Chef Tola', area: 'Wuse 2', ago: 'posted 20 min ago', title: 'Rider for 20 food deliveries a week, lunch hours, within Wuse and Maitama', budget: '₦50k – ₦80k / week', sent: '1 of 5 quotes sent', closes: 'Closes in 47h', extra: null },
+    { id: 'RQ-1498', tag: 'Today', who: 'Mrs Peters', area: 'Lugbe', ago: 'posted 1 hr ago', title: 'Van to move a 2-bedroom flat from Lugbe to Kubwa this Saturday', budget: '₦40k – ₦60k', sent: '3 of 5 quotes sent', closes: 'Closes in 46h', extra: null },
+  ],
+  payments: pay([
+    { title: 'Car Delivery, Parcels up to 30 kg', ref: 'TCM-26009 · Today', buyer: 'Olu B.', paid: 6500, status: 'Held · awaiting delivery', tone: 'blue' },
+    { title: 'Same-day Bike Delivery, Abuja', ref: 'TCM-26011 · Today', buyer: 'Aisha K.', paid: 2800, status: 'Held · awaiting delivery', tone: 'blue' },
+    { title: 'Same-day Bike Delivery, Abuja', ref: 'TCM-26004 · Today', buyer: 'Ngozi A.', paid: 2500, status: 'Payout tomorrow', tone: 'amber' },
+    { title: 'Van Moving, 1 to 2 rooms', ref: 'TCM-25990 · Sat, 5 Dec', buyer: 'Daniel E.', paid: 45000, status: 'Paid out', tone: 'green' },
+  ]),
+  reviews: [
+    { id: 1, name: 'Ngozi A.', item: 'Same-day Bike Delivery', when: '2 days ago', stars: 5, text: 'Picked up within 15 minutes and the rider sent live updates. My documents arrived in 40 minutes.', reply: '' },
+    { id: 2, name: 'Daniel E.', item: 'Van Moving', when: '1 week ago', stars: 5, text: 'Careful with the furniture and nothing was scratched. Helpers were polite.', reply: 'Thank you Daniel! Enjoy the new place.' },
+    { id: 3, name: 'Kemi R.', item: 'Car Delivery', when: '3 weeks ago', stars: 4, text: 'Parcel arrived safely but 25 minutes later than promised because of traffic.', reply: 'Sorry about the delay, Kemi. We now add traffic time to quotes.' },
+  ],
+}
+
+// Live dispatch board and riders for the delivery dashboard (sample data).
+export const DELIVERY_STAGES = [['new', 'New'], ['pickedup', 'Picked up'], ['transit', 'On the way'], ['delivered', 'Delivered']]
+export const DELIVERY_JOBS = [
+  { id: 'TCM-26011', customer: 'Aisha K.', title: 'Boxed cake', from: 'Garki', to: 'Gwarinpa', km: 6.4, vehicle: 'Bike', price: 2800, rider: '', stage: 'new', eta: 'Pickup within 2 hrs', code: '4410', note: 'Fragile. Keep it flat.' },
+  { id: 'TCM-26009', customer: 'Olu B.', title: '2 boxes of shoes', from: 'Wuse 2', to: 'Kubwa', km: 12, vehicle: 'Car', price: 6500, rider: '', stage: 'new', eta: 'Pickup 3:00 PM', code: '9022', note: '' },
+  { id: 'TCM-26004', customer: 'Ngozi A.', title: 'Documents', from: 'Maitama', to: 'Jabi', km: 4, vehicle: 'Bike', price: 2500, rider: 'Emeka O.', stage: 'transit', eta: 'Arrives in 12 min', code: '3318', note: '' },
+  { id: 'TCM-25998', customer: 'Chef Tola', title: '6 lunch packs', from: 'Wuse 2', to: 'Maitama', km: 5.1, vehicle: 'Bike', price: 2600, rider: 'Sani A.', stage: 'pickedup', eta: 'Leaves kitchen now', code: '7745', note: 'Keep upright.' },
+  { id: 'TCM-25990', customer: 'Daniel E.', title: '2-room move', from: 'Lugbe', to: 'Gwarinpa', km: 24, vehicle: 'Van', price: 45000, rider: 'Musa T.', stage: 'delivered', eta: 'Delivered 9:48 AM', code: '7745', note: '' },
+]
+export const DELIVERY_RIDERS = [
+  { id: 1, name: 'Emeka O.', vehicle: 'Bike', plate: 'ABJ 482 KD', status: 'On a job', job: 'TCM-26004 · Maitama to Jabi', today: 7, rating: 4.9, phone: '0803 xxx 1182' },
+  { id: 2, name: 'Sani A.', vehicle: 'Bike', plate: 'ABJ 117 GW', status: 'On a job', job: 'TCM-25998 · Wuse 2 to Maitama', today: 9, rating: 4.8, phone: '0816 xxx 4421' },
+  { id: 3, name: 'Fatima B.', vehicle: 'Bike', plate: 'ABJ 903 KW', status: 'Available', job: '', today: 5, rating: 4.9, phone: '0905 xxx 6630' },
+  { id: 4, name: 'Chuka N.', vehicle: 'Car', plate: 'ABC 214 XA', status: 'Available', job: '', today: 3, rating: 4.7, phone: '0701 xxx 2098' },
+  { id: 5, name: 'Musa T.', vehicle: 'Van', plate: 'LND 551 AA', status: 'Off duty', job: '', today: 1, rating: 4.8, phone: '0812 xxx 7753' },
+]
+
 /* ---------------- the three dashboards ---------------- */
 const ALL_NAV = {
   overview: { to: '/vendor', end: true, icon: 'grid' },
@@ -125,6 +194,7 @@ const ALL_NAV = {
   availability: { to: '/vendor/availability', icon: 'clock' },
   portfolio: { to: '/vendor/portfolio', icon: 'eye' },
   students: { to: '/vendor/students', icon: 'store' },
+  riders: { to: '/vendor/riders', icon: 'store' },
   enquiries: { to: '/vendor/enquiries', icon: 'chat', badge: 3 },
   earnings: { to: '/vendor/earnings', icon: 'card' },
   reviews: { to: '/vendor/reviews', icon: 'star' },
@@ -200,6 +270,31 @@ export const VENDOR_TYPES = {
     reviewTags: 'clear explanations, progress notes and patience',
   },
 }
+// Logistics & Delivery uses the service dashboard with delivery wording, pickup and drop-off on each job,
+// distance pricing, and an "Available now" switch instead of appointment hours.
+VENDOR_TYPES.delivery = {
+  ...VENDOR_TYPES.services,
+  key: 'delivery',
+  label: 'Delivery provider',
+  biz: { slug: 'swift-dispatch-abuja', name: 'Swift Dispatch Abuja', photo: 'store', category: 'Logistics & Delivery', about: 'Fast, careful dispatch and moving across Abuja by bike, car and van, with live updates on every job.' },
+  words: { listings: 'My delivery services', add: 'Add service', bookings: 'Deliveries', bookingsEyebrow: 'Delivery book', bookingsSub: 'Every delivery job from customers, in one place.', leads: 'Quote requests', thing: 'service', confirm: 'Accept job', done: 'Mark as delivered' },
+  nav: nav([['overview', 'Dispatch board'], ['bookings', 'Deliveries'], ['riders', 'Riders'], ['leads', 'Quote requests'], ['analytics', 'Analytics'], ['availability', 'Availability & pricing'], ['listings', 'My delivery services'], ['add', 'Add service'], ['enquiries', 'Enquiries'], ['earnings', 'Earnings'], ['reviews', 'Reviews'], ['settings', 'Profile & plan']]),
+  data: DELIVERY,
+  stats: [
+    { variant: 'blue', label: 'Deliveries this week', value: '73', note: '▲ 11 vs last week' },
+    { label: 'New jobs', value: '2', note: 'Accept within 10 minutes', tone: 'warn' },
+    { label: 'Average delivery time', value: '38 min', note: 'Last 30 days' },
+    { label: 'Average rating', value: '4.8', note: 'From 52 reviews' },
+  ],
+  sidePanel: { title: 'On the road today', rows: [['Aisha K. · Garki to Gwarinpa', 'Bike · 6.4 km · new'], ['Olu B. · Wuse 2 to Kubwa', 'Car · 12 km · new'], ['Ngozi A. · Maitama to Jabi', 'Bike · 4 km · confirmed']], link: ['/vendor/bookings', 'See all deliveries →'] },
+  checklist: ['Verified badge', '4 photos uploaded', 'Zones and prices set', 'Add your vehicle photos'],
+  searches: [['dispatch rider abuja', 420], ['same day delivery', 331], ['van for moving', 214], ['courier garki', 150], ['bike delivery wuse', 118]],
+  topListings: [['Same-day Bike Delivery, Abuja', 612, 30, 48, '7.8%'], ['Car Delivery, Parcels up to 30 kg', 340, 14, 19, '5.6%'], ['Van Moving, 1 to 2 rooms', 201, 9, 6, '3.0%']],
+  quoteAttach: [['Same-day Bike Delivery, Abuja', '₦2,500 base + per km', 'bag'], ['Van Moving, 1 to 2 rooms', '₦45,000 per job', 'chair']],
+  quoteMsg: '20 lunch deliveries a week inside Wuse and Maitama, picked up from your kitchen between 11:30 and 1:30. One rider assigned, with a weekly invoice.',
+  quotePrice: '65000',
+  reviewTags: 'fast pickups, live updates and careful handling',
+}
 // "Both" is the seller dashboard plus the booking tools from the services dashboard.
 VENDOR_TYPES.both = {
   ...VENDOR_TYPES.products,
@@ -210,6 +305,7 @@ VENDOR_TYPES.both = {
 }
 
 export const typeOf = (key) => VENDOR_TYPES[key] || VENDOR_TYPES.products
+export const LOGISTICS = 'Logistics & Delivery'
 
 /* ---------------- listing form: who sees what ---------------- */
 export const PRODUCT_CATEGORIES = ['Electronics & Gadgets', 'Fashion & Clothing', 'Food & Restaurants', 'Health & Pharmacy']
@@ -226,7 +322,7 @@ export const CATEGORY_FIELDS = {
   'Beauty & Salons': [{ k: 'where', label: 'Where', options: ['At the studio', 'Home visit', 'Both'] }, { k: 'products', label: 'Products used', placeholder: 'e.g. sulphate-free, vegan' }],
   'Home Services': [{ k: 'callout', label: 'Call-out area', placeholder: 'e.g. Garki, Wuse, Maitama' }, { k: 'materials', label: 'Materials', options: ['I bring materials', 'Client buys materials', 'Either'] }],
   'Auto & Car Services': [{ k: 'where', label: 'Where', options: ['At my workshop', 'I come to you', 'Both'] }, { k: 'cars', label: 'Cars covered', placeholder: 'e.g. Toyota, Honda, Lexus' }],
-  'Events & Entertainment': [{ k: 'guests', label: 'Guests covered', placeholder: 'e.g. up to 200' }, { k: 'travel', label: 'Travel', options: ['Within Abuja', 'Anywhere in Nigeria'] }],
+  'Events & Entertainment': [{ k: 'guests', label: 'Guests covered', placeholder: 'e.g. up to 200' }, { k: 'travel', label: 'Travel', options: ['Within Abuja', 'Anywhere in Nigeria'] }, { k: 'deposit', label: 'Deposit to hold a date', options: ['30%', '50%', 'Full payment'] }],
   'Logistics & Delivery': [{ k: 'vehicle', label: 'Vehicle', options: ['Bike', 'Car', 'Van', 'Truck'] }, { k: 'zones', label: 'Zones served', placeholder: 'e.g. all of Abuja' }],
   'Education & Tutoring': [
     { k: 'subject', label: 'Subject', placeholder: 'e.g. Mathematics' },
@@ -251,4 +347,16 @@ export const PORTFOLIO_SAMPLE = {
   both: [['Studio work', 'salon'], ['Store display', 'store'], ['Event set up', 'eventhall']],
   products: [],
   teaching: [],
+}
+
+// Delivery areas (a rough schematic of Abuja, not to scale), price rules and the quote used by customers and riders.
+export const DELIVERY_PLACES = { Garki: [215, 175], 'Wuse 2': [175, 120], Maitama: [225, 90], Jabi: [135, 95], Gwarinpa: [70, 70], Kubwa: [55, 25], Lugbe: [290, 235] }
+export const DELIVERY_RATES = [{ v: 'Bike', base: 1500, km: 150, min: 2500 }, { v: 'Car', base: 3000, km: 250, min: 5000 }, { v: 'Van', base: 20000, km: 800, min: 30000 }]
+export function deliveryKm(from, to) {
+  const [x1, y1] = DELIVERY_PLACES[from]; const [x2, y2] = DELIVERY_PLACES[to]
+  return Math.max(1.5, Math.round(Math.hypot(x2 - x1, y2 - y1) * 0.05 * 10) / 10)
+}
+export function deliveryPrice(km, vehicle, rates = DELIVERY_RATES) {
+  const r = rates.find((x) => x.v === vehicle) || rates[0]
+  return Math.round(Math.max(r.min, r.base + km * r.km) / 100) * 100
 }

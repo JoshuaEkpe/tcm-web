@@ -177,3 +177,4 @@
   .res__table dd { text-align: left; }
   .co .co-field input { max-width: none; }
 }
+.co-two button:disabled{opacity:.45;cursor:not-allowed}

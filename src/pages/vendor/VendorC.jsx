@@ -110,6 +110,8 @@ export function VendorSendQuote() {
   const [price, setPrice] = useState(v.quotePrice)
   const [inc, setInc] = useState(['Gift wrapping', 'Free delivery'])
   const [sent, setSent] = useState(false)
+  const [dep, setDep] = useState(30)
+  const events = v.category === 'Events & Entertainment'
   const [att, setAtt] = useState(0)
   const ATT = v.quoteAttach
   const opts = ['Gift wrapping', 'Free delivery', 'Warranty', 'Invoice for company']
@@ -119,7 +121,7 @@ export function VendorSendQuote() {
     return (
       <div className="dpanel" style={{ maxWidth: 520, margin: '40px auto', textAlign: 'center' }}>
         <h1 style={{ fontSize: 30 }}>Quote sent ✓</h1>
-        <p className="dsub" style={{ margin: '12px 0 24px' }}>{lead.who} will see your {formatPrice(Number(price) || 0)} quote and can accept it. We'll message you on WhatsApp the moment they reply.</p>
+        <p className="dsub" style={{ margin: '12px 0 24px' }}>{lead.who} will see your {formatPrice(Number(price) || 0)} quote{events ? ` with a ${dep}% deposit (${formatPrice(Math.round((Number(price) || 0) * dep / 100))}) to hold the date` : ''} and can accept it. We'll message you on WhatsApp the moment they reply.</p>
         <button type="button" className="btn btn--orange" onClick={() => navigate('/vendor/leads')}>Back to leads</button>
       </div>
     )
@@ -144,6 +146,14 @@ export function VendorSendQuote() {
           <h2>Your quote</h2>
           <div className="drow">
             <label className="dfield">Total price (₦)<input inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value)} style={{ borderColor: 'var(--tcm-blue)' }} /></label>
+            {events && (
+              <label className="dfield">Deposit to hold the date
+                <select value={dep} onChange={(e) => setDep(Number(e.target.value))}>
+                  <option value={30}>30%</option><option value={50}>50%</option><option value={100}>Full payment</option>
+                </select>
+                <small className="dnote">Customer pays {formatPrice(Math.round((Number(price) || 0) * dep / 100))} now. The rest is due before the event.</small>
+              </label>
+            )}
             <label className="dfield">Ready by<select><option>Fri, 11 Dec (pickup or delivery)</option><option>Sat, 12 Dec</option></select></label>
           </div>
           <div className="dfield">What's included<div className="dchips">{opts.map((o) => <button key={o} type="button" className={inc.includes(o) ? 'is-on' : ''} onClick={() => flip(o)}>{o}</button>)}</div></div>

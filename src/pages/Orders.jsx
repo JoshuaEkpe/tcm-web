@@ -21,6 +21,7 @@ export function Checkout() {
   const [phone, setPhone] = useState('0816 000 2290')
   const [sms, setSms] = useState(true)
   const [paying, setPaying] = useState(false)
+  const [rxOk, setRxOk] = useState(false)
   usePageTitle('Checkout')
   if (!listing) return <NotFound />
 
@@ -40,11 +41,16 @@ export function Checkout() {
         <div className="co__main">
           <section className="co-card">
             <h2>1. Pickup or delivery</h2>
+            {listing.rx && (
+              <div className="rxnote" role="note"><b>Prescription medicine.</b> You collect it in store and show a valid prescription. The pharmacist checks it first. If it is refused, you get a full refund.
+                <label className="rxnote__ok"><input type="checkbox" checked={rxOk} onChange={(e) => setRxOk(e.target.checked)} required /> I will bring a valid prescription</label>
+              </div>
+            )}
             <div className="co-two" role="radiogroup">
               <button type="button" role="radio" aria-checked={handover === 'pickup'} className={handover === 'pickup' ? 'is-on' : ''} onClick={() => setHandover('pickup')}>
                 <b>Pickup in store</b><small>Garki Area 11 · Free · Fri, 11 Dec</small>
               </button>
-              <button type="button" role="radio" aria-checked={handover === 'delivery'} className={handover === 'delivery' ? 'is-on' : ''} onClick={() => setHandover('delivery')}>
+              <button type="button" role="radio" aria-checked={handover === 'delivery'} disabled={!!listing.rx} className={handover === 'delivery' ? 'is-on' : ''} onClick={() => setHandover('delivery')}>
                 <b>Delivery in Abuja</b><small>Fee agreed with the vendor</small>
               </button>
             </div>

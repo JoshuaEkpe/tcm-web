@@ -349,3 +349,24 @@ select.dbtn { appearance: auto; padding: 0 12px; }
 .stu__log small { color: var(--tcm-muted); font-size: 12px; }
 .stu__log em { font-style: normal; color: #444; line-height: 1.5; }
 .dpanel .dform textarea { width: 100%; font: inherit; font-size: 14px; padding: 12px 14px; border: 1px solid var(--tcm-border-strong); border-radius: 12px; resize: vertical; }
+.dcell { width: 100%; min-width: 70px; font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--tcm-border-strong); border-radius: 10px; }
+
+/* dispatch board (delivery dashboard) */
+.djobs { display: grid; grid-template-columns: repeat(4, minmax(190px, 1fr)); gap: 12px; overflow-x: auto; align-items: start; }
+.djobs__col { display: grid; gap: 10px; padding: 12px; border-radius: 20px; background: #ecece8; min-width: 190px; }
+.djobs__col h3 { display: flex; justify-content: space-between; margin: 0; font-size: 13px; }
+.djobs__col h3 span { min-width: 22px; padding: 1px 7px; border-radius: 99px; background: #fff; text-align: center; font-size: 12px; }
+.djobs__empty { margin: 8px 0; text-align: center; color: var(--tcm-muted); font-size: 13px; }
+.djob { display: grid; gap: 6px; padding: 12px; border-radius: 14px; background: #fff; font-size: 13px; }
+.djob small { color: var(--tcm-muted); font-size: 12px; }
+.djob__top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin: 0; }
+.djob__route { display: flex; align-items: center; gap: 6px; margin: 0; font-weight: 700; }
+.djob__route i { font-style: normal; color: var(--tcm-orange); }
+.djob__eta { color: var(--tcm-blue) !important; font-weight: 700; }
+.djob__note { font-style: italic; }
+.djob select, .djob__code input { width: 100%; font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--tcm-border-strong); border-radius: 10px; background: #fff; }
+.djob__code { display: grid; gap: 4px; font-size: 12px; font-weight: 700; }
+.djob__err { color: var(--tcm-danger) !important; font-weight: 700; }
+.djob .dbtn { width: 100%; justify-content: center; }
+.dmap { width: 100%; height: auto; display: block; }
+@media (max-width: 1100px) { .dgrid--main[style] { grid-template-columns: 1fr !important; } }

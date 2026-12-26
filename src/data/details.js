@@ -2,6 +2,42 @@
 // Day 3 of the frontend plan replaces this with the real API.
 
 export const LISTING_DETAILS = {
+  'same-day-delivery': {
+    description: 'Pick up and drop off anywhere in Abuja within hours. You pay by distance, see the price before you book, and the rider only hands over your parcel against a 4-digit code.',
+    stock: 'Riders available now',
+    options: [['Bike', 'Up to 10 kg'], ['Car', 'Up to 30 kg'], ['Van', 'Moving and large loads']],
+    specsTitle: 'About this service',
+    specs: [['Vehicles', 'Bike, car or van'], ['Pricing', 'Base fee plus per km'], ['Pickup', 'Within 2 hours'], ['Proof', '4-digit delivery code'], ['Payment', 'Held until delivered']],
+    reviewCount: 52,
+    trust: ['Verified business', 'Live updates on every job', 'Payment held until delivered'],
+  },
+  'van-moving': {
+    description: 'A van and two helpers for a one or two room move inside Abuja. Careful loading, blankets and straps included.',
+    stock: 'Riders available now',
+    options: [['Bike', 'Up to 10 kg'], ['Car', 'Up to 30 kg'], ['Van', 'Moving and large loads']],
+    specsTitle: 'About this service',
+    specs: [['Vehicle', 'Van with 2 helpers'], ['Pricing', 'Fixed by distance'], ['Includes', 'Blankets and straps'], ['Proof', '4-digit delivery code'], ['Payment', 'Held until delivered']],
+    reviewCount: 52,
+    trust: ['Verified business', 'Live updates on every job', 'Payment held until delivered'],
+  },
+  'amoxicillin-500mg-capsules': {
+    description: 'An antibiotic for bacterial infections. It is a prescription medicine, so the pharmacist checks your prescription before handing it over.',
+    stock: 'In stock',
+    options: [['Pickup in store', 'Wuse 2 · Free']],
+    specsTitle: 'Medicine details',
+    specs: [['Strength', '500mg'], ['Pack', '21 capsules'], ['Prescription', 'Required'], ['Expiry', 'Dec 2027'], ['Form', 'Capsule'], ['Storage', 'Cool, dry place']],
+    reviewCount: 31,
+    trust: ['Licensed pharmacy', 'Checked for expiry', 'Pharmacist on duty'],
+  },
+  'paracetamol-500mg-tablets': {
+    description: 'Pain and fever relief. Available without a prescription. Do not take more than the dose on the pack.',
+    stock: 'In stock',
+    options: [['Pickup in store', 'Wuse 2 · Free']],
+    specsTitle: 'Medicine details',
+    specs: [['Strength', '500mg'], ['Pack', '20 tablets'], ['Prescription', 'Not needed'], ['Expiry', 'Mar 2028'], ['Form', 'Tablet'], ['Storage', 'Cool, dry place']],
+    reviewCount: 31,
+    trust: ['Licensed pharmacy', 'Checked for expiry', 'Pharmacist on duty'],
+  },
   'maths-home-lesson': {
     description: 'One-to-one maths lessons that follow your school scheme of work. Every lesson ends with practice questions and a short progress note for the parent.',
     stock: 'Taking new students',
@@ -113,8 +149,10 @@ export const RATING_BARS = [[5, 20], [4, 3], [3, 1], [2, 0], [1, 0]]
 export const BUSINESS_DETAILS = {
   'naya-beauty-studio': { openNow: 'Open now · closes 7pm', reviews: 31, since: 'Jan 2026', address: '8 Ibrahim Babangida Way, Maitama', phone: '+234 803 555 0142', instagram: '@nayabeauty.abj', hours: [['Mon – Sat', '9:00 AM – 7:00 PM'], ['Sunday', 'Closed']], verifiedOn: 'Feb 2026' },
   'luma-events-and-home': { openNow: 'Open now · closes 7pm', reviews: 46, since: 'Mar 2026', address: 'Plot 14, Obafemi Awolowo Way, Jabi', phone: '+234 803 000 1142', instagram: '@lumaevents.abj', hours: [['Mon – Fri', '9:00 AM – 7:00 PM'], ['Saturday', '10:00 AM – 6:00 PM'], ['Sunday', 'By appointment']], verifiedOn: 'Mar 2026' },
+  'greenleaf-pharmacy': { openNow: 'Open now · closes 9pm', reviews: 31, since: 'Aug 2026', address: 'Plot 14, Aminu Kano Crescent, Wuse 2', phone: '+234 803 555 0120', instagram: '@greenleafpharmacy.ng', hours: [['Mon – Sat', '8:00 AM – 9:00 PM'], ['Sunday', '12:00 PM – 6:00 PM']], verifiedOn: 'Aug 2026' },
   'orbit-gadgets': { openNow: 'Open now · closes 8pm', reviews: 24, since: 'Feb 2026', address: 'Shop 22, Garki Area 11 Market', phone: '+234 803 555 0188', instagram: '@orbitgadgets.ng', hours: [['Mon – Sat', '9:00 AM – 8:00 PM'], ['Sunday', '1:00 PM – 6:00 PM']], verifiedOn: 'Feb 2026' },
   'bright-minds-maths': { openNow: 'Taking students · replies in 1 hour', reviews: 17, since: 'Sep 2026', address: 'Home lessons across Gwarinpa, Kubwa, Garki and Wuse. Online lessons anywhere.', phone: '+234 803 555 0166', instagram: '@brightmindsmaths', hours: [['Mon – Fri', '3:00 PM – 8:00 PM'], ['Saturday', '8:00 AM – 2:00 PM'], ['Sunday', 'Closed']], verifiedOn: 'Oct 2026' },
+  'swift-dispatch-abuja': { openNow: 'Riders available now', reviews: 52, since: 'Aug 2026', address: 'Dispatch across Abuja: Wuse 2, Maitama, Garki, Jabi, Gwarinpa, Kubwa and Lugbe.', phone: '+234 809 555 0142', instagram: '@swiftdispatchabuja', hours: [['Mon – Sat', '7:00 AM – 9:00 PM'], ['Sunday', '10:00 AM – 6:00 PM']], verifiedOn: 'Sep 2026' },
   'aurelia-house': { openNow: 'Open now · closes 6pm', reviews: 17, since: 'Apr 2026', address: '12 Aminu Kano Crescent, Wuse 2', phone: '+234 803 555 0120', instagram: '@aureliahouse.ng', hours: [['Mon – Sat', '10:00 AM – 6:00 PM'], ['Sunday', 'Closed']], verifiedOn: 'Apr 2026' },
 }
 

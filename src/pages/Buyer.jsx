@@ -6,7 +6,8 @@ import { Toggle } from '../components/Dash'
 import ListingCard from '../components/ListingCard'
 import { getListing } from '../api/listings'
 import { listLessons } from '../data/lessonStore'
-import { CalendarIcon, ChatIcon, TagIcon, StarIcon, ArrowRightIcon, CheckIcon } from '../components/Icons'
+import { listDeliveries } from '../data/deliveryStore'
+import { CalendarIcon, ChatIcon, TagIcon, StarIcon } from '../components/Icons'
 import './Buyer.css'
 
 /* ---------- Request a quote ---------- */
@@ -149,6 +150,10 @@ const MY_BOOKINGS = [
 export function BuyerAccount() {
   usePageTitle('My bookings')
   // Lessons the customer booked on this device (demo storage) come first.
+  const deliveries = listDeliveries().map((d) => ({
+    ref: d.ref, title: `${d.vehicle} delivery`, sub: `${d.business} · ${d.from} to ${d.to} · ${d.km} km`, photo: d.photo, amt: d.price,
+    st: d.stage >= 4 ? 'Delivered' : 'On its way', tone: d.stage >= 4 ? 'green' : 'blue', act: 'Track delivery', to: `/account/deliveries/${d.ref}`, ghost: true,
+  }))
   const lessons = listLessons().map((l) => ({
     ref: l.ref, title: l.title, sub: `${l.business} · ${l.student.name} · ${l.days[0] || 'Wed'} ${l.time}`, photo: l.photo, amt: l.amount || 0,
     st: l.status === 'confirmed' ? 'Confirmed' : 'Awaiting teacher', tone: l.status === 'confirmed' ? 'green' : 'amber', act: 'Open lesson & chat', to: `/account/lessons/${l.ref}`, ghost: true,
@@ -160,7 +165,7 @@ export function BuyerAccount() {
         <p className="eyebrow">My account</p>
         <h1>My bookings</h1>
         <div className="acc__list">
-          {[...lessons, ...MY_BOOKINGS].map((b) => (
+          {[...deliveries, ...lessons, ...MY_BOOKINGS].map((b) => (
             <article key={b.ref} className="abk">
               <img src={`/photos/${b.photo}.jpg`} alt="" />
               <div><p><em className={`abk__tag abk__tag--${b.tone}`}>{b.st}</em> <small>{b.ref}</small></p><b>{b.title}</b><small>{b.sub}</small></div>

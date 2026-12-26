@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Head, Stat, Tag, Tabs, Toggle } from '../../components/Dash'
 import { vendorGets, COMMISSION } from '../../data/dash'
 import { useVendor } from '../../auth/useVendor'
+import { TeacherProfilePanel } from './VendorE'
 import { formatPrice } from '../../utils/formatPrice'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import PayModal from '../../components/PayModal'
@@ -197,7 +198,7 @@ export function VendorSettings() {
   return (
     <>
       <Head eyebrow="Settings" title="Business profile & plan">
-        <Link to="/business/orbit-gadgets" className="dbtn">Preview storefront</Link>
+        <Link to={`/business/${v.biz.slug}`} className="dbtn">Preview storefront</Link>
         <button type="button" className="btn btn--orange" onClick={() => setSaved(true)}>{saved ? 'Saved ✓' : 'Save changes'}</button>
       </Head>
       <div className="dgrid dgrid--main" style={{ gridTemplateColumns: 'minmax(0,1fr) 360px' }}>
@@ -212,6 +213,7 @@ export function VendorSettings() {
               <label className="dfield">Address<input defaultValue="Shop 12, Garki Area 11 Shopping Plaza, Abuja" /></label>
             </div>
           </div>
+          {v.key === 'teaching' && <TeacherProfilePanel onChange={() => setSaved(false)} />}
           <div className="dpanel">
             <h2>Notifications</h2><p className="dsub">How we tell you about bookings, enquiries and reviews.</p>
             {[['wa', 'New bookings on WhatsApp', 'Instant message for every booking request'], ['mail', 'Enquiries by email', 'A copy of each buyer question'], ['weekly', 'Weekly performance summary', 'Views, enquiries and bookings every Monday']].map(([k, t, s]) => (
