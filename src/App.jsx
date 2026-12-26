@@ -6,7 +6,7 @@ import Products from './pages/Products'
 import Services from './pages/Services'
 import VerifiedBusinesses from './pages/VerifiedBusinesses'
 import HowItWorks from './pages/HowItWorks'
-import { SignIn, SignUp, ForgotPassword, ResetPassword, VerifyPhone } from './pages/Auth'
+import { SignIn, SignUp, ForgotPassword, ResetPassword, VerifyAccount, FinishProfile } from './pages/Auth'
 import Category from './pages/Category'
 import Help from './pages/Help'
 import Legal from './pages/Legal'
@@ -53,7 +53,9 @@ export default function App() {
         <Route path="/deals" element={<Deals />} />
         <Route path="/vendor/apply" element={<RequireAuth role="vendor"><RegisterBusiness /></RequireAuth>} />
         <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/verify-phone" element={<VerifyPhone />} />
+        <Route path="/verify" element={<VerifyAccount />} />
+        <Route path="/verify-phone" element={<VerifyAccount />} />
+        <Route path="/finish-profile" element={<FinishProfile />} />
         <Route path="/category/:slug" element={<Category />} />
         <Route path="/help" element={<Help />} />
         <Route path="/terms" element={<Legal doc="terms" />} />

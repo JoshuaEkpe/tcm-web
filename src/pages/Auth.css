@@ -44,3 +44,13 @@
 
 .auth__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .auth__row label { min-width: 0; }
+
+/* Google sign-in and the "or" divider */
+.auth__google { display: flex; align-items: center; justify-content: center; gap: 12px; height: 52px; border: 1px solid var(--tcm-border-strong); border-radius: 16px; background: #fff; font-size: 15px; font-weight: 700; color: var(--tcm-black); cursor: pointer; }
+.auth__google b, .auth__google-id b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--tcm-border-strong); font-size: 14px; color: var(--tcm-blue); background: #fff; flex: none; }
+.auth__google:hover { border-color: var(--tcm-black); }
+.auth__or { display: flex; align-items: center; gap: 12px; margin: 2px 0; font-size: 13px; color: var(--tcm-muted); }
+.auth__or::before, .auth__or::after { content: ''; flex: 1; height: 1px; background: var(--tcm-border-strong); }
+.auth__google-id { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: var(--tcm-blue-tint); }
+.auth__google-id span { display: grid; gap: 2px; }
+.auth__google-id small { font-size: 13px; color: var(--tcm-muted); }

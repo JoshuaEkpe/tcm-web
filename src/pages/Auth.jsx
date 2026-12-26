@@ -5,6 +5,18 @@ import { ArrowRightIcon } from '../components/Icons'
 import { usePageTitle } from '../hooks/usePageTitle'
 import './Auth.css'
 
+// "Continue with Google". Demo only: the real button opens Google's sign-in and returns the name and verified email.
+function GoogleButton({ label, onClick }) {
+  return (
+    <>
+      <button type="button" className="auth__google" onClick={onClick}>
+        <b aria-hidden="true">G</b> {label}
+      </button>
+      <p className="auth__or"><span>or use your email</span></p>
+    </>
+  )
+}
+
 // Shared card for the Sign in and Create account pages.
 function AuthCard({ eyebrow, title, text, children }) {
   return (
@@ -42,6 +54,7 @@ export function SignIn() {
       text={role === 'vendor' ? 'Manage your business, products and customer enquiries.' : 'Track your bookings, orders and saved items.'}
     >
       <form className="auth__form" onSubmit={handleSubmit}>
+        <GoogleButton label="Sign in with Google" onClick={() => { signIn(role); navigate(next || (role === 'vendor' ? '/vendor' : '/account')) }} />
         <div className="auth__roles">
           <button type="button" aria-pressed={role === 'buyer'} onClick={() => setRole('buyer')}>Customer</button>
           <button type="button" aria-pressed={role === 'vendor'} onClick={() => setRole('vendor')}>Vendor</button>
@@ -75,6 +88,8 @@ export function SignUp() {
   const [sent] = useState(false)
   const [phone, setPhone] = useState('')
   const [phoneError, setPhoneError] = useState('')
+  const [via, setVia] = useState('email')
+  const [email, setEmail] = useState('')
 
   const navigate = useNavigate()
   function handleSubmit(event) {
@@ -86,7 +101,7 @@ export function SignUp() {
       return
     }
     // Demo only: real sign-up arrives with the backend.
-    navigate(`/verify-phone?role=${role}&phone=${encodeURIComponent(phone.trim())}${next ? `&next=${encodeURIComponent(next)}` : ''}`)
+    navigate(`/verify?via=${via}&role=${role}&email=${encodeURIComponent(email.trim())}&phone=${encodeURIComponent(phone.trim())}${next ? `&next=${encodeURIComponent(next)}` : ''}`)
   }
 
   return (
@@ -96,6 +111,7 @@ export function SignUp() {
       text="Get discovered, build trust and connect with customers across Abuja."
     >
       <form className="auth__form" onSubmit={handleSubmit}>
+        <GoogleButton label="Sign up with Google" onClick={() => navigate(`/finish-profile?role=${role}${next ? `&next=${encodeURIComponent(next)}` : ''}`)} />
         <div className="auth__row">
           <label>
             First name
@@ -108,7 +124,7 @@ export function SignUp() {
         </div>
         <label>
           Email address
-          <input type="email" name="email" autoComplete="email" required />
+          <input type="email" name="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         </label>
         <label>
           Phone number
@@ -129,6 +145,14 @@ export function SignUp() {
           Password
           <input type="password" name="password" autoComplete="new-password" minLength={8} required />
         </label>
+
+        <fieldset>
+          <legend>Send my verification code by</legend>
+          <div className="auth__roles">
+            <button type="button" aria-pressed={via === 'email'} onClick={() => setVia('email')}>Email</button>
+            <button type="button" aria-pressed={via === 'sms'} onClick={() => setVia('sms')}>SMS</button>
+          </div>
+        </fieldset>
 
         <fieldset>
           <legend>I want to</legend>
@@ -244,10 +268,11 @@ export function ResetPassword() {
   )
 }
 
-export function VerifyPhone() {
-  usePageTitle('Verify your phone')
-  const navigate = useNavigate()
+export function VerifyAccount() {
   const [params] = useSearchParams()
+  const [via, setVia] = useState(params.get('via') === 'sms' ? 'sms' : 'email')
+  usePageTitle(via === 'sms' ? 'Verify your phone' : 'Verify your email')
+  const navigate = useNavigate()
   const { signIn } = useAuth()
   const [digits, setDigits] = useState(['', '', '', '', '', ''])
   const [seconds, setSeconds] = useState(42)
@@ -288,8 +313,10 @@ export function VerifyPhone() {
   return (
     <AuthCard
       eyebrow="Step 2 of 2 · Create account"
-      title="Verify your phone"
-      text={<>We sent a 6-digit code by SMS to <b>{params.get('phone') || '0803 000 1142'}</b>. <Link to="/sign-up" className="auth__inline">Change number</Link></>}
+      title={via === 'sms' ? 'Verify your phone' : 'Verify your email'}
+      text={via === 'sms'
+        ? <>We sent a 6-digit code by SMS to <b>{params.get('phone') || '0803 000 1142'}</b>. <Link to="/sign-up" className="auth__inline">Change number</Link></>
+        : <>We sent a 6-digit code to <b>{params.get('email') || 'your email'}</b>. It can take a minute. Check spam too. <Link to="/sign-up" className="auth__inline">Change email</Link></>}
     >
       <form className="auth__form" onSubmit={(e) => { e.preventDefault(); if (!complete) return
         const role = params.get('role') === 'buyer' ? 'buyer' : 'vendor'
@@ -315,11 +342,53 @@ export function VerifyPhone() {
         <button type="submit" className="auth__submit" disabled={!complete}>
           Verify &amp; continue <ArrowRightIcon size={18} />
         </button>
-        {sent && <p className="auth__note" role="status">Code accepted. Real SMS checks arrive with the backend.</p>}
+        {sent && <p className="auth__note" role="status">Code accepted. Real code checks arrive with the backend.</p>}
         <p className="auth__small">
           {seconds > 0 ? <>Resend code in <b>{clock}</b></> : <button type="button" className="auth__link" onClick={() => setSeconds(60)}>Resend code</button>}
-          {' · or '}<a href="https://wa.me/2349026125502" target="_blank" rel="noreferrer" className="auth__inline">get it on WhatsApp</a>
+          {' · or '}<button type="button" className="auth__link" onClick={() => { setVia(via === 'sms' ? 'email' : 'sms'); setSeconds(60) }}>{via === 'sms' ? 'send it to my email instead' : 'send it by SMS instead'}</button>
         </p>
+      </form>
+    </AuthCard>
+  )
+}
+
+// After "Sign up with Google": Google already gave the name and a verified email. We only need the phone and the role.
+export function FinishProfile() {
+  usePageTitle('Finish your profile')
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const { signIn } = useAuth()
+  const [role, setRole] = useState(params.get('role') === 'buyer' ? 'buyer' : 'vendor')
+  const [phone, setPhone] = useState('')
+  const [phoneError, setPhoneError] = useState('')
+  const next = params.get('next')
+
+  function submit(event) {
+    event.preventDefault()
+    const digits = phone.replace(/\D/g, '')
+    if (!/^(234|0)[789][01]\d{8}$/.test(digits)) { setPhoneError('Enter a valid Nigerian phone number, for example 0803 000 1142.'); return }
+    signIn(role, { applied: role !== 'vendor' }) // a new vendor lists their business first
+    navigate(role === 'vendor' ? '/vendor/apply' : next || '/account')
+  }
+
+  return (
+    <AuthCard eyebrow="Almost there" title="Finish your profile" text="Google gave us your name and email. We just need your phone number.">
+      <form className="auth__form" onSubmit={submit}>
+        <p className="auth__google-id"><b aria-hidden="true">G</b><span><strong>Ada Okafor</strong><small>ada.okafor@gmail.com · verified by Google</small></span></p>
+        <label>
+          Phone number
+          <input type="tel" inputMode="tel" autoComplete="tel" placeholder="0803 000 1142" value={phone} onChange={(e) => { setPhone(e.target.value); setPhoneError('') }} aria-invalid={phoneError ? 'true' : undefined} required />
+          {phoneError && <small className="auth__fielderr" role="alert">{phoneError}</small>}
+        </label>
+        <fieldset>
+          <legend>I want to</legend>
+          <div className="auth__roles">
+            <button type="button" aria-pressed={role === 'vendor'} onClick={() => setRole('vendor')}>List my business</button>
+            <button type="button" aria-pressed={role === 'buyer'} onClick={() => setRole('buyer')}>Browse &amp; review</button>
+          </div>
+        </fieldset>
+        <button type="submit" className="auth__submit">Continue <ArrowRightIcon size={18} /></button>
+        <p className="auth__small">No password needed. You can verify your phone later from your account.</p>
       </form>
     </AuthCard>
   )
