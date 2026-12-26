@@ -273,7 +273,7 @@ export function VerifyAccount() {
   const [via, setVia] = useState(params.get('via') === 'sms' ? 'sms' : 'email')
   usePageTitle(via === 'sms' ? 'Verify your phone' : 'Verify your email')
   const navigate = useNavigate()
-  const google = params.get('google') === '1' // Google already verified the email
+  const google = params.get('google') === '1' || params.get('emailDone') === '1' // the email is already verified
   const { signIn } = useAuth()
   const [digits, setDigits] = useState(['', '', '', '', '', ''])
   const [seconds, setSeconds] = useState(42)
@@ -313,7 +313,7 @@ export function VerifyAccount() {
 
   return (
     <AuthCard
-      eyebrow={google ? 'Last step · Google sign-up' : 'Step 2 of 2 · Create account'}
+      eyebrow={params.get('google') === '1' ? 'Last step · Google sign-up' : google ? 'Last step · Verify your phone' : 'Step 2 of 2 · Create account'}
       title={via === 'sms' ? 'Verify your phone' : 'Verify your email'}
       text={via === 'sms'
         ? <>We sent a 6-digit code by SMS to <b>{params.get('phone') || '0803 000 1142'}</b>. <Link to="/sign-up" className="auth__inline">Change number</Link></>
@@ -321,7 +321,13 @@ export function VerifyAccount() {
     >
       <form className="auth__form" onSubmit={(e) => { e.preventDefault(); if (!complete) return
         const role = params.get('role') === 'buyer' ? 'buyer' : 'vendor'
-        signIn(role, { applied: role !== 'vendor' }) // a new vendor lists their business first
+        const phone = params.get('phone') || ''
+        if (role === 'vendor' && via === 'email') { // a business also proves its phone, right after the email
+          navigate(`/verify?via=sms&emailDone=1&role=vendor&phone=${encodeURIComponent(phone)}`)
+          setDigits(['', '', '', '', '', '']); setVia('sms'); setSeconds(42); return
+        }
+        // A customer who chose the email code proves their phone later, before their first payment.
+        signIn(role, { applied: role !== 'vendor', phoneVerified: via === 'sms', phone }) // a new vendor lists their business first
         navigate(role === 'vendor' ? '/vendor/apply' : params.get('next') || '/account') }}>
         <fieldset>
           <legend>Verification code</legend>
@@ -372,7 +378,7 @@ export function FinishProfile() {
       navigate(`/verify?via=sms&google=1&role=vendor&phone=${encodeURIComponent(phone.trim())}`)
       return
     }
-    signIn(role, { applied: true })
+    signIn(role, { applied: true, phoneVerified: false, phone: phone.trim() }) // the phone is proved before their first payment
     navigate(next || '/account')
   }
 

@@ -23,8 +23,13 @@ export function AuthProvider({ children }) {
   }
 
   // A brand-new vendor (just signed up) has applied: false until the listing form is submitted.
-  function signIn(role, { applied = true } = {}) {
-    save({ role, applied, offer: 'products', name: role === 'vendor' ? 'Orbit Gadgets' : 'Kene' })
+  // phoneVerified is false for a customer who has not yet proved their number (they do it before the first payment).
+  function signIn(role, { applied = true, phoneVerified = true, phone = '' } = {}) {
+    save({ role, applied, phoneVerified, phone, offer: 'products', name: role === 'vendor' ? 'Orbit Gadgets' : 'Kene' })
+  }
+
+  function verifyPhone() {
+    if (user) save({ ...user, phoneVerified: true })
   }
 
   // extra = { offer: 'products' | 'services' | 'teaching' | 'both', bizName, category }
@@ -37,7 +42,7 @@ export function AuthProvider({ children }) {
     try { localStorage.removeItem(KEY) } catch { /* private mode */ }
   }
 
-  return <AuthContext.Provider value={{ user, signIn, signOut, markApplied }}>{children}</AuthContext.Provider>
+  return <AuthContext.Provider value={{ user, signIn, signOut, markApplied, verifyPhone }}>{children}</AuthContext.Provider>
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useAuth } from '../auth/AuthContext'
 import { XIcon, ShieldIcon } from './Icons'
 import { formatPrice } from '../utils/formatPrice'
 import './PayModal.css'
@@ -8,7 +9,39 @@ import './PayModal.css'
 const METHODS = [['card', 'Card'], ['transfer', 'Bank transfer'], ['ussd', 'USSD']]
 const BANKS = ['Access Bank', 'GTBank', 'First Bank', 'UBA', 'Zenith Bank']
 
+// A customer proves their phone number once, before their first payment (demo: any 6 digits work).
+function PhoneStep({ phone, onDone, onClose }) {
+  const [digits, setDigits] = useState(['', '', '', '', '', ''])
+  const boxes = useRef([])
+  const change = (i, v) => {
+    const d = v.replace(/\D/g, '').slice(-1)
+    const next = [...digits]; next[i] = d; setDigits(next)
+    if (d && i < 5) boxes.current[i + 1].focus()
+  }
+  const complete = digits.every(Boolean)
+  return (
+    <div className="pm__box">
+      <div className="pm__head">
+        <div><small>One quick check</small><b>Verify your phone</b><span>We sent a 6-digit code by SMS to {phone || 'your phone'}. This is done once, so the rider or business can reach you.</span></div>
+        <button type="button" aria-label="Close" onClick={onClose}><XIcon size={18} /></button>
+      </div>
+      <div className="pm__body">
+        <div className="pm__code" onPaste={(e) => { const p = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6); if (!p) return; e.preventDefault(); setDigits(Array.from({ length: 6 }, (_, i) => p[i] || '')) }}>
+          {digits.map((d, i) => (
+            <input key={i} ref={(el) => (boxes.current[i] = el)} value={d} inputMode="numeric" aria-label={`Digit ${i + 1}`} autoComplete={i === 0 ? 'one-time-code' : 'off'}
+              onChange={(e) => change(i, e.target.value)} onKeyDown={(e) => e.key === 'Backspace' && !d && i > 0 && boxes.current[i - 1].focus()} />
+          ))}
+        </div>
+        <button type="button" className="btn btn--orange" disabled={!complete} onClick={onDone}>Verify and continue to payment</button>
+        <small className="pm__fine">Demo only. Real SMS codes arrive with the backend.</small>
+      </div>
+    </div>
+  )
+}
+
 export default function PayModal({ amount, title, onSuccess, onFail, onClose }) {
+  const { user, verifyPhone } = useAuth()
+  const needsPhone = !!user && user.role === 'buyer' && user.phoneVerified === false
   const [method, setMethod] = useState('card')
   const [busy, setBusy] = useState(false)
   const [bank, setBank] = useState(BANKS[0])
@@ -33,6 +66,15 @@ export default function PayModal({ amount, title, onSuccess, onFail, onClose }) 
   }
 
   const clock = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+
+  if (needsPhone) {
+    return (
+      <div className="pm" role="dialog" aria-modal="true" aria-label="Verify your phone">
+        <div className="pm__scrim" onClick={onClose} />
+        <PhoneStep phone={user.phone} onDone={verifyPhone} onClose={onClose} />
+      </div>
+    )
+  }
 
   return (
     <div className="pm" role="dialog" aria-modal="true" aria-label="Complete your payment">

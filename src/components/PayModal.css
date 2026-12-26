@@ -25,3 +25,8 @@
 .pm__spin { width: 40px; height: 40px; border: 4px solid var(--tcm-blue-tint-2); border-top-color: var(--tcm-blue); border-radius: 50%; animation: pm-spin 0.9s linear infinite; }
 @keyframes pm-spin { to { transform: rotate(360deg); } }
 .pm__foot { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; padding: 14px 24px 20px; font-size: 12px; color: var(--tcm-muted); }
+
+/* Phone check before the first payment */
+.pm__code { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.pm__code input { width: 100%; min-width: 0; height: 54px; padding: 0; text-align: center; font-size: 20px; font-weight: 800; border: 1px solid var(--tcm-border-strong); border-radius: 14px; }
+.pm__fine { text-align: center; color: var(--tcm-muted); font-size: 12px; }
