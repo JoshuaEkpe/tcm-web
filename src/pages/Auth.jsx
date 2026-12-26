@@ -273,6 +273,7 @@ export function VerifyAccount() {
   const [via, setVia] = useState(params.get('via') === 'sms' ? 'sms' : 'email')
   usePageTitle(via === 'sms' ? 'Verify your phone' : 'Verify your email')
   const navigate = useNavigate()
+  const google = params.get('google') === '1' // Google already verified the email
   const { signIn } = useAuth()
   const [digits, setDigits] = useState(['', '', '', '', '', ''])
   const [seconds, setSeconds] = useState(42)
@@ -312,7 +313,7 @@ export function VerifyAccount() {
 
   return (
     <AuthCard
-      eyebrow="Step 2 of 2 · Create account"
+      eyebrow={google ? 'Last step · Google sign-up' : 'Step 2 of 2 · Create account'}
       title={via === 'sms' ? 'Verify your phone' : 'Verify your email'}
       text={via === 'sms'
         ? <>We sent a 6-digit code by SMS to <b>{params.get('phone') || '0803 000 1142'}</b>. <Link to="/sign-up" className="auth__inline">Change number</Link></>
@@ -345,7 +346,7 @@ export function VerifyAccount() {
         {sent && <p className="auth__note" role="status">Code accepted. Real code checks arrive with the backend.</p>}
         <p className="auth__small">
           {seconds > 0 ? <>Resend code in <b>{clock}</b></> : <button type="button" className="auth__link" onClick={() => setSeconds(60)}>Resend code</button>}
-          {' · or '}<button type="button" className="auth__link" onClick={() => { setVia(via === 'sms' ? 'email' : 'sms'); setSeconds(60) }}>{via === 'sms' ? 'send it to my email instead' : 'send it by SMS instead'}</button>
+          {!google && <>{' · or '}<button type="button" className="auth__link" onClick={() => { setVia(via === 'sms' ? 'email' : 'sms'); setSeconds(60) }}>{via === 'sms' ? 'send it to my email instead' : 'send it by SMS instead'}</button></>}
         </p>
       </form>
     </AuthCard>
@@ -367,8 +368,12 @@ export function FinishProfile() {
     event.preventDefault()
     const digits = phone.replace(/\D/g, '')
     if (!/^(234|0)[789][01]\d{8}$/.test(digits)) { setPhoneError('Enter a valid Nigerian phone number, for example 0803 000 1142.'); return }
-    signIn(role, { applied: role !== 'vendor' }) // a new vendor lists their business first
-    navigate(role === 'vendor' ? '/vendor/apply' : next || '/account')
+    if (role === 'vendor') { // a listed business needs a real phone, so vendors verify it now
+      navigate(`/verify?via=sms&google=1&role=vendor&phone=${encodeURIComponent(phone.trim())}`)
+      return
+    }
+    signIn(role, { applied: true })
+    navigate(next || '/account')
   }
 
   return (
@@ -388,7 +393,7 @@ export function FinishProfile() {
           </div>
         </fieldset>
         <button type="submit" className="auth__submit">Continue <ArrowRightIcon size={18} /></button>
-        <p className="auth__small">No password needed. You can verify your phone later from your account.</p>
+        <p className="auth__small">No password needed. Customers can verify their phone later. Businesses verify it in the next step.</p>
       </form>
     </AuthCard>
   )
