@@ -370,3 +370,23 @@ select.dbtn { appearance: auto; padding: 0 12px; }
 .djob .dbtn { width: 100%; justify-content: center; }
 .dmap { width: 100%; height: auto; display: block; }
 @media (max-width: 1100px) { .dgrid--main[style] { grid-template-columns: 1fr !important; } }
+
+/* Admin roles: view-only banner, sign-in extras, team access */
+[data-ro] { opacity: .45; cursor: not-allowed; }
+.dash-viewonly { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 16px; padding: 14px 18px; border-radius: 16px; background: #fff7e8; border: 1px solid #f7d9a4; font-size: 14px; color: var(--tcm-black); }
+.dash-viewonly svg { flex: none; margin-top: 2px; }
+.dash-nav .is-view { margin-left: auto; padding: 1px 8px; border-radius: 99px; background: rgba(255,255,255,.16); font-size: 10px; font-style: normal; font-weight: 700; }
+.dash-me__out { background: none; border: 0; padding: 0; font-size: 12px; text-decoration: underline; color: #fff; cursor: pointer; }
+.alogin__demo { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--tcm-border-strong); display: grid; gap: 8px; }
+.alogin__demo small { color: var(--tcm-muted); font-weight: 700; }
+.dnote--bad { color: var(--tcm-danger); font-weight: 700; }
+.dyouaccess { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr; gap: 24px; align-items: start; }
+.dyouaccess small { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tcm-muted); }
+.dyouaccess b { display: block; font-size: 20px; margin-bottom: 6px; }
+.dyouaccess p { margin: 0; font-size: 14px; }
+.dpill { display: inline-block; padding: 3px 12px; border-radius: 99px; background: var(--tcm-blue); color: #fff; font-size: 12px; font-weight: 800; }
+.dbadge { display: inline-block; margin: 0 0 8px; padding: 8px 16px; border-radius: 99px; font-weight: 800; font-size: 14px; }
+.dbadge--gold { background: #fdecc0; color: #7a5600; } .dbadge--blue { background: var(--tcm-blue); color: #fff; } .dbadge--black { background: var(--tcm-black); color: #fff; }
+@media (max-width: 800px) { .dyouaccess { grid-template-columns: 1fr; } }
+
+.dtable td .acts { flex-wrap: nowrap; white-space: nowrap; }

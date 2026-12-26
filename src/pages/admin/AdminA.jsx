@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { useStaff } from '../../auth/StaffContext'
+import { ROLES, AREAS } from '../../data/staff'
 import NotFound from '../NotFound'
 import { Head, Stat, Tag, Bars } from '../../components/Dash'
 import { D } from '../../components/DashIcons'
@@ -9,25 +11,60 @@ import { usePageTitle } from '../../hooks/usePageTitle'
 export function AdminLogin() {
   usePageTitle('Admin sign in')
   const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const { staff, signIn } = useStaff()
   const [email, setEmail] = useState('josh@thecontourmarketing.com')
   const [pw, setPw] = useState('password123')
+  const [step, setStep] = useState(1)
+  const [who, setWho] = useState(null)
+  const [error, setError] = useState('')
+  const [tries, setTries] = useState(0)
+  const locked = tries >= 5
+
+  function first(e) {
+    e.preventDefault()
+    if (locked) return
+    const m = staff.find((s) => s.email.toLowerCase() === email.trim().toLowerCase())
+    if (!m) { setError('This email has not been invited. Admin access is by invitation only.'); return }
+    if (m.status !== 'Active') { setError(m.status === 'Revoked' ? 'This access has been switched off. Talk to the Founder.' : 'Your access is not switched on yet. The Founder must finish your checks first.'); return }
+    if (pw !== 'password123') { setTries(tries + 1); setError(tries + 1 >= 5 ? 'Too many wrong passwords. This account is locked and the Founder has been alerted.' : 'Wrong email or password.'); return }
+    setError(''); setWho(m); setStep(2)
+  }
+  function second() { signIn(who.id); navigate(ROLES[who.role].home) }
+
   return (
     <div className="alogin">
       <section className="alogin__art">
         <img src="/logo-white.png" alt="The Contour Marketing" />
         <div><span className="dash-admin-tag" style={{ margin: 0 }}>Admin portal</span><h1>Keep the marketplace trusted.</h1><p>Review businesses, moderate listings and reviews, and grow Abuja's verified directory.</p></div>
-        <small>Team members only. Activity in this portal is logged.</small>
+        <small>Invited team members only. Every action in this portal is logged.</small>
       </section>
       <section className="alogin__form">
-        <form onSubmit={(e) => { e.preventDefault(); navigate('/admin') }} className="dform">
-          <p className="eyebrow">Team sign-in</p>
-          <h2 style={{ fontSize: 34 }}>Welcome back</h2>
-          <label className="dfield">Work email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-          <label className="dfield">Password<input type="password" value={pw} onChange={(e) => setPw(e.target.value)} /></label>
-          <div className="alogin__row"><label><input type="checkbox" /> Keep me signed in</label><Link to="/forgot-password">Forgot password?</Link></div>
-          <button type="submit" className="btn btn--dark" style={{ width: '100%' }}>Sign in to admin →</button>
-          <p className="dnote dnote--center">You'll confirm with a code sent to your phone.</p>
-        </form>
+        {step === 1 ? (
+          <form onSubmit={first} className="dform">
+            <p className="eyebrow">Team sign-in</p>
+            <h2 style={{ fontSize: 34 }}>Welcome back</h2>
+            {params.get('idle') && <p className="dnote" role="status">You were signed out after 15 minutes without activity.</p>}
+            <label className="dfield">Work email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+            <label className="dfield">Password<input type="password" value={pw} onChange={(e) => setPw(e.target.value)} /></label>
+            {error && <p className="dnote dnote--bad" role="alert">{error}</p>}
+            <button type="submit" className="btn btn--dark" style={{ width: '100%' }} disabled={locked}>Continue →</button>
+            <p className="dnote dnote--center">Next you confirm with your passkey. There is no admin sign-up. Access comes only by invitation from the Founder.</p>
+            <div className="alogin__demo">
+              <small>Demo only: sign in as</small>
+              <div className="dchips">{staff.map((m) => <button key={m.id} type="button" className={email === m.email ? 'is-on' : ''} onClick={() => { setEmail(m.email); setError('') }}>{m.name.split(' ')[0]} · {ROLES[m.role].label}</button>)}</div>
+            </div>
+          </form>
+        ) : (
+          <div className="dform">
+            <p className="eyebrow">Step 2 of 2</p>
+            <h2 style={{ fontSize: 34 }}>Confirm it's you</h2>
+            <p className="dnote">Hello {who.name.split(' ')[0]}. Use your passkey or security key. We don't use SMS codes for the team, because they can be stolen by SIM swap.</p>
+            <button type="button" className="btn btn--dark" style={{ width: '100%' }} onClick={second}>Use my passkey</button>
+            <button type="button" className="rejectlink" onClick={() => { setStep(1); setWho(null) }}>Back</button>
+            <p className="dnote dnote--center">Demo only. The real check opens your device's passkey prompt.</p>
+          </div>
+        )}
       </section>
     </div>
   )
@@ -35,10 +72,16 @@ export function AdminLogin() {
 
 export function AdminOverview() {
   usePageTitle('Platform overview')
+  const { me, role } = useStaff()
   const cats = [['Electronics & Gadgets', 3], ['Beauty & Salons', 3], ['Events & Entertainment', 2], ['Fashion & Clothing', 2], ['Food & Restaurants', 2], ['Other categories', 2]]
   return (
     <>
       <Head eyebrow="Wednesday, 9 December" title="Platform overview" />
+      <div className="dpanel mb dyouaccess">
+        <div><small>Signed in as</small><b>{me.name}</b><span className="dpill">{role.label}</span></div>
+        <div><small>You can act on</small><p>{role.areas.map((a) => AREAS[a].split(':')[0]).join(' · ')}</p></div>
+        <div><small>View only</small><p>{Object.keys(AREAS).filter((a) => !role.areas.includes(a) && a !== 'team').map((a) => AREAS[a].split(':')[0]).join(' · ') || 'Nothing. You have full access.'}</p></div>
+      </div>
       <div className="dgrid dgrid--4 mb">
         <Stat variant="blue" label="Live businesses" value="14" note="14 of 20 launch goal" />
         <Stat label="Active listings" value="86" note="▲ 21 this month" tone="up" />
@@ -81,6 +124,7 @@ const Check = ({ ok, label }) => <span className={`chk${ok ? ' is-ok' : ''}`}>{o
 
 export function AdminApprovals() {
   usePageTitle('Approval queue')
+  const { confirmAction } = useStaff()
   const [q, setQ] = useState('')
   const [rows, setRows] = useState(A_APPROVALS)
   const list = rows.filter((r) => r.name.toLowerCase().includes(q.toLowerCase()))
@@ -110,7 +154,7 @@ export function AdminApprovals() {
                 <td><Tag tone={STATUS_TONE[r.status] || (r.status === 'Pending' ? 'amber' : 'blue')}>{r.status}</Tag></td>
                 <td className="num"><div className="acts">
                   <Link to={`/admin/approvals/${r.id}`} className="dbtn dbtn--sm">Review</Link>
-                  {r.status !== 'Approved' && <><button type="button" className="dbtn dbtn--sm dbtn--blue" onClick={() => approve(r.id)}>Approve</button><button type="button" className="iconbtn" aria-label="Reject" onClick={() => reject(r.id)}><D name="x" size={12} /></button></>}
+                  {r.status !== 'Approved' && <><button type="button" className="dbtn dbtn--sm dbtn--blue" onClick={() => confirmAction(`Approved ${r.name} and published it with the Verified badge`, () => approve(r.id))}>Approve</button><button type="button" className="iconbtn" aria-label="Reject" onClick={() => reject(r.id)}><D name="x" size={12} /></button></>}
                 </div></td>
               </tr>
             ))}
@@ -128,6 +172,7 @@ export function AdminReview() {
   const [checks, setChecks] = useState([true, true, true, false, false])
   const [note, setNote] = useState('Spoke to Hadiza. Studio is above the Jabi Lake Mall car park. Visit Thursday morning.')
   const [done, setDone] = useState('')
+  const { confirmAction } = useStaff()
   usePageTitle(a ? `Review ${a.name}` : 'Review')
   if (!a) return <NotFound />
   const labels = ['Phone number confirmed', 'Photos are real and owned', 'Category is correct', 'Address checked on map', 'Location visited']
@@ -158,7 +203,7 @@ export function AdminReview() {
             <h2>Decision</h2>
             {done ? <p>{done}. The owner has been notified on WhatsApp.</p> : (
               <>
-                <button type="button" className="btn btn--orange" onClick={() => setDone('Approved & published')}>Approve &amp; publish with badge</button>
+                <button type="button" className="btn btn--orange" onClick={() => confirmAction(`Approved ${a.name} and published it with the Verified badge`, () => setDone('Approved & published'))}>Approve &amp; publish with badge</button>
                 <button type="button" className="btn btn--outline-light" onClick={() => setDone('Changes requested')}>Request changes</button>
                 <label className="dfield" style={{ color: '#fff' }}>Reject reason<select style={{ background: '#1b1b1b', color: '#fff', borderColor: '#333' }}><option>Could not confirm phone number</option><option>Photos not original</option><option>Outside Abuja</option></select></label>
                 <button type="button" className="rejectlink" onClick={() => { setDone('Rejected'); setTimeout(() => navigate('/admin/approvals'), 900) }}>Reject application</button>

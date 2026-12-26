@@ -32,6 +32,7 @@ import { VendorAvailability, VendorPortfolio, VendorStudents } from './pages/ven
 import { VendorEarnings, VendorAnalytics, VendorReviews, VendorSettings, VendorUpgrade } from './pages/vendor/VendorD'
 import { ApplicationSubmitted, VendorLive, VendorChanges } from './pages/vendor/VendorStatus'
 import { AdminLogin, AdminOverview, AdminApprovals, AdminReview } from './pages/admin/AdminA'
+import { AdminFinance, AdminPremium, AdminTeam } from './pages/admin/AdminC'
 import { AdminBusinesses, AdminListings, AdminCategories, AdminDisputes, AdminReports, AdminRequests } from './pages/admin/AdminB'
 import { PostRequest, RequestQuotes, BuyerAccount, AccountSettings, Notifications, WhatsAppMessages, Saved, MyReviews } from './pages/Buyer'
 import { Checkout, PaymentResult, BookingConfirmed, BookingDetail, ConfirmReceipt, OpenDispute } from './pages/Orders'
@@ -121,6 +122,9 @@ export default function App() {
         <Route path="disputes" element={<AdminDisputes />} />
         <Route path="reviews" element={<AdminReports />} />
         <Route path="categories" element={<AdminCategories />} />
+        <Route path="finance" element={<AdminFinance />} />
+        <Route path="premium" element={<AdminPremium />} />
+        <Route path="team" element={<AdminTeam />} />
       </Route>
     </Routes>
   )
