@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { useStaff } from '../../auth/StaffContext'
+import { useStaff, CodeField } from '../../auth/StaffContext'
 import { ROLES, AREAS } from '../../data/staff'
 import NotFound from '../NotFound'
 import { Head, Stat, Tag, Bars } from '../../components/Dash'
@@ -12,12 +12,27 @@ export function AdminLogin() {
   usePageTitle('Admin sign in')
   const navigate = useNavigate()
   const [params] = useSearchParams()
-  const { staff, signIn } = useStaff()
-  const [picking, setPicking] = useState(false)
+  const { checkPassword, finishSignIn } = useStaff()
+  const [email, setEmail] = useState('')
+  const [pw, setPw] = useState('')
+  const [code, setCode] = useState('')
+  const [who, setWho] = useState(null)
+  const [error, setError] = useState('')
+  const [newDevice, setNewDevice] = useState(false)
 
-  // The passkey identifies the person, so there is no email or name to choose on this page.
-  // Demo only: a real device opens its own passkey prompt and shows only the passkeys saved on that device.
-  function use(m) { signIn(m.id); navigate(ROLES[m.role].home) }
+  function first(e) {
+    e.preventDefault()
+    const r = checkPassword(email, pw)
+    if (r.error) { setError(r.error); return }
+    setError(''); setWho(r.member)
+  }
+  function second(e) {
+    e.preventDefault()
+    if (code.length !== 6) return
+    const r = finishSignIn(who)
+    if (r === 'ok') navigate(ROLES[who.role].home)
+    else setNewDevice(true)
+  }
 
   return (
     <div className="alogin">
@@ -27,32 +42,36 @@ export function AdminLogin() {
         <small>Invited team members only. Every action in this portal is logged.</small>
       </section>
       <section className="alogin__form">
-        <div className="dform">
-          <p className="eyebrow">Team sign-in</p>
-          <h2 style={{ fontSize: 34 }}>Welcome back</h2>
-          {params.get('idle') && <p className="dnote" role="status">You were signed out after 15 minutes without activity.</p>}
-          <p className="dnote">Sign in with the passkey on this device. It is your fingerprint, face or device PIN, and it tells us who you are.</p>
-          <button type="button" className="btn btn--dark" style={{ width: '100%' }} onClick={() => setPicking(true)}>Sign in with passkey</button>
-          <p className="dnote dnote--center">There is no admin sign-up. Access comes only by invitation from a Founder. Lost your device? Tell a Founder at once.</p>
-        </div>
-      </section>
-      {picking && (
-        <div className="pm" role="dialog" aria-modal="true" aria-label="Choose a passkey">
-          <div className="pm__scrim" onClick={() => setPicking(false)} />
-          <div className="pm__box">
-            <div className="pm__head">
-              <div><small>This device</small><b>Choose a passkey</b><span>thecontourmarketing admin</span></div>
-              <button type="button" aria-label="Close" onClick={() => setPicking(false)}>×</button>
-            </div>
-            <div className="pm__body">
-              <div className="alogin__keys">
-                {staff.filter((m) => m.status === 'Active').map((m) => <button key={m.id} type="button" onClick={() => use(m)}><b>{m.name}</b><small>{m.email}</small></button>)}
-              </div>
-              <small className="pm__fine">Demo only. A real device shows only your own passkey and asks for your fingerprint, face or PIN.</small>
-            </div>
+        {newDevice ? (
+          <div className="dform">
+            <p className="eyebrow">New device</p>
+            <h2 style={{ fontSize: 34 }}>Waiting for a Founder</h2>
+            <p className="dnote">This device is not on your approved list. A Founder has been alerted and must approve it before you can sign in from here.</p>
+            <button type="button" className="rejectlink" onClick={() => { setNewDevice(false); setWho(null); setCode(''); setPw('') }}>Back to sign-in</button>
           </div>
-        </div>
-      )}
+        ) : !who ? (
+          <form onSubmit={first} className="dform">
+            <p className="eyebrow">Team sign-in</p>
+            <h2 style={{ fontSize: 34 }}>Welcome back</h2>
+            {params.get('idle') && <p className="dnote" role="status">You were signed out after 15 minutes without activity.</p>}
+            <label className="dfield">Work email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" required /></label>
+            <label className="dfield">Password<input type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="current-password" required /></label>
+            {error && <p className="dnote dnote--bad" role="alert">{error}</p>}
+            <button type="submit" className="btn btn--dark" style={{ width: '100%' }}>Continue →</button>
+            <p className="dnote dnote--center">There is no admin sign-up. Access comes only by invitation from a Founder.</p>
+          </form>
+        ) : (
+          <form onSubmit={second} className="dform">
+            <p className="eyebrow">Step 2 of 2</p>
+            <h2 style={{ fontSize: 34 }}>Enter your code</h2>
+            <p className="dnote">Hello {who.name.split(' ')[0]}. Enter the 6-digit code from your authenticator app. Codes by SMS are not used for the team.</p>
+            <CodeField value={code} onChange={setCode} />
+            <button type="submit" className="btn btn--dark" style={{ width: '100%' }} disabled={code.length !== 6}>Sign in</button>
+            <button type="button" className="rejectlink" onClick={() => { setWho(null); setCode('') }}>Back</button>
+            <p className="dnote dnote--center">Demo only. Any 6 digits work.</p>
+          </form>
+        )}
+      </section>
     </div>
   )
 }

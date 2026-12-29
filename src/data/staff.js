@@ -37,11 +37,14 @@ export const GATES = [
 ]
 const ALL = { invited: true, account: true, face: true, call: true, approved: true }
 
+// DEMO ONLY: passwords sit in the browser here. The real backend stores only a hash.
+export const DEMO_PW = 'password123'
+
 export const SEED_STAFF = [
-  { id: 'joshua', name: 'Joshua Ekpe', email: 'josh@thecontourmarketing.com', role: 'founder', status: 'Active', gates: ALL },
-  { id: 'ebimo', name: 'Ebimo', email: 'ebimo@thecontourmarketing.com', role: 'founder', status: 'Active', gates: ALL },
-  { id: 'esther', name: 'Esther', email: 'esther@thecontourmarketing.com', role: 'finance', status: 'Active', gates: ALL },
-  { id: 'daniel', name: 'Daniel', email: 'daniel@thecontourmarketing.com', role: 'content', status: 'Active', gates: ALL },
+  { id: 'joshua', password: DEMO_PW, devices: null, deviceRequests: [], fails: 0, name: 'Joshua Ekpe', email: 'josh@thecontourmarketing.com', role: 'founder', status: 'Active', gates: ALL },
+  { id: 'ebimo', password: DEMO_PW, devices: null, deviceRequests: [], fails: 0, name: 'Ebimo', email: 'ebimo@thecontourmarketing.com', role: 'founder', status: 'Active', gates: ALL },
+  { id: 'esther', password: DEMO_PW, devices: null, deviceRequests: [], fails: 0, name: 'Esther', email: 'esther@thecontourmarketing.com', role: 'finance', status: 'Active', gates: ALL },
+  { id: 'daniel', password: DEMO_PW, devices: null, deviceRequests: [], fails: 0, name: 'Daniel', email: 'daniel@thecontourmarketing.com', role: 'content', status: 'Active', gates: ALL },
 ]
 
 export const SEED_AUDIT = [
@@ -53,3 +56,13 @@ export const SEED_AUDIT = [
 
 // Payouts above this need two different admins to approve.
 export const PAYOUT_LIMIT = 500000
+
+// A random id for this browser. Each admin signs in only from devices a Founder has approved.
+export function deviceId() {
+  try {
+    let d = localStorage.getItem('tcm-device')
+    if (!d) { d = `dev-${Math.random().toString(36).slice(2, 8)}`; localStorage.setItem('tcm-device', d) }
+    return d
+  } catch { return 'dev-unknown' }
+}
+
