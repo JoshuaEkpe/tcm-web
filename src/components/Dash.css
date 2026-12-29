@@ -390,3 +390,8 @@ select.dbtn { appearance: auto; padding: 0 12px; }
 @media (max-width: 800px) { .dyouaccess { grid-template-columns: 1fr; } }
 
 .dtable td .acts { flex-wrap: nowrap; white-space: nowrap; }
+
+.alogin__keys { display: grid; gap: 8px; }
+.alogin__keys button { display: grid; gap: 2px; padding: 12px 16px; text-align: left; border: 1px solid var(--tcm-border-strong); border-radius: 14px; background: #fff; cursor: pointer; }
+.alogin__keys button:hover { border-color: var(--tcm-black); }
+.alogin__keys small { color: var(--tcm-muted); }

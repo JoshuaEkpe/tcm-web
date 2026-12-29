@@ -13,24 +13,11 @@ export function AdminLogin() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const { staff, signIn } = useStaff()
-  const [email, setEmail] = useState('josh@thecontourmarketing.com')
-  const [pw, setPw] = useState('password123')
-  const [step, setStep] = useState(1)
-  const [who, setWho] = useState(null)
-  const [error, setError] = useState('')
-  const [tries, setTries] = useState(0)
-  const locked = tries >= 5
+  const [picking, setPicking] = useState(false)
 
-  function first(e) {
-    e.preventDefault()
-    if (locked) return
-    const m = staff.find((s) => s.email.toLowerCase() === email.trim().toLowerCase())
-    if (!m) { setError('This email has not been invited. Admin access is by invitation only.'); return }
-    if (m.status !== 'Active') { setError(m.status === 'Revoked' ? 'This access has been switched off. Talk to the Founder.' : 'Your access is not switched on yet. The Founder must finish your checks first.'); return }
-    if (pw !== 'password123') { setTries(tries + 1); setError(tries + 1 >= 5 ? 'Too many wrong passwords. This account is locked and the Founder has been alerted.' : 'Wrong email or password.'); return }
-    setError(''); setWho(m); setStep(2)
-  }
-  function second() { signIn(who.id); navigate(ROLES[who.role].home) }
+  // The passkey identifies the person, so there is no email or name to choose on this page.
+  // Demo only: a real device opens its own passkey prompt and shows only the passkeys saved on that device.
+  function use(m) { signIn(m.id); navigate(ROLES[m.role].home) }
 
   return (
     <div className="alogin">
@@ -40,32 +27,32 @@ export function AdminLogin() {
         <small>Invited team members only. Every action in this portal is logged.</small>
       </section>
       <section className="alogin__form">
-        {step === 1 ? (
-          <form onSubmit={first} className="dform">
-            <p className="eyebrow">Team sign-in</p>
-            <h2 style={{ fontSize: 34 }}>Welcome back</h2>
-            {params.get('idle') && <p className="dnote" role="status">You were signed out after 15 minutes without activity.</p>}
-            <label className="dfield">Work email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-            <label className="dfield">Password<input type="password" value={pw} onChange={(e) => setPw(e.target.value)} /></label>
-            {error && <p className="dnote dnote--bad" role="alert">{error}</p>}
-            <button type="submit" className="btn btn--dark" style={{ width: '100%' }} disabled={locked}>Continue →</button>
-            <p className="dnote dnote--center">Next you confirm with your passkey. There is no admin sign-up. Access comes only by invitation from the Founder.</p>
-            <div className="alogin__demo">
-              <small>Demo only: sign in as</small>
-              <div className="dchips">{staff.map((m) => <button key={m.id} type="button" className={email === m.email ? 'is-on' : ''} onClick={() => { setEmail(m.email); setError('') }}>{m.name.split(' ')[0]} · {ROLES[m.role].label}</button>)}</div>
-            </div>
-          </form>
-        ) : (
-          <div className="dform">
-            <p className="eyebrow">Step 2 of 2</p>
-            <h2 style={{ fontSize: 34 }}>Confirm it's you</h2>
-            <p className="dnote">Hello {who.name.split(' ')[0]}. Use your passkey or security key. We don't use SMS codes for the team, because they can be stolen by SIM swap.</p>
-            <button type="button" className="btn btn--dark" style={{ width: '100%' }} onClick={second}>Use my passkey</button>
-            <button type="button" className="rejectlink" onClick={() => { setStep(1); setWho(null) }}>Back</button>
-            <p className="dnote dnote--center">Demo only. The real check opens your device's passkey prompt.</p>
-          </div>
-        )}
+        <div className="dform">
+          <p className="eyebrow">Team sign-in</p>
+          <h2 style={{ fontSize: 34 }}>Welcome back</h2>
+          {params.get('idle') && <p className="dnote" role="status">You were signed out after 15 minutes without activity.</p>}
+          <p className="dnote">Sign in with the passkey on this device. It is your fingerprint, face or device PIN, and it tells us who you are.</p>
+          <button type="button" className="btn btn--dark" style={{ width: '100%' }} onClick={() => setPicking(true)}>Sign in with passkey</button>
+          <p className="dnote dnote--center">There is no admin sign-up. Access comes only by invitation from a Founder. Lost your device? Tell a Founder at once.</p>
+        </div>
       </section>
+      {picking && (
+        <div className="pm" role="dialog" aria-modal="true" aria-label="Choose a passkey">
+          <div className="pm__scrim" onClick={() => setPicking(false)} />
+          <div className="pm__box">
+            <div className="pm__head">
+              <div><small>This device</small><b>Choose a passkey</b><span>thecontourmarketing admin</span></div>
+              <button type="button" aria-label="Close" onClick={() => setPicking(false)}>×</button>
+            </div>
+            <div className="pm__body">
+              <div className="alogin__keys">
+                {staff.filter((m) => m.status === 'Active').map((m) => <button key={m.id} type="button" onClick={() => use(m)}><b>{m.name}</b><small>{m.email}</small></button>)}
+              </div>
+              <small className="pm__fine">Demo only. A real device shows only your own passkey and asks for your fingerprint, face or PIN.</small>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
